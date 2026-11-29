@@ -770,3 +770,23 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-11-28 16:15:59,177 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-11-28_pins.csv com 8 keywords
 2026-11-28 16:15:59,178 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '10 Clever Ways to Style Dark Wood Kitchen Cabinets' (intent=list)
 2026-11-28 16:15:59,178 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: 'Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else' | 3 Pins gerados
+2026-11-29 16:14:25,026 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-11-29 16:14:25,092 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-11-29 16:14:25,257 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-11-29 16:14:25,315 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-11-29 16:14:25,389 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-11-29 16:14:25,392 INFO __main__ - Buscando trending topics para USA...
+2026-11-29 16:14:27,344 INFO src.app.trend_research - Gathered 12 unique trending topics.
+2026-11-29 16:14:27,346 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-11-29 16:14:27,346 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-11-29 16:14:27,346 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic: This Wool Rug from West Elm Is Colorful and Easy to Clean
+2026-11-29 16:14:27,346 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-11-29 16:14:36,656 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=6320
+2026-11-29 16:14:36,767 INFO src.app.duplicate_checker - Indexed post: this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean (Total: 17)
+2026-11-29 16:14:37,637 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-11-29_pins.csv com 8 keywords
+2026-11-29 16:14:37,639 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Clean and Care for Colorful Wool Rugs Easily' (intent=guide)
+2026-11-29 16:14:37,920 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-11-29_pins.csv com 8 keywords
+2026-11-29 16:14:37,922 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Tired of Delicate Rugs? Try This Easy-Clean Wool Rug' (intent=mistakes)
+2026-11-29 16:14:38,152 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-11-29_pins.csv com 8 keywords
+2026-11-29 16:14:38,153 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Modern West Elm Wool Rug Ideas: Colorful & Easy Care' (intent=list)
+2026-11-29 16:14:38,153 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'This Wool Rug From West Elm Is Colorful And Easy To Clean' | 3 Pins gerados

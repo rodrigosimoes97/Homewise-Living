@@ -1,5 +1,5 @@
 {
-  "runs": 17,
+  "runs": 18,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -17,7 +17,8 @@
     "i-replaced-my-ugly-under-bed-bins-with-this-chic-s",
     "match-this-one-detail-to-make-open-concept-homes-f",
     "anthropologie-and-terrain-just-made-christmas-deco",
-    "instead-of-replacing-my-dark-wood-kitchen-cabinets"
+    "instead-of-replacing-my-dark-wood-kitchen-cabinets",
+    "this-wool-rug-from-west-elm-is-colorful-and-easy-t"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -35,9 +36,10 @@
     "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
     "match-this-one-detail-to-make-open-concept-homes-flow-better",
     "anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
-    "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else"
+    "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+    "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean"
   ],
-  "last_run": "2026-11-28",
+  "last_run": "2026-11-29",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -54,7 +56,8 @@
     "home-organization",
     "home-organization",
     "decor",
-    "kitchen"
+    "kitchen",
+    "decor"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -72,16 +75,17 @@
     "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
     "Match This One Detail To Make Open-Concept Homes Flow Better",
     "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
-    "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else"
+    "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+    "This Wool Rug From West Elm Is Colorful And Easy To Clean"
   ],
   "tag_counts": {
     "home-organization": 4,
-    "decor": 9,
+    "decor": 10,
     "kitchen": 3
   },
   "topic_rotation": {
     "home-organization": 10,
-    "decor": 5,
+    "decor": 6,
     "kitchen": 1
   }
 }
