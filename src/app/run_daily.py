@@ -418,6 +418,9 @@ def main() -> None:
                     intent=pin_intent,
                     primary_keyword=pin_info["primary_keyword"],
                     board=pin_board,
+                    docs_dir=settings.repo_root / "docs",
+                    base_url=settings.base_url,
+                    site_title=settings.site_title,
                 )
 
                 # Se publicação direta via API estiver ativada

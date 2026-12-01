@@ -101,6 +101,7 @@ def write_site_state(
     tag_pages = _write_tag_pages(docs_dir, base_url, site_title, posts)
     _write_sitemap(docs_dir, base_url, posts, tag_pages)
     _write_robots(docs_dir, base_url)
+    _write_rss_feed(docs_dir, base_url, site_title, posts)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -485,6 +486,7 @@ def _render_post_html(
 <meta name='author' content='RodrigoS'>
 <meta name='robots' content='index,follow,max-image-preview:large'>
 <link rel='canonical' href='{canonical}'>
+<link rel='alternate' type='application/rss+xml' title='{escape(site_title)} RSS Feed' href='{public_base}/feed.xml'>
 {preload_hero}
 {fonts}
 <link rel='stylesheet' href='assets/style.css'>
@@ -583,6 +585,7 @@ def _render_post_html(
 <li><a href='/'>Home</a></li>
 <li><a href='/about'>About Us</a></li>
 <li><a href='/sitemap.xml'>Sitemap</a></li>
+<li><a href='/feed.xml'>RSS Feed</a></li>
 </ul></div>
 </div>
 <div class='footer-bottom'><span>© {date.today().year} {escape(site_title)} · This site contains affiliate links. See our <a href='/about'>affiliate disclosure</a>.</span><a href='#top'>Back to top ↑</a></div>
@@ -829,6 +832,7 @@ def _write_index(
 <meta name='description' content='Practical ideas, thoughtful products, and everyday inspiration for a home you love. Guides on organization, kitchen, decor, garden, home office, and pets.'>
 <meta name='robots' content='index,follow'>
 <link rel='canonical' href='{public_base}/'>
+<link rel='alternate' type='application/rss+xml' title='{escape(site_title)} RSS Feed' href='{public_base}/feed.xml'>
 <meta property='og:type' content='website'>
 <meta property='og:title' content='{escape(site_title)}'>
 <meta property='og:description' content='Smart ideas for a better home. Organization, kitchen, decor, garden and more.'>
@@ -960,6 +964,7 @@ def _write_index(
 <li><a href='/'>Home</a></li>
 <li><a href='/about'>About Us</a></li>
 <li><a href='/sitemap.xml'>Sitemap</a></li>
+<li><a href='/feed.xml'>RSS Feed</a></li>
 </ul></div>
 </div>
 <div class='footer-bottom'>
@@ -1046,6 +1051,7 @@ def _write_tag_pages(
 <meta name='description' content='{escape(intro)}'>
 <meta name='robots' content='index,follow'>
 <link rel='canonical' href='{public_base}/tag/{escape(tag)}'>
+<link rel='alternate' type='application/rss+xml' title='{escape(site_title)} RSS Feed' href='{public_base}/feed.xml'>
 <meta property='og:type' content='website'>
 <meta property='og:title' content='{escape(tag.replace("-"," ").title())} | {escape(site_title)}'>
 <meta property='og:description' content='{escape(intro)}'>
@@ -1114,6 +1120,7 @@ def _write_about_page(docs_dir: Path, base_url: str, site_title: str) -> None:
 <meta name='description' content='About {escape(site_title)} — editorial standards, affiliate disclosure, and our mission to help you create a better home.'>
 <meta name='robots' content='index,follow'>
 <link rel='canonical' href='{public_base}/about'>
+<link rel='alternate' type='application/rss+xml' title='{escape(site_title)} RSS Feed' href='{public_base}/feed.xml'>
 {fonts}
 <link rel='stylesheet' href='/assets/style.css'>
 </head>
@@ -1137,7 +1144,7 @@ def _write_about_page(docs_dir: Path, base_url: str, site_title: str) -> None:
 <p>Some links on this site are affiliate links, which means we may earn a small commission if you make a purchase through them — at no additional cost to you. This helps support our editorial work. Our product recommendations are never influenced by affiliate partnerships, and we only recommend products we genuinely believe are useful.</p>
 <h2>Author & Transparency</h2>
 <p>Written and maintained by RodrigoS, dedicated to creating practical, trustworthy home and lifestyle content that helps real people improve their everyday living spaces.</p>
-<p><a href='/sitemap.xml'>View sitemap</a> · <a href='/'>← Back to home</a></p>
+<p><a href='/sitemap.xml'>View sitemap</a> · <a href='/feed.xml'>RSS Feed</a> · <a href='/'>← Back to home</a></p>
 </main>
 <footer class='site-footer'>
 <div class='footer-inner' style='grid-template-columns:1fr'>
@@ -1208,6 +1215,33 @@ def _write_robots(docs_dir: Path, base_url: str) -> None:
     (docs_dir / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {public_base}/sitemap.xml\n",
         encoding="utf-8",
+    )
+
+
+def _write_rss_feed(
+    docs_dir: Path,
+    base_url: str,
+    site_title: str,
+    posts: list[dict[str, str]],
+) -> None:
+    from .rss_feed import write_rss_feed
+
+    pins_dir = docs_dir.parent / "generated" / "pinterest"
+    active_slugs: set[str] | None = None
+    if posts or (docs_dir / "posts.json").exists():
+        active_slugs = {
+            str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
+            for p in posts
+        }
+        active_slugs.discard("")
+
+    write_rss_feed(
+        pins_dir=pins_dir,
+        out_path=docs_dir / "feed.xml",
+        base_url=_effective_base_url(base_url),
+        site_title=site_title,
+        docs_dir=docs_dir,
+        active_slugs=active_slugs,
     )
 
 

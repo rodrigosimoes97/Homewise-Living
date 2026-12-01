@@ -43,6 +43,9 @@ def write_draft_pack(
     intent: str = "",         # Search intent (opcional)
     primary_keyword: str = "",# Keyword principal (opcional)
     board: str = "",          # Pasta do Pinterest (opcional)
+    docs_dir: Path | None = None,
+    base_url: str = PUBLIC_BASE_URL,
+    site_title: str = "Homewise Living",
 ) -> tuple[Path, Path]:
     """
     Gera CSV no formato exato do Pinterest Bulk Upload (mesmo padrão do teste.csv):
@@ -50,12 +53,15 @@ def write_draft_pack(
 
     A Media URL aponta para a imagem hero pública (.jpeg) — não para generated/pinterest/.
     O Publish date distribui horários distintos ao longo do dia (melhores horários dos EUA).
+    Também atualiza o feed RSS 2.0 público (`docs/feed.xml`) com as mesmas informações do CSV.
     """
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    effective_base = (base_url or PUBLIC_BASE_URL).strip().rstrip("/") or PUBLIC_BASE_URL
+
     # Garante URL pública da imagem hero (ex: /assets/2026-09-10_slug.jpeg)
     normalized = Path(image_path).as_posix().lstrip("/")
-    media_url = f"{PUBLIC_BASE_URL}/{normalized}"
+    media_url = f"{effective_base}/{normalized}"
 
     # Usa as keywords fornecidas ou gera 5-8 long-tail search phrases
     final_keywords = (keywords or "").strip()
@@ -136,6 +142,38 @@ def write_draft_pack(
 
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
     LOG.info("[PinterestDrafts] Draft salvo: %s com %d keywords", csv_path.name, len(final_keywords.split(",")))
+
+    resolved_docs_dir = docs_dir
+    if resolved_docs_dir is None and out_dir.parent.name == "generated":
+        resolved_docs_dir = out_dir.parent.parent / "docs"
+
+    if resolved_docs_dir is not None:
+        from .rss_feed import write_rss_feed
+
+        active_slugs: set[str] | None = None
+        posts_json = resolved_docs_dir / "posts.json"
+        if posts_json.exists():
+            try:
+                posts_raw = json.loads(posts_json.read_text(encoding="utf-8"))
+                if isinstance(posts_raw, list):
+                    active_slugs = {
+                        str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
+                        for p in posts_raw
+                        if isinstance(p, dict)
+                    }
+                    active_slugs.discard("")
+            except json.JSONDecodeError:
+                active_slugs = None
+
+        write_rss_feed(
+            pins_dir=out_dir,
+            out_path=resolved_docs_dir / "feed.xml",
+            base_url=effective_base,
+            site_title=site_title,
+            docs_dir=resolved_docs_dir,
+            active_slugs=active_slugs,
+        )
+
     return csv_path, json_path
 
 
