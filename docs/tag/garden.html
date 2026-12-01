@@ -22,21 +22,17 @@
 <meta name='twitter:card' content='summary'>
 <meta name='twitter:title' content='Garden | Homewise Living'>
 <meta name='twitter:description' content='Gardening guides, outdoor living ideas, and patio design inspiration for US homes.'>
-<meta name='theme-color' content='#F7F5F0'>
-<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap' rel='stylesheet'>
+<meta name='theme-color' content='#F4F4F0'>
+<link rel='preconnect' href='https://fonts.googleapis.com'><link rel='preconnect' href='https://fonts.gstatic.com' crossorigin><link href='https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap' rel='stylesheet'><script>document.documentElement.classList.add('js-anim');</script>
 <link rel='stylesheet' href='/assets/style.css'>
 </head>
-<body>
-<header class='site-header'>
-<div class='header-inner'>
-<a class='site-title' href='/'><svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>Homewise Living</a>
-<nav class='site-nav'><a href='/'>Home</a><a href='/about'>About</a></nav>
-</div>
-</header>
+<body class='page-tag'>
+<a id='top'></a>
+<header class='site-header'><div class='header-inner'><a class='site-title' href='/'>Homewise Living</a><nav class='site-nav'><a href='/'>Home</a><a href='/tag/home-organization'>Organization</a><a href='/tag/kitchen'>Kitchen</a><a href='/tag/decor'>Decor</a><a href='/about'>About</a></nav></div></header>
 <main class='container'>
 <div class='tag-hero'>
-<p><a href='/'>← Back to home</a></p>
-<h1>Garden hub</h1>
+<p><a href='/' class='back-link'>← Back to journal</a></p>
+<h1>Garden</h1>
 <p>Gardening guides, outdoor living ideas, and patio design inspiration for US homes.</p>
 </div>
 <div class='section-head'>
@@ -49,22 +45,69 @@
 <div class='tag-row'><a class='filter-chip' href='/tag/home-organization'>home organization</a><a class='filter-chip' href='/tag/kitchen'>kitchen</a><a class='filter-chip' href='/tag/decor'>decor</a><a class='filter-chip' href='/tag/home-office'>home office</a><a class='filter-chip' href='/tag/pets'>pets</a></div>
 
 </main>
-<footer class='site-footer'>
-<div class='footer-inner' style='grid-template-columns:1fr'>
-<div class='footer-bottom'>
-<span>This site contains affiliate links. See our <a href='/about'>affiliate disclosure</a>.</span>
-<a href='/'>← Home</a>
-</div>
-</div>
-</footer>
+<footer class='site-footer'><div class='footer-inner'><div class='footer-brand'><span class='footer-logo'>Homewise<br>Living</span><p>Smart ideas for a better home — quiet, thoughtful guides and everyday inspiration for modern living.</p></div><div class='footer-col'><h4>Categories</h4><ul><li><a href='/tag/home-organization'>Home Organization</a></li><li><a href='/tag/kitchen'>Kitchen</a></li><li><a href='/tag/decor'>Home Decor</a></li><li><a href='/tag/garden'>Garden</a></li><li><a href='/tag/home-office'>Home Office</a></li><li><a href='/tag/pets'>Pets</a></li></ul></div><div class='footer-col'><h4>Journal</h4><ul><li><a href='/'>Home</a></li><li><a href='/about'>About Us</a></li><li><a href='/sitemap.xml'>Sitemap</a></li><li><a href='/feed.xml'>RSS Feed</a></li></ul></div></div><div class='footer-bottom'><span>© 2026 Homewise Living · <a href='/about'>Affiliate disclosure</a></span><span class='footer-motto'>DESIGNED TO BE LIVED IN</span><a href='#top'>Back to top ↑</a></div></footer>
 <button type='button' class='back-to-top' aria-label='Back to top'>↑</button>
 <script>(() => {
+  const bar = document.getElementById('reading-progress');
   const btn = document.querySelector('.back-to-top');
-  if (!btn) return;
-  const refresh = () => btn.classList.toggle('visible', window.scrollY > 400);
-  btn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
-  window.addEventListener('scroll', refresh, {passive:true});
-  refresh();
+  const onScroll = () => {
+    const y = window.scrollY || 0;
+    if (btn) btn.classList.toggle('visible', y > 400);
+    if (bar) {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (y / docH) * 100)) : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+  };
+  if (btn) btn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const copyBtn = document.querySelector('[data-copy-link]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const orig = copyBtn.textContent;
+        copyBtn.textContent = 'Link copied ✓';
+        setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+      } catch (_) {}
+    });
+  }
+
+  const revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window && revealEls.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    revealEls.forEach((el, idx) => {
+      el.style.transitionDelay = Math.min((idx % 4) * 55, 165) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const tocLinks = Array.from(document.querySelectorAll('.sidebar-toc a[href^="#"]'));
+  const headings = tocLinks
+    .map((a) => document.getElementById(a.getAttribute('href').slice(1)))
+    .filter(Boolean);
+  if ('IntersectionObserver' in window && headings.length) {
+    const tocIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + id));
+        }
+      });
+    }, { rootMargin: '-18% 0px -68% 0px' });
+    headings.forEach((h) => tocIo.observe(h));
+  }
 })();</script>
 </body>
 </html>
