@@ -141,6 +141,7 @@ def publish_post(
         related=related,
         same_tag_more=same_tag_more,
         next_post=next_post,
+        docs_dir=docs_dir,
     )
     (docs_dir / f"{post['slug']}.html").write_text(page_html, encoding="utf-8")
 
@@ -381,6 +382,7 @@ def _render_post_html(
     related: list[dict[str, str]],
     same_tag_more: list[dict[str, str]],
     next_post: dict[str, str] | None,
+    docs_dir: Path | None = None,
 ) -> str:
     public_base = _effective_base_url(base_url)
     post_slug = str(post["slug"]).strip()
@@ -399,7 +401,7 @@ def _render_post_html(
     is_recipe = str(tag) == "recipes"
     recipe_data = post.get("recipe") if is_recipe and isinstance(post.get("recipe"), dict) else None
 
-    preload_hero = f"<link rel='preload' as='image' href='/{hero_clean}' fetchpriority='high'>"
+    preload_hero = f"<link rel='preload' as='image' href='{hero_clean}' fetchpriority='high'>"
 
     breadcrumb_html = (
         f"<nav aria-label='breadcrumb' class='breadcrumb'>"
@@ -509,7 +511,7 @@ def _render_post_html(
 
     related_block = ""
     if related:
-        related_cards = "".join(_render_post_card(item, Path("."), "/", compact=True) for item in related[:3])
+        related_cards = "".join(_render_post_card(item, Path("."), "/", compact=True, asset_prefix="") for item in related[:3])
         related_block = (
             "<section class='more-journal reveal'>"
             "<div class='journal-head'>"
@@ -525,17 +527,20 @@ def _render_post_html(
 
     takeaway_items = "".join(f"<li>{escape(item)}</li>" for item in key_takeaways)
 
-    # Gera srcset WebP correto para jpg, jpeg e png
+    # Emite <source type='image/webp'> somente se o arquivo .webp realmente existir em docs/
     _hero_stem, _dot, _hero_ext_only = hero_clean.rpartition(".")
-    hero_webp = (_hero_stem + ".webp") if _hero_ext_only.lower() in ("jpg", "jpeg", "png") else hero_clean
+    hero_webp = (_hero_stem + ".webp") if _hero_ext_only.lower() in ("jpg", "jpeg", "png") else ""
+    has_webp = bool(hero_webp and docs_dir is not None and (docs_dir / hero_webp).exists())
     # Fallback: usa titulo do post se alt_text nao estiver definido
     alt_text_safe = escape(str(post.get("alt_text", "") or post.get("title", "")))
-    hero_picture = (
-        f"<picture>"
-        f"<source srcset='/{hero_webp}' type='image/webp'>"
-        f"<img src='/{hero_clean}' alt='{alt_text_safe}' "
+    img_tag = (
+        f"<img src='{escape(hero_clean)}' alt='{alt_text_safe}' "
         f"width='1200' height='630' fetchpriority='high' loading='eager'>"
-        f"</picture>"
+    )
+    hero_picture = (
+        f"<picture><source srcset='{escape(hero_webp)}' type='image/webp'>{img_tag}</picture>"
+        if has_webp
+        else img_tag
     )
 
     fonts = _google_fonts_html()
@@ -656,6 +661,7 @@ def _render_post_card(
     docs_dir: Path,
     link_prefix: str = "/",
     compact: bool = False,
+    asset_prefix: str = "/",
 ) -> str:
     del docs_dir
     hero = (post.get("hero") or "").strip().lstrip("/")
@@ -666,9 +672,10 @@ def _render_post_card(
     slug = (post.get("slug") or post.get("url", "").replace(".html", "")).strip().lstrip("/")
     link = f"/{slug}" if not link_prefix or link_prefix in ("/", "") else f"{link_prefix.rstrip('/')}/{slug}"
     grad = _tag_gradient(post.get("tag", "home-organization"))
+    img_src = f"{asset_prefix}{escape(hero)}" if hero else ""
 
-    if hero:
-        media = f"<img src='/{escape(hero)}' alt='{title}' width='400' height='250' loading='lazy'>"
+    if img_src:
+        media = f"<img src='{img_src}' alt='{title}' width='400' height='250' loading='lazy'>"
     else:
         media = f"<div class='card-placeholder' style='{grad}'></div>"
 
@@ -715,7 +722,7 @@ def _google_analytics() -> str:
 
 
 
-def _render_post_card_wide(post: dict[str, str], link_prefix: str = "/") -> str:
+def _render_post_card_wide(post: dict[str, str], link_prefix: str = "/", asset_prefix: str = "/") -> str:
     """Horizontal card for 'continue reading' section."""
     hero = (post.get("hero") or "").strip().lstrip("/")
     title = escape(post["title"])
@@ -727,7 +734,7 @@ def _render_post_card_wide(post: dict[str, str], link_prefix: str = "/") -> str:
     excerpt = escape((post.get("description") or "")[:140].rstrip())
 
     if hero:
-        thumb = f"<img src='/{escape(hero)}' alt='{title}' width='200' height='130' loading='lazy'>"
+        thumb = f"<img src='{asset_prefix}{escape(hero)}' alt='{title}' width='200' height='130' loading='lazy'>"
     else:
         thumb = f"<div style='width:100%;height:100%;{grad}'></div>"
 
@@ -764,48 +771,51 @@ def _write_index(
 
     if featured:
         feat_grad = _tag_gradient(featured.get("tag", "home-organization"))
-        feat_tag = escape(featured.get("tag", "home-organization"))
+        feat_tag = escape(str(featured.get("tag", "home-organization")).replace("-", " "))
+        feat_date = escape(_format_display_date(str(featured.get("date", ""))))
         feat_hero = (featured.get("hero") or "").strip().lstrip("/")
         feat_hero_img = (
-            f"<img src='/{escape(feat_hero)}' alt='{escape(featured['title'])}' "
-            f"width='600' height='340' loading='eager' fetchpriority='high'>"
+            f"<img src='{escape(feat_hero)}' alt='{escape(featured['title'])}' "
+            f"width='720' height='450' loading='eager' fetchpriority='high'>"
             if feat_hero
             else f"<div style='width:100%;height:100%;{feat_grad}'></div>"
         )
         feat_slug = (featured.get("slug") or featured.get("url", "").replace(".html", "")).strip().lstrip("/")
         featured_block = f"""
-<div class='hero-featured'>
-  <a href='/{escape(feat_slug)}' class='hf-link'>
-    <div class='hf-image'>{feat_hero_img}<span class='hf-badge'>Editor's pick</span></div>
-    <div class='hf-body'>
-      <span class='hf-tag'>{feat_tag}</span>
-      <h2 class='hf-title'>{escape(featured['title'])}</h2>
-      <p class='hf-desc'>{escape((featured.get('description') or '')[:120])}</p>
-      <span class='hf-read'>Read article →</span>
+<article class='hero-lead-card'>
+  <a href='/{escape(feat_slug)}' class='hl-link'>
+    <div class='hl-media'>{feat_hero_img}</div>
+    <div class='hl-meta'>
+      <span class='card-eyebrow'>{feat_tag}</span>
+      <span class='card-meta'>{feat_date}</span>
     </div>
+    <h2 class='hl-title'>{escape(featured['title'])}</h2>
+    <p class='hl-desc'>{escape((featured.get('description') or '')[:150])}</p>
+    <span class='read-more'>Read article →</span>
   </a>
-</div>"""
+</article>"""
     else:
         featured_block = ""
 
     sidebar_items = ""
-    for i, p in enumerate(hero_sidebar, start=2):
+    for p in hero_sidebar:
         grad = _tag_gradient(p.get("tag", "home-organization"))
         p_hero = (p.get("hero") or "").strip().lstrip("/")
         thumb = (
-            f"<img src='/{escape(p_hero)}' alt='{escape(p['title'])}' width='56' height='56' loading='lazy'>"
+            f"<img src='{escape(p_hero)}' alt='{escape(p['title'])}' width='96' height='72' loading='lazy'>"
             if p_hero
             else f"<div class='hs-thumb-ph' style='{grad}'></div>"
         )
         p_slug = (p.get("slug") or p.get("url", "").replace(".html", "")).strip().lstrip("/")
+        p_tag = escape(str(p.get("tag", "home-organization")).replace("-", " "))
+        p_date = escape(_format_display_date(str(p.get("date", ""))))
         sidebar_items += (
-            f"<a href='/{escape(p_slug)}' class='hs-item'>"
-            f"<span class='hs-num'>0{i}</span>"
-            f"<div class='hs-thumb'>{thumb}</div>"
-            f"<div>"
-            f"<div class='hs-tag'>{escape(p.get('tag','home-organization'))}</div>"
-            f"<div class='hs-title'>{escape(p['title'])}</div>"
-            f"<div class='hs-date'>{escape(p.get('date',''))}</div>"
+            f"<a href='/{escape(p_slug)}' class='dispatch-item'>"
+            f"<div class='dispatch-thumb'>{thumb}</div>"
+            f"<div class='dispatch-body'>"
+            f"<span class='card-eyebrow'>{p_tag}</span>"
+            f"<h3 class='dispatch-title'>{escape(p['title'])}</h3>"
+            f"<span class='dispatch-date'>{p_date}</span>"
             f"</div>"
             f"</a>"
         )
@@ -831,11 +841,11 @@ def _write_index(
     for tag in top_tags:
         filter_chips += f'<button type="button" class="filter-chip" data-filter-tag="{escape(tag)}">{escape(tag).replace("-"," ")}</button>'
 
-    # ── Latest post grid (4 cards) ────────────────────────────────────────────
-    latest_cards = "".join(_render_post_card(p, docs_dir, "/") for p in posts[:4])
+    # ── Latest post grid (6 cards) ────────────────────────────────────────────
+    latest_cards = "".join(_render_post_card(p, docs_dir, "/", asset_prefix="") for p in posts[:6])
 
-    # ── Wide cards for continue reading (posts 5-8) ───────────────────────────
-    wide_cards = "".join(_render_post_card_wide(p, "/") for p in posts[4:8])
+    # ── Wide cards for continue reading (posts 7-10) ──────────────────────────
+    wide_cards = "".join(_render_post_card_wide(p, "/", asset_prefix="") for p in posts[6:10])
 
     # ── Sidebar newsletter + trending ─────────────────────────────────────────
     trending_items = ""
@@ -843,7 +853,7 @@ def _write_index(
         grad = _tag_gradient(p.get("tag", "home-organization"))
         p_hero = (p.get("hero") or "").strip().lstrip("/")
         thumb = (
-            f"<img src='/{escape(p_hero)}' alt='{escape(p['title'])}' width='44' height='44' loading='lazy'>"
+            f"<img src='{escape(p_hero)}' alt='{escape(p['title'])}' width='44' height='44' loading='lazy'>"
             if p_hero
             else f"<div class='si-thumb-ph' style='{grad}'></div>"
         )
@@ -912,7 +922,7 @@ def _write_index(
 <meta name='twitter:card' content='summary'>
 <meta name='theme-color' content='#F4F4F0'>
 {fonts}
-<link rel='stylesheet' href='/assets/style.css'>
+<link rel='stylesheet' href='assets/style.css'>
 <script type='application/ld+json'>{org_schema}</script>
 <script type='application/ld+json'>{web_schema}</script>
 </head>
@@ -920,32 +930,33 @@ def _write_index(
 <a id='top'></a>
 {_render_site_header(site_title, active="home")}
 
-<!-- HERO SPLIT -->
-<section class='hero-split'>
-<div class='hero-left'>
-<div class='hero-eyebrow'>Smart Ideas · Everyday Inspiration</div>
-<h1 class='hero-h1'>Make Your Home <em>Work Better</em></h1>
-<p class='hero-desc'>Practical ideas, thoughtful products, and everyday inspiration for a home you love.</p>
-<div class='hero-btns'>
-<a href='#latest' class='btn-primary'>Explore Ideas</a>
-<a href='#topics' class='btn-secondary'>Discover Home Essentials →</a>
-</div>
-</div>
-<div class='hero-right'>
-{featured_block}
-<div class='hero-sidebar'>{sidebar_items}</div>
-</div>
+<!-- ARCHITECTURAL EDITORIAL HERO -->
+<section class='journal-hero'>
+  <div class='hero-masthead'>
+    <div class='hero-title-col'>
+      <div class='hero-eyebrow'>Homewise Journal · Smart Living &amp; Interiors</div>
+      <h1 class='hero-h1'>Thoughtful Spaces, <em>Simpler Living</em></h1>
+    </div>
+    <div class='hero-intro-col'>
+      <p class='hero-desc'>Practical guides, calm interior inspiration, and honest home solutions designed to be lived in.</p>
+      <div class='hero-actions'>
+        <a href='#latest' class='hero-link'>Explore latest notes →</a>
+        <a href='#topics' class='hero-link muted'>Browse topics</a>
+      </div>
+    </div>
+  </div>
+  <div class='hero-showcase'>
+    {featured_block}
+    <aside class='hero-dispatch'>
+      <div class='dispatch-head'>
+        <span>Recent notes</span>
+        <span>{len(posts)} guides</span>
+      </div>
+      <div class='dispatch-list'>{sidebar_items}</div>
+      <a href='#latest' class='dispatch-more'>View full archive ↓</a>
+    </aside>
+  </div>
 </section>
-
-<!-- TRUST BAR -->
-<div class='trust-bar'>
-<div class='trust-inner'>
-<div class='trust-item'><span class='trust-num'>100+</span><span class='trust-label'>home & lifestyle guides</span></div>
-<div class='trust-item'><span class='trust-num'>6</span><span class='trust-label'>categories covered</span></div>
-<div class='trust-item'><span class='trust-num'>5×</span><span class='trust-label'>new posts per week</span></div>
-<div class='trust-item'><span class='trust-num'>0</span><span class='trust-label'>fake reviews or prices</span></div>
-</div>
-</div>
 
 <!-- TOPIC CHIPS + SEARCH -->
 <div class='chips-bar'>

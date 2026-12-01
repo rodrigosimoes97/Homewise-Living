@@ -237,6 +237,7 @@ def _rerender_existing_posts(
             related=related,
             same_tag_more=same_tag_more,
             next_post=next_post,
+            docs_dir=docs_dir,
         )
         if rendered != raw_html:
             html_file.write_text(rendered, encoding="utf-8")
