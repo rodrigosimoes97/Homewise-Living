@@ -48,6 +48,8 @@ def _format_display_date(iso_date: str) -> str:
         return str(iso_date)
 
 
+
+
 def _render_site_header(site_title: str, active: str = "") -> str:
     nav_items = [
         ("home", "/", "Home"),
@@ -56,10 +58,12 @@ def _render_site_header(site_title: str, active: str = "") -> str:
         ("decor", "/tag/decor", "Decor"),
         ("about", "/about", "About"),
     ]
+
     nav_links = "".join(
-        f"<a href='{href}'{' class=\"active\"' if key == active else ''}>{label}</a>"
+        f"<a href='{href}'{' class=active' if key == active else ''}>{label}</a>"
         for key, href, label in nav_items
     )
+
     return (
         "<header class='site-header'>"
         "<div class='header-inner'>"
@@ -68,6 +72,7 @@ def _render_site_header(site_title: str, active: str = "") -> str:
         "</div>"
         "</header>"
     )
+
 
 
 def _render_site_footer(site_title: str) -> str:
