@@ -1,5 +1,5 @@
 {
-  "runs": 21,
+  "runs": 22,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -20,7 +20,8 @@
     "instead-of-replacing-my-dark-wood-kitchen-cabinets",
     "this-wool-rug-from-west-elm-is-colorful-and-easy-t",
     "this-dark-blue-modular-sectional-is-perfect-for-an",
-    "a-renter-mixed-cottagecore-antiques-and-dopamine-d"
+    "a-renter-mixed-cottagecore-antiques-and-dopamine-d",
+    "5-pro-tricks-to-make-your-laundry-room-100x-more-f"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -41,7 +42,8 @@
     "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
     "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
     "why-this-dark-blue-modular-sectional-fits-any-home",
-    "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment"
+    "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+    "5-pro-tricks-to-make-your-laundry-room-100x-more-functional"
   ],
   "last_run": "2026-12-03",
   "recent_tags": [
@@ -63,7 +65,8 @@
     "kitchen",
     "decor",
     "decor",
-    "decor"
+    "decor",
+    "home-organization"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -84,15 +87,16 @@
     "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
     "This Wool Rug From West Elm Is Colorful And Easy To Clean",
     "Why This Dark Blue Modular Sectional Fits Any Home",
-    "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment"
+    "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+    "5 Pro Tricks To Make Your Laundry Room 100X More Functional"
   ],
   "tag_counts": {
-    "home-organization": 4,
+    "home-organization": 5,
     "decor": 12,
     "kitchen": 3
   },
   "topic_rotation": {
-    "home-organization": 11,
+    "home-organization": 12,
     "decor": 7,
     "kitchen": 1
   }
