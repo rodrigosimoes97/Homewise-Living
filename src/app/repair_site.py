@@ -156,24 +156,40 @@ def _extract_post_body_and_meta(html_text: str) -> tuple[str, str, list[dict[str
             break
 
     body_html = ""
-    main_match = re.search(
-        r"<article\s+class=['\"]post-main['\"]>(.*?)</article>",
+    marker_match = re.search(
+        r"<!--\s*ARTICLE_BODY_START\s*-->(.*?)<!--\s*ARTICLE_BODY_END\s*-->",
         html_text,
         re.IGNORECASE | re.DOTALL,
     )
-    if main_match:
-        inner = main_match.group(1)
-        start_idx = 0
-        toc_end = re.search(r"<nav\s+class=['\"]toc(?:\s+mobile-toc)?['\"]>.*?</nav>", inner, re.IGNORECASE | re.DOTALL)
-        if toc_end:
-            start_idx = toc_end.end()
-        else:
-            tk_end = re.search(r"<div\s+class=['\"]takeaways[^'\"]*['\"]>.*?</div>", inner, re.IGNORECASE | re.DOTALL)
-            if tk_end:
-                start_idx = tk_end.end()
-        notice_match = re.search(r"<div\s+class=['\"]editorial-notice[^'\"]*['\"]>", inner[start_idx:], re.IGNORECASE)
-        end_idx = start_idx + notice_match.start() if notice_match else len(inner)
-        body_html = inner[start_idx:end_idx].strip()
+    if marker_match:
+        body_html = marker_match.group(1).strip()
+    else:
+        main_match = re.search(
+            r"<article\s+class=['\"]post-main['\"]>(.*?)</article>",
+            html_text,
+            re.IGNORECASE | re.DOTALL,
+        )
+        if main_match:
+            inner = main_match.group(1)
+            start_idx = 0
+            toc_end = re.search(r"<nav\s+class=['\"]toc(?:\s+mobile-toc)?['\"]>.*?</nav>", inner, re.IGNORECASE | re.DOTALL)
+            if toc_end:
+                start_idx = toc_end.end()
+            else:
+                tk_end = re.search(r"<div\s+class=['\"]takeaways[^'\"]*['\"]>.*?</div>", inner, re.IGNORECASE | re.DOTALL)
+                if tk_end:
+                    start_idx = tk_end.end()
+            notice_match = re.search(r"<div\s+class=['\"]editorial-notice[^'\"]*['\"]>", inner[start_idx:], re.IGNORECASE)
+            end_idx = start_idx + notice_match.start() if notice_match else len(inner)
+            body_html = inner[start_idx:end_idx].strip()
+
+    # Remove blocos de mídia auto-injetados para manter re-renderização 100% idempotente
+    body_html = re.sub(
+        r"<!--\s*AUTO_MEDIA_START\s*-->.*?<!--\s*AUTO_MEDIA_END\s*-->",
+        "",
+        body_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    ).strip()
 
     return body_html, alt_text, faq_items, date_modified
 
@@ -210,7 +226,7 @@ def _rerender_existing_posts(
         article_html, toc_items = site_mod._inject_h2_ids_and_collect_toc(
             site_mod._normalize_article_headings(body_html)
         )
-        related = site_mod._pick_related(posts, tag, slug)
+        related = site_mod._pick_related(posts, tag, slug, limit=8)
         same_tag_more = site_mod._pick_more_in_tag(posts, tag, slug, 2)
         next_post = site_mod._pick_next_post(posts, tag, slug)
 
@@ -224,6 +240,7 @@ def _rerender_existing_posts(
             "dateModified": date_modified or pub_str,
             "alt_text": alt_text or post_meta.get("title", ""),
             "faq": faq_items,
+            "gallery": post_meta.get("gallery", []),
         }
 
         rendered = site_mod._render_post_html(
@@ -288,9 +305,30 @@ def main() -> None:
     base_url = (Path(".") / ".base_url.tmp").read_text().strip() if (Path(".") / ".base_url.tmp").exists() else ""
     # Prefer env if running in Actions, fallback to canonical Cloudflare Pages URL
     import os
+    import sys
     base_url = (os.getenv("BASE_URL") or base_url or "https://homewise-living.pages.dev").strip().rstrip("/")
-
     site_title = (os.getenv("SITE_TITLE") or "Homewise Living").strip()
+
+    # Opcional: --fetch-gallery baixa imagens extras do Pexels para posts antigos sem galeria
+    if "--fetch-gallery" in sys.argv:
+        pexels_key = os.getenv("PEXELS_API_KEY", "").strip()
+        if pexels_key:
+            from .images import fetch_gallery_images
+            changed_posts = False
+            for p in filtered:
+                slug = str(p.get("slug") or "").strip()
+                if not slug or p.get("gallery"):
+                    continue
+                pub_str = str(p.get("date") or date.today().isoformat()).strip()
+                title = str(p.get("title") or slug.replace("-", " "))
+                tag_str = str(p.get("tag") or "home").replace("-", " ")
+                queries = [title, f"{tag_str} interior design", f"modern {tag_str} room detail"]
+                gal = fetch_gallery_images(pexels_key, queries, docs_dir, pub_str, slug, count=4)
+                if gal:
+                    p["gallery"] = gal
+                    changed_posts = True
+            if changed_posts:
+                posts_path.write_text(json.dumps(filtered[:200], indent=2), encoding="utf-8")
 
     # write_site_state regenerates index/tag/sitemap/robots/feed
     site_mod.write_site_state(docs_dir, base_url, site_title, filtered)

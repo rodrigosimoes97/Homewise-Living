@@ -23,7 +23,7 @@ ALLOWED_TAGS = {
 CONTENT_PROMPT = """\
 Write a high-quality, inspiring, and deeply practical home and lifestyle article for a discerning US audience.
 Return a strict JSON object only (no markdown, no code fences) with EXACTLY these keys:
-title, slug, meta_description, html, image_query, pin_title, pin_description, pin_keywords, alt_text, tag, faq, pin_educational, pin_problem_solution, pin_seo_search
+title, slug, meta_description, html, image_query, gallery_queries, pin_title, pin_description, pin_keywords, alt_text, tag, faq, pin_educational, pin_problem_solution, pin_seo_search
 
 CRITICAL JSON RULES (read carefully before generating):
 - NO literal newlines inside any JSON string value — use \\n instead.
@@ -79,7 +79,8 @@ For "faq": array of 3-5 objects [{{"question":"...","answer":"..."}}]. Helpful, 
 For "title": clear, high-CTR, accurate SEO title (40–70 chars) based on title_hint. Avoid sensationalist clickbait.
 For "slug": URL-friendly version of the title (lowercase, hyphens, max 80 chars, no extension).
 For "meta_description": 140–160 chars, compelling, keyword-rich and actionable.
-For "image_query": 3–5 word natural Pexels search query (e.g. "modern cozy kitchen storage", "minimalist living room interior").
+For "image_query": 3–5 word natural Pexels search query for the main hero photo (e.g. "modern cozy kitchen storage", "minimalist living room interior").
+For "gallery_queries": array of 3 distinct 3–5 word Pexels search queries showing complementary room angles, styling details, or materials related to the article (e.g. ["minimalist wooden shelving detail", "warm linen sofa texture", "bright organized entryway bench"]).
 For "pin_title": 40–70 chars, benefit-driven and clickable for US Pinterest audience.
 For "pin_description": 150–250 chars. Engaging, natural US English highlighting aesthetic and practical benefits, weaving in 2-3 search phrases with a clear CTA (e.g. "Save this for your next home project!", "Pin this for easy home inspiration!").
 For "pin_keywords": 4–6 authentic US search phrases (2–3 words each, comma-separated).
@@ -141,6 +142,21 @@ def generate_article(
     final_tag = normalize_tag(str(payload.get("tag", ""))) or normalize_tag(topic.tag) or "home-organization"
     payload["slug"] = cleaned_slug
     payload["tag"] = final_tag
+
+    raw_gallery_queries = payload.get("gallery_queries")
+    gallery_queries: list[str] = []
+    if isinstance(raw_gallery_queries, list):
+        for q in raw_gallery_queries:
+            q_str = str(q or "").strip()
+            if q_str and q_str not in gallery_queries:
+                gallery_queries.append(q_str)
+    if not gallery_queries:
+        gallery_queries = [
+            payload["image_query"].strip(),
+            f"{topic.name} interior detail",
+            f"modern {final_tag.replace('-', ' ')} aesthetic",
+        ]
+    payload["gallery_queries"] = gallery_queries[:4]
 
     # pin_title e pin_description
     pin_title = str(payload.get("pin_title", "")).strip()

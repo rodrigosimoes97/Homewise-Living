@@ -13,7 +13,7 @@ from typing import Any
 from .config import load_settings
 from .content import generate_article, normalize_tag, validate_article_quality
 from .gemini_client import GeminiClient
-from .images import create_pinterest_image, fetch_hero_image
+from .images import create_pinterest_image, fetch_gallery_images, fetch_hero_image
 from .pinterest_api import create_pin
 from .pinterest_drafts import write_draft_pack, PINTEREST_BEST_HOURS_US
 from .site import publish_post
@@ -365,6 +365,23 @@ def main() -> None:
                 post["image_query"],
                 settings.repo_root / "docs" / hero_rel,
             )
+
+            # Galeria adicional (4 fotos) para carrossel e imagens internas do artigo
+            gallery_queries = list(post.get("gallery_queries") or [post["image_query"]])
+            if post["image_query"] not in gallery_queries:
+                gallery_queries.append(post["image_query"])
+            try:
+                post["gallery"] = fetch_gallery_images(
+                    api_key=settings.pexels_api_key,
+                    queries=gallery_queries,
+                    docs_dir=settings.repo_root / "docs",
+                    date_prefix=today.isoformat(),
+                    slug=str(post["slug"]),
+                    count=4,
+                )
+            except Exception as gal_exc:
+                LOG.warning("[%s] Falha ao buscar galeria extra (não fatal): %s", slot_label, gal_exc)
+                post["gallery"] = []
 
             record = publish_post(
                 docs_dir=settings.repo_root / "docs",

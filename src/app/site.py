@@ -127,7 +127,7 @@ def publish_post(
     posts = _load_posts(docs_dir / "posts.json")
 
     tag = post.get("tag", "home-organization")
-    related = _pick_related(posts, tag, post.get("slug", ""))
+    related = _pick_related(posts, tag, post.get("slug", ""), limit=8)
     same_tag_more = _pick_more_in_tag(posts, tag, post.get("slug", ""), 2)
     next_post = _pick_next_post(posts, tag, post.get("slug", ""))
     article_html, toc_items = _inject_h2_ids_and_collect_toc(
@@ -150,7 +150,7 @@ def publish_post(
     )
     (docs_dir / f"{post['slug']}.html").write_text(page_html, encoding="utf-8")
 
-    record = {
+    record: dict[str, object] = {
         "slug": post["slug"],
         "title": post["title"],
         "description": post["meta_description"],
@@ -159,6 +159,10 @@ def publish_post(
         "hero": hero_path_rel,
         "tag": tag,
     }
+    gallery_items = _resolve_post_gallery(post, str(post["slug"]), docs_dir)
+    if gallery_items:
+        record["gallery"] = gallery_items
+
     posts = [record] + [p for p in posts if p.get("slug") != post["slug"]]
     write_site_state(docs_dir, base_url, site_title, posts)
     return record
@@ -246,13 +250,13 @@ def _inject_internal_links(html: str, related: list[dict[str, str]], tag: str) -
 
 
 def _pick_related(
-    posts: list[dict[str, str]], tag: str, current_slug: str
+    posts: list[dict[str, str]], tag: str, current_slug: str, limit: int = 3
 ) -> list[dict[str, str]]:
     same_tag = [p for p in posts if p.get("slug") != current_slug and p.get("tag") == tag]
-    if len(same_tag) >= 3:
-        return same_tag[:3]
+    if len(same_tag) >= limit:
+        return same_tag[:limit]
     fallback = [p for p in posts if p.get("slug") != current_slug and p not in same_tag]
-    return (same_tag + fallback)[:3]
+    return (same_tag + fallback)[:limit]
 
 
 def _pick_next_post(
@@ -373,6 +377,354 @@ def _tag_intro(tag: str) -> str:
     )
 
 # ─────────────────────────────────────────────────────────────────────────────
+# RENDER: POST MEDIA, CAROUSEL & LIGHTBOX HELPERS
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _resolve_post_gallery(
+    post: dict[str, object],
+    post_slug: str,
+    docs_dir: Path | None = None,
+) -> list[dict[str, str]]:
+    """Normaliza e valida imagens extras da galeria do post (ou descobre no disco)."""
+    items: list[dict[str, str]] = []
+    seen_srcs: set[str] = set()
+    raw_gallery = post.get("gallery")
+    if isinstance(raw_gallery, list):
+        for idx, entry in enumerate(raw_gallery, 1):
+            if not isinstance(entry, dict):
+                continue
+            src = str(entry.get("src") or "").strip().lstrip("/")
+            if not src or src in seen_srcs:
+                continue
+            if docs_dir is not None and not (docs_dir / src).exists():
+                continue
+            seen_srcs.add(src)
+            alt = str(entry.get("alt") or f"{post.get('title', 'Home interior')} — detail {idx}").strip()
+            caption = str(entry.get("caption") or alt).strip()
+            items.append({"src": src, "alt": alt, "caption": caption})
+
+    # Descobre automaticamente imagens *_<slug>_gallery_*.jpeg existentes em docs/assets/
+    if not items and docs_dir is not None and post_slug:
+        assets_dir = docs_dir / "assets"
+        if assets_dir.exists():
+            matches = sorted(assets_dir.glob(f"*_{post_slug}_gallery_*.jpeg"))
+            for idx, path in enumerate(matches[:6], 1):
+                rel = f"assets/{path.name}"
+                if rel in seen_srcs:
+                    continue
+                seen_srcs.add(rel)
+                title_str = str(post.get("title") or "Home design inspiration").strip()
+                items.append({
+                    "src": rel,
+                    "alt": f"{title_str} — detail view {idx}",
+                    "caption": f"Visual detail {idx} — {title_str}",
+                })
+    return items
+
+
+def _render_hero_showcase(
+    hero_clean: str,
+    hero_webp: str,
+    has_webp: bool,
+    alt_text_safe: str,
+    tag_label: str,
+    gallery: list[dict[str, str]],
+) -> str:
+    """Renderiza o hero moderno: Bento showcase quando há galeria ou frame editorial interativo."""
+    img_tag = (
+        f"<img src='{escape(hero_clean)}' alt='{alt_text_safe}' "
+        f"width='1200' height='630' fetchpriority='high' loading='eager'>"
+    )
+    hero_picture = (
+        f"<picture><source srcset='{escape(hero_webp)}' type='image/webp'>{img_tag}</picture>"
+        if has_webp
+        else img_tag
+    )
+    total_photos = 1 + len(gallery)
+
+    if len(gallery) >= 2:
+        tile_1 = gallery[0]
+        tile_2 = gallery[1]
+        extra_count = max(0, len(gallery) - 2)
+        more_overlay = (
+            f"<span class='hero-more-badge'>+{extra_count} more</span>"
+            if extra_count > 0
+            else "<span class='hero-tile-zoom' aria-hidden='true'>↗</span>"
+        )
+        return (
+            "<div class='post-hero-showcase'>"
+            "<figure class='post-hero-figure hero-main-frame'>"
+            f"<button type='button' class='hero-media-trigger' "
+            f"data-lightbox-trigger='0' data-lightbox-src='{escape(hero_clean)}' "
+            f"data-lightbox-alt='{alt_text_safe}' "
+            f"data-lightbox-caption='{escape(tag_label)} — {alt_text_safe}' "
+            f"aria-label='Open full size hero photo'>"
+            f"{hero_picture}"
+            f"<span class='hero-expand-pill'>Gallery · {total_photos} photos ↗</span>"
+            "</button>"
+            f"<figcaption class='hero-caption'>{escape(tag_label)} — {alt_text_safe}</figcaption>"
+            "</figure>"
+            "<div class='hero-side-grid'>"
+            f"<button type='button' class='hero-tile' data-lightbox-trigger='1' "
+            f"data-lightbox-src='{escape(tile_1['src'])}' "
+            f"data-lightbox-alt='{escape(tile_1['alt'])}' "
+            f"data-lightbox-caption='{escape(tile_1['caption'])}' "
+            f"aria-label='Inspect gallery photo 2'>"
+            f"<img src='{escape(tile_1['src'])}' alt='{escape(tile_1['alt'])}' width='560' height='360' loading='eager'>"
+            "<span class='hero-tile-zoom' aria-hidden='true'>↗</span>"
+            "</button>"
+            f"<button type='button' class='hero-tile' data-lightbox-trigger='2' "
+            f"data-lightbox-src='{escape(tile_2['src'])}' "
+            f"data-lightbox-alt='{escape(tile_2['alt'])}' "
+            f"data-lightbox-caption='{escape(tile_2['caption'])}' "
+            f"aria-label='Inspect gallery photo 3'>"
+            f"<img src='{escape(tile_2['src'])}' alt='{escape(tile_2['alt'])}' width='560' height='360' loading='eager'>"
+            f"{more_overlay}"
+            "</button>"
+            "</div>"
+            "</div>"
+        )
+
+    return (
+        "<figure class='post-hero-figure post-hero-single'>"
+        f"<button type='button' class='hero-media-trigger' "
+        f"data-lightbox-trigger='0' data-lightbox-src='{escape(hero_clean)}' "
+        f"data-lightbox-alt='{alt_text_safe}' "
+        f"data-lightbox-caption='{escape(tag_label)} — {alt_text_safe}' "
+        f"aria-label='Expand article photo'>"
+        f"{hero_picture}"
+        "<span class='hero-expand-pill'>Expand view ↗</span>"
+        "</button>"
+        f"<figcaption class='hero-caption'>{escape(tag_label)} — {alt_text_safe}</figcaption>"
+        "</figure>"
+    )
+
+
+def _render_editorial_carousel(
+    slides: list[dict[str, str]],
+    carousel_id: str,
+    eyebrow: str,
+    title: str,
+    is_lookbook: bool = False,
+    lightbox_offset: int = 1,
+) -> str:
+    """Renderiza carrossel editorial horizontal com snap scroll, contador, setas e miniaturas."""
+    if not slides:
+        return ""
+
+    total = len(slides)
+    total_str = f"{total:02d}"
+    slide_html_parts: list[str] = []
+    dot_html_parts: list[str] = []
+    thumb_html_parts: list[str] = []
+
+    for idx, item in enumerate(slides):
+        active_cls = " is-active" if idx == 0 else ""
+        if is_lookbook:
+            href = escape(item["href"])
+            tag_lbl = escape(item.get("tag", "").replace("-", " "))
+            card_title = escape(item.get("title", ""))
+            src = escape(item["src"])
+            alt = escape(item.get("alt") or item.get("title") or "")
+            slide_html_parts.append(
+                "<div class='carousel-slide'>"
+                f"<a href='{href}' class='carousel-card carousel-card-link'>"
+                "<span class='carousel-media'>"
+                f"<img src='{src}' alt='{alt}' width='640' height='400' loading='lazy'>"
+                f"<span class='carousel-tag-pill'>{tag_lbl}</span>"
+                "</span>"
+                "<span class='carousel-card-body'>"
+                f"<span class='carousel-card-title'>{card_title}</span>"
+                "<span class='carousel-card-cta'>Explore space →</span>"
+                "</span>"
+                "</a>"
+                "</div>"
+            )
+        else:
+            src = escape(item["src"])
+            alt = escape(item["alt"])
+            caption = escape(item["caption"])
+            lb_idx = lightbox_offset + idx
+            slide_html_parts.append(
+                "<div class='carousel-slide'>"
+                "<figure class='carousel-card carousel-card-photo'>"
+                f"<button type='button' class='carousel-photo-btn' "
+                f"data-lightbox-trigger='{lb_idx}' data-lightbox-src='{src}' "
+                f"data-lightbox-alt='{alt}' data-lightbox-caption='{caption}' "
+                f"aria-label='Zoom image {idx + 1}: {alt}'>"
+                f"<img src='{src}' alt='{alt}' width='760' height='475' loading='lazy'>"
+                f"<span class='carousel-index-badge'>{idx + 1:02d}</span>"
+                "<span class='carousel-zoom-pill'>Zoom ↗</span>"
+                "</button>"
+                f"<figcaption class='carousel-caption'>{caption}</figcaption>"
+                "</figure>"
+                "</div>"
+            )
+            thumb_html_parts.append(
+                f"<button type='button' class='carousel-thumb{active_cls}' "
+                f"data-carousel-dot='{idx}' aria-label='Go to photo {idx + 1}'>"
+                f"<img src='{src}' alt='' width='96' height='60' loading='lazy'>"
+                "</button>"
+            )
+
+        dot_html_parts.append(
+            f"<button type='button' class='carousel-dot{active_cls}' "
+            f"data-carousel-dot='{idx}' aria-label='Slide {idx + 1}'></button>"
+        )
+
+    thumbs_block = (
+        f"<div class='carousel-thumbs'>{''.join(thumb_html_parts)}</div>"
+        if thumb_html_parts
+        else ""
+    )
+    variant_cls = " is-lookbook" if is_lookbook else " is-gallery"
+
+    return (
+        f"<section class='editorial-carousel{variant_cls} reveal' data-carousel id='{escape(carousel_id)}' "
+        f"aria-roledescription='carousel' aria-label='{escape(title)}'>"
+        "<div class='carousel-header'>"
+        "<div class='carousel-title-group'>"
+        f"<span class='carousel-eyebrow'>{escape(eyebrow)}</span>"
+        f"<h3 class='carousel-heading'>{escape(title)}</h3>"
+        "</div>"
+        "<div class='carousel-controls'>"
+        f"<span class='carousel-counter' data-carousel-counter>01 / {total_str}</span>"
+        "<button type='button' class='carousel-btn' data-carousel-prev aria-label='Previous slide'>←</button>"
+        "<button type='button' class='carousel-btn' data-carousel-next aria-label='Next slide'>→</button>"
+        "</div>"
+        "</div>"
+        f"<div class='carousel-track' data-carousel-track tabindex='0'>{''.join(slide_html_parts)}</div>"
+        "<div class='carousel-footer'>"
+        f"{thumbs_block}"
+        f"<div class='carousel-dots'>{''.join(dot_html_parts)}</div>"
+        "</div>"
+        "</section>"
+    )
+
+
+def _render_inline_editorial_figure(
+    item: dict[str, str],
+    fig_num: int,
+    lightbox_idx: int,
+) -> str:
+    """Renderiza uma figura editorial intermediária clicável dentro do corpo do artigo."""
+    src = escape(item["src"])
+    alt = escape(item["alt"])
+    caption = escape(item["caption"])
+    return (
+        "<figure class='inline-editorial-figure reveal'>"
+        f"<button type='button' class='inline-fig-trigger' "
+        f"data-lightbox-trigger='{lightbox_idx}' data-lightbox-src='{src}' "
+        f"data-lightbox-alt='{alt}' data-lightbox-caption='{caption}' "
+        f"aria-label='Expand figure {fig_num:02d}'>"
+        f"<img src='{src}' alt='{alt}' width='960' height='600' loading='lazy'>"
+        "<span class='inline-fig-zoom'>Expand ↗</span>"
+        "</button>"
+        "<figcaption class='inline-fig-caption'>"
+        f"<span class='inline-fig-badge'>FIG. {fig_num:02d}</span>"
+        f"<span>{caption}</span>"
+        "</figcaption>"
+        "</figure>"
+    )
+
+
+def _inject_article_media(
+    article_html: str,
+    gallery: list[dict[str, str]],
+    related_posts: list[dict[str, str]],
+    tag: str,
+) -> str:
+    """
+    Insere carrossel moderno e imagens editoriais ao longo das seções do artigo,
+    envolvendo blocos injetados com marcadores para re-renderização idempotente.
+    """
+    h2_matches = [
+        m for m in re.finditer(r"<h2\b[^>]*>.*?</h2>", article_html, flags=re.IGNORECASE | re.DOTALL)
+        if "helpful resources" not in re.sub(r"<[^>]+>", "", m.group(0)).lower()
+        and "faq" != re.sub(r"<[^>]+>", "", m.group(0)).strip().lower()
+    ]
+
+    def _wrap_auto(block: str) -> str:
+        return f"<!-- AUTO_MEDIA_START -->{block}<!-- AUTO_MEDIA_END -->"
+
+    insertions: list[tuple[int, str]] = []
+
+    if len(gallery) >= 2:
+        # Carrossel com todas as fotos próprias da galeria após a 1ª seção H2
+        carousel_html = _render_editorial_carousel(
+            slides=gallery,
+            carousel_id="article-gallery",
+            eyebrow="Visual Gallery",
+            title="Inside the Space & Details",
+            is_lookbook=False,
+            lightbox_offset=1,
+        )
+        # Figuras editoriais intermediárias para quebrar seções seguintes
+        extra_figs: list[str] = []
+        for idx, g_item in enumerate(gallery[:2]):
+            extra_figs.append(
+                _render_inline_editorial_figure(g_item, fig_num=idx + 2, lightbox_idx=1 + idx)
+            )
+
+        if len(h2_matches) >= 2:
+            insertions.append((h2_matches[1].start(), _wrap_auto(carousel_html)))
+            if len(h2_matches) >= 3 and len(extra_figs) >= 1:
+                insertions.append((h2_matches[2].start(), _wrap_auto(extra_figs[0])))
+            if len(h2_matches) >= 4 and len(extra_figs) >= 2:
+                insertions.append((h2_matches[3].start(), _wrap_auto(extra_figs[1])))
+        elif len(h2_matches) == 1:
+            insertions.append((h2_matches[0].end(), _wrap_auto(carousel_html)))
+        else:
+            return article_html + _wrap_auto(carousel_html)
+    else:
+        # Fallback elegante para artigos com apenas 1 hero: Lookbook visual de artigos reais
+        lookbook_slides: list[dict[str, str]] = []
+        for item in related_posts:
+            hero = str(item.get("hero") or "").strip().lstrip("/")
+            slug = (item.get("slug") or item.get("url", "").replace(".html", "")).strip().lstrip("/")
+            if not hero or not slug:
+                continue
+            lookbook_slides.append({
+                "src": hero,
+                "alt": str(item.get("title") or ""),
+                "title": str(item.get("title") or ""),
+                "tag": str(item.get("tag") or tag),
+                "href": f"/{slug}",
+            })
+            if len(lookbook_slides) >= 6:
+                break
+
+        if lookbook_slides:
+            tag_pretty = str(tag).replace("-", " ").title()
+            carousel_html = _render_editorial_carousel(
+                slides=lookbook_slides,
+                carousel_id="article-gallery",
+                eyebrow="Curated Lookbook",
+                title=f"Visual {tag_pretty} Ideas to Explore",
+                is_lookbook=True,
+            )
+            if len(h2_matches) >= 2:
+                insertions.append((h2_matches[1].start(), _wrap_auto(carousel_html)))
+            else:
+                sources_pos = article_html.lower().find("<section class='scientific-sources'")
+                if sources_pos == -1:
+                    sources_pos = article_html.lower().find('<section class="scientific-sources"')
+                if sources_pos != -1:
+                    insertions.append((sources_pos, _wrap_auto(carousel_html)))
+                else:
+                    return article_html + _wrap_auto(carousel_html)
+
+    if not insertions:
+        return article_html
+
+    # Aplica inserções do fim para o início para preservar índices
+    result = article_html
+    for pos, snippet in sorted(insertions, key=lambda x: x[0], reverse=True):
+        result = result[:pos] + snippet + result[pos:]
+    return result
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # RENDER: POST PAGE
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -393,6 +745,7 @@ def _render_post_html(
     post_slug = str(post["slug"]).strip()
     canonical = f"{public_base}/{post_slug}"
     tag = post.get("tag", "home-organization")
+    tag_label = str(tag).replace("-", " ")
     tag_url = f"{public_base}/tag/{tag}"
     hero_clean = hero_path_rel.lstrip("/")
     og_image = f"{public_base}/{hero_clean}"
@@ -410,9 +763,8 @@ def _render_post_html(
 
     breadcrumb_html = (
         f"<nav aria-label='breadcrumb' class='breadcrumb'>"
-        f"<a href='/'>Home</a> › "
-        f"<a href='/tag/{escape(str(tag))}'>{escape(str(tag)).replace('-', ' ')}</a> › "
-        f"<span>{escape(str(post['title']))}</span>"
+        f"<a href='/'>Home</a> <span aria-hidden='true'>/</span> "
+        f"<a href='/tag/{escape(str(tag))}'>{escape(tag_label)}</a>"
         f"</nav>"
     )
 
@@ -516,36 +868,85 @@ def _render_post_html(
 
     related_block = ""
     if related:
-        related_cards = "".join(_render_post_card(item, Path("."), "/", compact=True, asset_prefix="") for item in related[:3])
-        related_block = (
-            "<section class='more-journal reveal'>"
-            "<div class='journal-head'>"
-            f"<h2>More from {escape(site_title)}</h2>"
-            "<a href='/#latest' class='journal-all'>All notes →</a>"
-            "</div>"
-            f"<div class='post-grid journal-grid'>{related_cards}</div>"
-            f"{next_block}"
-            "</section>"
-        )
+        related_slides: list[dict[str, str]] = []
+        for item in related[:8]:
+            rel_hero = str(item.get("hero") or "").strip().lstrip("/")
+            rel_slug = (item.get("slug") or item.get("url", "").replace(".html", "")).strip().lstrip("/")
+            if not rel_slug:
+                continue
+            related_slides.append({
+                "src": rel_hero or hero_clean,
+                "alt": str(item.get("title") or ""),
+                "title": str(item.get("title") or ""),
+                "tag": str(item.get("tag") or tag),
+                "href": f"/{rel_slug}",
+            })
+        if len(related_slides) > 3:
+            journal_carousel = _render_editorial_carousel(
+                slides=related_slides,
+                carousel_id="more-journal-carousel",
+                eyebrow="Editorial Archive",
+                title=f"More from {site_title}",
+                is_lookbook=True,
+            )
+            related_block = (
+                "<section class='more-journal reveal'>"
+                f"{journal_carousel}"
+                f"{next_block}"
+                "</section>"
+            )
+        else:
+            related_cards = "".join(_render_post_card(item, Path("."), "/", compact=True, asset_prefix="") for item in related[:3])
+            related_block = (
+                "<section class='more-journal reveal'>"
+                "<div class='journal-head'>"
+                f"<h2>More from {escape(site_title)}</h2>"
+                "<a href='/#latest' class='journal-all'>All notes →</a>"
+                "</div>"
+                f"<div class='post-grid journal-grid'>{related_cards}</div>"
+                f"{next_block}"
+                "</section>"
+            )
     elif next_block:
         related_block = f"<section class='more-journal reveal'>{next_block}</section>"
 
-    takeaway_items = "".join(f"<li>{escape(item)}</li>" for item in key_takeaways)
+    takeaway_items = "".join(
+        f"<li><span class='takeaway-num'>{idx + 1:02d}</span><span>{escape(item)}</span></li>"
+        for idx, item in enumerate(key_takeaways)
+    )
 
     # Emite <source type='image/webp'> somente se o arquivo .webp realmente existir em docs/
     _hero_stem, _dot, _hero_ext_only = hero_clean.rpartition(".")
     hero_webp = (_hero_stem + ".webp") if _hero_ext_only.lower() in ("jpg", "jpeg", "png") else ""
     has_webp = bool(hero_webp and docs_dir is not None and (docs_dir / hero_webp).exists())
-    # Fallback: usa titulo do post se alt_text nao estiver definido
     alt_text_safe = escape(str(post.get("alt_text", "") or post.get("title", "")))
-    img_tag = (
-        f"<img src='{escape(hero_clean)}' alt='{alt_text_safe}' "
-        f"width='1200' height='630' fetchpriority='high' loading='eager'>"
+
+    gallery_items = _resolve_post_gallery(post, post_slug, docs_dir)
+    hero_showcase_html = _render_hero_showcase(
+        hero_clean=hero_clean,
+        hero_webp=hero_webp,
+        has_webp=has_webp,
+        alt_text_safe=alt_text_safe,
+        tag_label=tag_label,
+        gallery=gallery_items,
     )
-    hero_picture = (
-        f"<picture><source srcset='{escape(hero_webp)}' type='image/webp'>{img_tag}</picture>"
-        if has_webp
-        else img_tag
+
+    enriched_article_html = _inject_article_media(
+        article_html=article_html,
+        gallery=gallery_items,
+        related_posts=related,
+        tag=str(tag),
+    )
+    has_in_article_carousel = "id='article-gallery'" in enriched_article_html
+    gallery_jump_html = (
+        "<a href='#article-gallery' class='meta-action-pill'>Visual Gallery ↓</a>"
+        if has_in_article_carousel
+        else ""
+    )
+    sidebar_gallery_link = (
+        "<li><a href='#article-gallery'>Visual gallery</a></li>"
+        if has_in_article_carousel
+        else ""
     )
 
     fonts = _google_fonts_html()
@@ -561,6 +962,21 @@ def _render_post_html(
         "<div class='editorial-notice reveal'>"
         "<h3>Editorial Transparency & Affiliate Disclosure</h3>"
         "<p>This article is independently written and may contain affiliate links. If you purchase through our links, we may earn a small commission at no additional cost to you. We only recommend products we genuinely believe are useful. Our editorial content is never influenced by advertisers or affiliate partnerships.</p>"
+        "</div>"
+    )
+
+    lightbox_modal = (
+        "<div id='editorial-lightbox' class='editorial-lightbox' role='dialog' aria-modal='true' aria-label='Photo viewer' hidden>"
+        "<button type='button' class='lightbox-close' data-lightbox-close aria-label='Close photo viewer'>✕</button>"
+        "<button type='button' class='lightbox-nav lightbox-prev' data-lightbox-prev aria-label='Previous photo'>←</button>"
+        "<div class='lightbox-stage'>"
+        "<img src='' alt='' class='lightbox-img' data-lightbox-img>"
+        "<div class='lightbox-meta'>"
+        "<span class='lightbox-counter' data-lightbox-counter>1 / 1</span>"
+        "<p class='lightbox-caption' data-lightbox-caption></p>"
+        "</div>"
+        "</div>"
+        "<button type='button' class='lightbox-nav lightbox-next' data-lightbox-next aria-label='Next photo'>→</button>"
         "</div>"
     )
 
@@ -609,39 +1025,59 @@ def _render_post_html(
 {_render_site_header(site_title, active=str(tag))}
 <main class='post-shell'>
   <header class='post-hero-header'>
-    <a href='/' class='back-link'>← Back to journal</a>
+    <div class='post-topbar'>
+      <a href='/' class='back-link'>← Back to journal</a>
+      {breadcrumb_html}
+    </div>
+    <div class='post-category-row'>
+      <a href='/tag/{escape(str(tag))}' class='post-tag-pill'>{escape(tag_label)}</a>
+      <span class='post-read-pill'>{reading_time} min read</span>
+      {gallery_jump_html}
+    </div>
     <h1>{escape(str(post['title']))}</h1>
-    <div class='post-meta-grid'>
-      <div class='meta-cell'><span class='meta-label'>Written by</span><span class='meta-value'>RodrigoS</span></div>
+    <div class='post-meta-grid post-meta-bar'>
+      <div class='meta-cell meta-author-cell'>
+        <span class='author-avatar' aria-hidden='true'>RS</span>
+        <div class='meta-author-text'>
+          <span class='meta-label'>Written by</span>
+          <span class='meta-value'>RodrigoS</span>
+        </div>
+      </div>
       <div class='meta-cell'><span class='meta-label'>Published</span><span class='meta-value'>{escape(display_date)}</span></div>
       <div class='meta-cell'><span class='meta-label'>Reading time</span><span class='meta-value'>{reading_time} minutes</span></div>
-      <div class='meta-cell'><span class='meta-label'>Filed under</span><a class='meta-value meta-link' href='/tag/{escape(str(tag))}'>{escape(str(tag).replace('-', ' '))}</a></div>
+      <div class='meta-cell'><span class='meta-label'>Filed under</span><a class='meta-value meta-link' href='/tag/{escape(str(tag))}'>{escape(tag_label)}</a></div>
     </div>
-    <figure class='post-hero-figure'>
-      {hero_picture}
-      <figcaption class='hero-caption'>{escape(str(tag).replace('-', ' '))} — {alt_text_safe}</figcaption>
-    </figure>
+    {hero_showcase_html}
   </header>
 
   <div class='post-layout'>
     <article class='post-main'>
       {recipe_toolbar}
       {recipe_summary}
-      <div class='quick-answer reveal'>{escape(quick_answer)}</div>
-      <div class='takeaways reveal'><h2>Key takeaways</h2><ul>{takeaway_items}</ul></div>
+      <div class='editorial-bento reveal'>
+        <div class='bento-lead'>
+          <span class='bento-eyebrow'>At a glance</span>
+          <div class='quick-answer'>{escape(quick_answer)}</div>
+        </div>
+        <div class='takeaways'>
+          <h2>Key takeaways</h2>
+          <ul>{takeaway_items}</ul>
+        </div>
+      </div>
       {toc_block.replace("nav class='toc'", "nav class='toc mobile-toc'") if toc_block else ""}
-      {article_html}
+      <!-- ARTICLE_BODY_START -->{enriched_article_html}<!-- ARTICLE_BODY_END -->
       {editorial_notice}
     </article>
     <aside class='post-sidebar'>
       <div class='sidebar-sticky'>
         {toc_block.replace("nav class='toc'", "nav class='toc sidebar-toc'") if toc_block else ""}
         <div class='sidebar-share'>
-          <h2>Share</h2>
+          <h2>Share &amp; Explore</h2>
           <ul>
             <li><button type='button' class='share-action' data-copy-link>Copy link</button></li>
-            <li><a href='{pin_share_url}' target='_blank' rel='noopener noreferrer'>Pinterest</a></li>
-            <li><a href='/tag/{escape(str(tag))}'>More in {escape(str(tag).replace('-', ' '))}</a></li>
+            <li><a href='{pin_share_url}' target='_blank' rel='noopener noreferrer'>Save to Pinterest</a></li>
+            {sidebar_gallery_link}
+            <li><a href='/tag/{escape(str(tag))}'>More in {escape(tag_label)}</a></li>
           </ul>
         </div>
       </div>
@@ -651,6 +1087,7 @@ def _render_post_html(
   {related_block}
 </main>
 {_render_site_footer(site_title)}
+{lightbox_modal}
 <button type='button' class='back-to-top' aria-label='Back to top'>↑</button>
 <script>{_back_to_top_js()}</script>
 </body>
@@ -1403,6 +1840,129 @@ def _back_to_top_js() -> str:
       });
     }, { rootMargin: '-18% 0px -68% 0px' });
     headings.forEach((h) => tocIo.observe(h));
+  }
+
+  // Modern horizontal carousels (gallery & curated lookbook)
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('[data-carousel-track]');
+    const slides = Array.from(root.querySelectorAll('.carousel-slide'));
+    if (!track || !slides.length) return;
+    const prevBtn = root.querySelector('[data-carousel-prev]');
+    const nextBtn = root.querySelector('[data-carousel-next]');
+    const counter = root.querySelector('[data-carousel-counter]');
+    const dots = Array.from(root.querySelectorAll('.carousel-dot'));
+    const thumbs = Array.from(root.querySelectorAll('.carousel-thumb'));
+    let activeIdx = 0;
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const syncUI = (idx) => {
+      activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      if (counter) counter.textContent = pad(activeIdx + 1) + ' / ' + pad(slides.length);
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
+    };
+
+    const goTo = (idx) => {
+      const targetIdx = (idx + slides.length) % slides.length;
+      const target = slides[targetIdx];
+      if (target) {
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        syncUI(targetIdx);
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+    dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.carouselDot || 0))));
+    thumbs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.carouselDot || 0))));
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIdx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activeIdx - 1); }
+    });
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const left = track.scrollLeft;
+        let closest = 0;
+        let minDiff = Infinity;
+        slides.forEach((s, i) => {
+          const diff = Math.abs((s.offsetLeft - track.offsetLeft) - left);
+          if (diff < minDiff) { minDiff = diff; closest = i; }
+        });
+        syncUI(closest);
+      }, 60);
+    }, { passive: true });
+    syncUI(0);
+  });
+
+  // Architectural Lightbox for hero, gallery & inline figures
+  const lb = document.getElementById('editorial-lightbox');
+  if (lb) {
+    const lbImg = lb.querySelector('[data-lightbox-img]');
+    const lbCap = lb.querySelector('[data-lightbox-caption]');
+    const lbCnt = lb.querySelector('[data-lightbox-counter]');
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    const items = [];
+    const seen = new Set();
+    triggers.forEach((el) => {
+      const src = el.getAttribute('data-lightbox-src');
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      items.push({
+        src,
+        alt: el.getAttribute('data-lightbox-alt') || '',
+        caption: el.getAttribute('data-lightbox-caption') || '',
+      });
+    });
+
+    let lbIdx = 0;
+    const renderLb = () => {
+      if (!items.length || !lbImg) return;
+      const item = items[lbIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      if (lbCap) lbCap.textContent = item.caption;
+      if (lbCnt) lbCnt.textContent = (lbIdx + 1) + ' / ' + items.length;
+    };
+
+    const openLb = (src) => {
+      const found = items.findIndex((i) => i.src === src);
+      lbIdx = found >= 0 ? found : 0;
+      renderLb();
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLb = () => {
+      lb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(() => { lb.hidden = true; }, 200);
+    };
+
+    triggers.forEach((el) => {
+      el.addEventListener('click', () => openLb(el.getAttribute('data-lightbox-src')));
+    });
+
+    const prevLb = lb.querySelector('[data-lightbox-prev]');
+    const nextLb = lb.querySelector('[data-lightbox-next]');
+    const closeBtn = lb.querySelector('[data-lightbox-close]');
+    if (prevLb) prevLb.addEventListener('click', () => { lbIdx = (lbIdx - 1 + items.length) % items.length; renderLb(); });
+    if (nextLb) nextLb.addEventListener('click', () => { lbIdx = (lbIdx + 1) % items.length; renderLb(); });
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % items.length; renderLb(); }
+      if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + items.length) % items.length; renderLb(); }
+    });
   }
 })();"""
 

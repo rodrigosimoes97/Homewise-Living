@@ -7,21 +7,43 @@ import requests
 from PIL import Image, ImageDraw, ImageFont
 
 
-def _pexels_photo_url(api_key: str, query: str, orientation: str = "landscape") -> str:
+def _pexels_search_photos(
+    api_key: str,
+    query: str,
+    orientation: str = "landscape",
+    per_page: int = 8,
+) -> list[dict]:
+    """Busca lista de fotos no Pexels para uma query e orientação."""
     headers = {"Authorization": api_key}
     response = requests.get(
         "https://api.pexels.com/v1/search",
         headers=headers,
-        params={"query": query, "orientation": orientation, "per_page": 5},
+        params={"query": query, "orientation": orientation, "per_page": per_page},
         timeout=40,
     )
     response.raise_for_status()
     photos = response.json().get("photos", [])
     if not photos and orientation == "portrait":
-        return _pexels_photo_url(api_key, query, "landscape")
+        return _pexels_search_photos(api_key, query, "landscape", per_page=per_page)
+    return photos
+
+
+def _pexels_photo_url(api_key: str, query: str, orientation: str = "landscape") -> str:
+    photos = _pexels_search_photos(api_key, query, orientation=orientation, per_page=5)
     if not photos:
         raise ValueError(f"No Pexels photos for query: {query}")
     return random.choice(photos)["src"]["large2x"]
+
+
+def _download_and_save_jpeg(url: str, out_path: Path, max_dim: int = 1200, quality: int = 85) -> Path:
+    jpeg_path = out_path.with_suffix(".jpeg")
+    jpeg_path.parent.mkdir(parents=True, exist_ok=True)
+    response = requests.get(url, stream=True, timeout=40)
+    response.raise_for_status()
+    img = Image.open(response.raw).convert("RGB")
+    img.thumbnail((max_dim, max_dim), Image.Resampling.LANCZOS)
+    img.save(jpeg_path, "JPEG", quality=quality, optimize=True)
+    return jpeg_path
 
 
 def fetch_hero_image(api_key: str, query: str, out_path: Path) -> Path:
@@ -30,16 +52,82 @@ def fetch_hero_image(api_key: str, query: str, out_path: Path) -> Path:
     Retorna o Path real do arquivo salvo (sempre .jpeg).
     A extensão do out_path é ignorada — sempre salva como .jpeg.
     """
-    jpeg_path = out_path.with_suffix(".jpeg")
     url = _pexels_photo_url(api_key, query, "landscape")
-    jpeg_path.parent.mkdir(parents=True, exist_ok=True)
+    return _download_and_save_jpeg(url, out_path, max_dim=1200, quality=85)
 
-    response = requests.get(url, stream=True, timeout=40)
-    img = Image.open(response.raw).convert("RGB")
-    # Redimensiona para hero: largura máx 1200px
-    img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
-    img.save(jpeg_path, "JPEG", quality=85, optimize=True)
-    return jpeg_path
+
+def fetch_gallery_images(
+    api_key: str,
+    queries: list[str],
+    docs_dir: Path,
+    date_prefix: str,
+    slug: str,
+    count: int = 4,
+) -> list[dict[str, str]]:
+    """
+    Baixa múltiplas imagens únicas do Pexels para o carrossel e seções internas do artigo.
+    Salva em docs/assets/{date_prefix}_{slug}_gallery_{idx}.jpeg e retorna metadados relativos.
+    """
+    if not api_key or not queries or count <= 0:
+        return []
+
+    seen_ids: set[int] = set()
+    gallery: list[dict[str, str]] = []
+    search_pool = [q.strip() for q in queries if str(q or "").strip()]
+    if not search_pool:
+        return []
+
+    # Garante cobertura mesmo se houver poucas queries
+    idx = 0
+    query_idx = 0
+    attempts = 0
+    max_attempts = max(len(search_pool) * 2, count + 2)
+
+    while len(gallery) < count and attempts < max_attempts:
+        query = search_pool[query_idx % len(search_pool)]
+        query_idx += 1
+        attempts += 1
+        try:
+            photos = _pexels_search_photos(api_key, query, orientation="landscape", per_page=10)
+        except Exception:
+            continue
+
+        for photo in photos:
+            photo_id = photo.get("id")
+            if isinstance(photo_id, int) and photo_id in seen_ids:
+                continue
+            src_dict = photo.get("src") or {}
+            img_url = src_dict.get("large2x") or src_dict.get("large")
+            if not img_url:
+                continue
+
+            if isinstance(photo_id, int):
+                seen_ids.add(photo_id)
+
+            idx += 1
+            rel_path = f"assets/{date_prefix}_{slug}_gallery_{idx}.jpeg"
+            target_path = docs_dir / rel_path
+            try:
+                _download_and_save_jpeg(img_url, target_path, max_dim=1200, quality=84)
+            except Exception:
+                idx -= 1
+                continue
+
+            raw_alt = str(photo.get("alt") or "").strip()
+            alt_text = raw_alt if raw_alt else f"{query.capitalize()} — interior living inspiration"
+            photographer = str(photo.get("photographer") or "").strip()
+            caption = raw_alt if raw_alt else query.capitalize()
+            if photographer:
+                caption = f"{caption} (Photo: {photographer})"
+
+            gallery.append({
+                "src": rel_path,
+                "alt": alt_text,
+                "caption": caption,
+            })
+            break
+
+    return gallery
 
 
 def create_pinterest_image(

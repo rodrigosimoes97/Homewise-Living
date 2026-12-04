@@ -20,7 +20,7 @@
 </head>
 <body class='page-about'>
 <a id='top'></a>
-<header class='site-header'><div class='header-inner'><a class='site-title' href='/'>Homewise Living</a><nav class='site-nav'><a href='/'>Home</a><a href='/tag/home-organization'>Organization</a><a href='/tag/kitchen'>Kitchen</a><a href='/tag/decor'>Decor</a><a href='/about' class="active">About</a></nav></div></header>
+<header class='site-header'><div class='header-inner'><a class='site-title' href='/'>Homewise Living</a><nav class='site-nav'><a href='/'>Home</a><a href='/tag/home-organization'>Organization</a><a href='/tag/kitchen'>Kitchen</a><a href='/tag/decor'>Decor</a><a href='/about' class=active>About</a></nav></div></header>
 <main class='container about-shell'>
 <div class='tag-hero'>
 <p><a href='/' class='back-link'>← Back to journal</a></p>
@@ -99,6 +99,129 @@
       });
     }, { rootMargin: '-18% 0px -68% 0px' });
     headings.forEach((h) => tocIo.observe(h));
+  }
+
+  // Modern horizontal carousels (gallery & curated lookbook)
+  document.querySelectorAll('[data-carousel]').forEach((root) => {
+    const track = root.querySelector('[data-carousel-track]');
+    const slides = Array.from(root.querySelectorAll('.carousel-slide'));
+    if (!track || !slides.length) return;
+    const prevBtn = root.querySelector('[data-carousel-prev]');
+    const nextBtn = root.querySelector('[data-carousel-next]');
+    const counter = root.querySelector('[data-carousel-counter]');
+    const dots = Array.from(root.querySelectorAll('.carousel-dot'));
+    const thumbs = Array.from(root.querySelectorAll('.carousel-thumb'));
+    let activeIdx = 0;
+
+    const pad = (n) => String(n).padStart(2, '0');
+    const syncUI = (idx) => {
+      activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      if (counter) counter.textContent = pad(activeIdx + 1) + ' / ' + pad(slides.length);
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
+    };
+
+    const goTo = (idx) => {
+      const targetIdx = (idx + slides.length) % slides.length;
+      const target = slides[targetIdx];
+      if (target) {
+        track.scrollTo({ left: target.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        syncUI(targetIdx);
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goTo(activeIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goTo(activeIdx + 1));
+    dots.forEach((d) => d.addEventListener('click', () => goTo(Number(d.dataset.carouselDot || 0))));
+    thumbs.forEach((t) => t.addEventListener('click', () => goTo(Number(t.dataset.carouselDot || 0))));
+
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); goTo(activeIdx + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(activeIdx - 1); }
+    });
+
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      if (scrollTimer) window.clearTimeout(scrollTimer);
+      scrollTimer = window.setTimeout(() => {
+        const left = track.scrollLeft;
+        let closest = 0;
+        let minDiff = Infinity;
+        slides.forEach((s, i) => {
+          const diff = Math.abs((s.offsetLeft - track.offsetLeft) - left);
+          if (diff < minDiff) { minDiff = diff; closest = i; }
+        });
+        syncUI(closest);
+      }, 60);
+    }, { passive: true });
+    syncUI(0);
+  });
+
+  // Architectural Lightbox for hero, gallery & inline figures
+  const lb = document.getElementById('editorial-lightbox');
+  if (lb) {
+    const lbImg = lb.querySelector('[data-lightbox-img]');
+    const lbCap = lb.querySelector('[data-lightbox-caption]');
+    const lbCnt = lb.querySelector('[data-lightbox-counter]');
+    const triggers = Array.from(document.querySelectorAll('[data-lightbox-src]'));
+    const items = [];
+    const seen = new Set();
+    triggers.forEach((el) => {
+      const src = el.getAttribute('data-lightbox-src');
+      if (!src || seen.has(src)) return;
+      seen.add(src);
+      items.push({
+        src,
+        alt: el.getAttribute('data-lightbox-alt') || '',
+        caption: el.getAttribute('data-lightbox-caption') || '',
+      });
+    });
+
+    let lbIdx = 0;
+    const renderLb = () => {
+      if (!items.length || !lbImg) return;
+      const item = items[lbIdx];
+      lbImg.src = item.src;
+      lbImg.alt = item.alt;
+      if (lbCap) lbCap.textContent = item.caption;
+      if (lbCnt) lbCnt.textContent = (lbIdx + 1) + ' / ' + items.length;
+    };
+
+    const openLb = (src) => {
+      const found = items.findIndex((i) => i.src === src);
+      lbIdx = found >= 0 ? found : 0;
+      renderLb();
+      lb.hidden = false;
+      requestAnimationFrame(() => lb.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeLb = () => {
+      lb.classList.remove('is-open');
+      document.body.style.overflow = '';
+      window.setTimeout(() => { lb.hidden = true; }, 200);
+    };
+
+    triggers.forEach((el) => {
+      el.addEventListener('click', () => openLb(el.getAttribute('data-lightbox-src')));
+    });
+
+    const prevLb = lb.querySelector('[data-lightbox-prev]');
+    const nextLb = lb.querySelector('[data-lightbox-next]');
+    const closeBtn = lb.querySelector('[data-lightbox-close]');
+    if (prevLb) prevLb.addEventListener('click', () => { lbIdx = (lbIdx - 1 + items.length) % items.length; renderLb(); });
+    if (nextLb) nextLb.addEventListener('click', () => { lbIdx = (lbIdx + 1) % items.length; renderLb(); });
+    if (closeBtn) closeBtn.addEventListener('click', closeLb);
+
+    lb.addEventListener('click', (e) => {
+      if (e.target === lb) closeLb();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (lb.hidden) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % items.length; renderLb(); }
+      if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + items.length) % items.length; renderLb(); }
+    });
   }
 })();</script>
 </body>
