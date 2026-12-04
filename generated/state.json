@@ -1,5 +1,5 @@
 {
-  "runs": 22,
+  "runs": 23,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -21,7 +21,8 @@
     "this-wool-rug-from-west-elm-is-colorful-and-easy-t",
     "this-dark-blue-modular-sectional-is-perfect-for-an",
     "a-renter-mixed-cottagecore-antiques-and-dopamine-d",
-    "5-pro-tricks-to-make-your-laundry-room-100x-more-f"
+    "5-pro-tricks-to-make-your-laundry-room-100x-more-f",
+    "15-smart-towel-storage-ideas-for-small-bathrooms"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -43,9 +44,10 @@
     "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
     "why-this-dark-blue-modular-sectional-fits-any-home",
     "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
-    "5-pro-tricks-to-make-your-laundry-room-100x-more-functional"
+    "5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+    "15-smart-towel-storage-ideas-for-small-bathrooms"
   ],
-  "last_run": "2026-12-03",
+  "last_run": "2026-12-04",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -66,6 +68,7 @@
     "decor",
     "decor",
     "decor",
+    "home-organization",
     "home-organization"
   ],
   "recent_titles": [
@@ -88,15 +91,16 @@
     "This Wool Rug From West Elm Is Colorful And Easy To Clean",
     "Why This Dark Blue Modular Sectional Fits Any Home",
     "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
-    "5 Pro Tricks To Make Your Laundry Room 100X More Functional"
+    "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
+    "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms"
   ],
   "tag_counts": {
-    "home-organization": 5,
+    "home-organization": 6,
     "decor": 12,
     "kitchen": 3
   },
   "topic_rotation": {
-    "home-organization": 12,
+    "home-organization": 13,
     "decor": 7,
     "kitchen": 1
   }

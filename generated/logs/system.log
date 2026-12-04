@@ -1230,3 +1230,27 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-03 12:24:30,405 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (60 itens)
 2026-12-03 12:24:30,407 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Pro Tricks To Make Your Laundry Room 100X More Functional' (intent=list)
 2026-12-03 12:24:30,407 INFO __main__ - [Tentativa 3 (Post 1/1)] ✓ Publicado com sucesso: '5 Pro Tricks To Make Your Laundry Room 100X More Functional' | 3 Pins gerados
+2026-12-04 15:55:59,706 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-04 15:55:59,756 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-04 15:55:59,921 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-04 15:55:59,979 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-04 15:56:00,045 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-04 15:56:00,049 INFO __main__ - Buscando trending topics para USA...
+2026-12-04 15:56:02,366 INFO src.app.trend_research - Gathered 10 unique trending topics.
+2026-12-04 15:56:02,367 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-04 15:56:02,367 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-04 15:56:02,367 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic: 15 Smart Towel Storage Ideas for Small Bathrooms
+2026-12-04 15:56:02,368 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-04 15:56:14,767 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=10378
+2026-12-04 15:56:14,879 INFO src.app.duplicate_checker - Indexed post: 15-smart-towel-storage-ideas-for-small-bathrooms (Total: 21)
+2026-12-04 15:56:15,642 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (60 itens)
+2026-12-04 15:56:15,808 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-04_pins.csv com 8 keywords
+2026-12-04 15:56:15,812 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (61 itens)
+2026-12-04 15:56:15,813 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Store Towels in a Tiny Bathroom: 15 Smart Ideas' (intent=guide)
+2026-12-04 15:56:15,953 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-04_pins.csv com 8 keywords
+2026-12-04 15:56:15,957 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (62 itens)
+2026-12-04 15:56:15,959 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'No Bathroom Closet? 15 Clever Towel Storage Solutions' (intent=mistakes)
+2026-12-04 15:56:16,106 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-04_pins.csv com 8 keywords
+2026-12-04 15:56:16,110 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (63 itens)
+2026-12-04 15:56:16,112 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '15 Smart Towel Storage Ideas For Small Bathrooms' (intent=list)
+2026-12-04 15:56:16,112 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms' | 3 Pins gerados
