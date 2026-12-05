@@ -1254,3 +1254,27 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-04 15:56:16,110 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (63 itens)
 2026-12-04 15:56:16,112 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '15 Smart Towel Storage Ideas For Small Bathrooms' (intent=list)
 2026-12-04 15:56:16,112 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms' | 3 Pins gerados
+2026-12-05 16:21:25,949 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-05 16:21:26,019 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-05 16:21:26,216 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-05 16:21:26,287 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-05 16:21:26,381 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-05 16:21:26,385 INFO __main__ - Buscando trending topics para USA...
+2026-12-05 16:21:28,080 INFO src.app.trend_research - Gathered 13 unique trending topics.
+2026-12-05 16:21:28,081 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-05 16:21:28,081 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-05 16:21:28,082 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic: These $10 Stylish Storage Boxes Are a Lifesaver in My Small Apartment
+2026-12-05 16:21:28,082 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-05 16:21:35,908 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=7553
+2026-12-05 16:21:36,018 INFO src.app.duplicate_checker - Indexed post: these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment (Total: 22)
+2026-12-05 16:21:39,294 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (63 itens)
+2026-12-05 16:21:39,557 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-05_pins.csv com 8 keywords
+2026-12-05 16:21:39,562 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (64 itens)
+2026-12-05 16:21:39,563 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Organize a Small Apartment on a Budget' (intent=guide)
+2026-12-05 16:21:39,833 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-05_pins.csv com 8 keywords
+2026-12-05 16:21:39,837 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (65 itens)
+2026-12-05 16:21:39,839 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Small Apartment Clutter Fix: $10 Storage Box Secret' (intent=mistakes)
+2026-12-05 16:21:40,086 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-05_pins.csv com 8 keywords
+2026-12-05 16:21:40,090 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (66 itens)
+2026-12-05 16:21:40,092 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '10 Budget Small Apartment Storage Ideas & Hacks' (intent=list)
+2026-12-05 16:21:40,092 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment' | 3 Pins gerados
