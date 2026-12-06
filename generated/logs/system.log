@@ -1278,3 +1278,27 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-05 16:21:40,090 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (66 itens)
 2026-12-05 16:21:40,092 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '10 Budget Small Apartment Storage Ideas & Hacks' (intent=list)
 2026-12-05 16:21:40,092 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment' | 3 Pins gerados
+2026-12-06 16:21:42,802 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-06 16:21:42,845 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-06 16:21:42,988 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-06 16:21:43,037 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-06 16:21:43,095 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-06 16:21:43,098 INFO __main__ - Buscando trending topics para USA...
+2026-12-06 16:21:44,740 INFO src.app.trend_research - Gathered 14 unique trending topics.
+2026-12-06 16:21:44,741 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-06 16:21:44,741 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-06 16:21:44,741 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic: This Controversial Feature Turned a Boring Beige Guest Room into a Glam Retreat
+2026-12-06 16:21:44,741 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-06 16:22:27,217 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=8213
+2026-12-06 16:22:27,321 INFO src.app.duplicate_checker - Indexed post: controversial-feature-turned-boring-beige-guest-room-into-glam-retreat (Total: 23)
+2026-12-06 16:22:31,600 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (66 itens)
+2026-12-06 16:22:31,804 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-06_pins.csv com 8 keywords
+2026-12-06 16:22:31,808 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (67 itens)
+2026-12-06 16:22:31,809 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Use Dark Feature Walls for a Glam Guest Bedroom' (intent=guide)
+2026-12-06 16:22:32,005 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-06_pins.csv com 8 keywords
+2026-12-06 16:22:32,009 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (68 itens)
+2026-12-06 16:22:32,010 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Fix Boring Beige Bedrooms With This Dramatic Feature Hack' (intent=mistakes)
+2026-12-06 16:22:32,203 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-06_pins.csv com 8 keywords
+2026-12-06 16:22:32,207 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (69 itens)
+2026-12-06 16:22:32,208 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Controversial Accent Wall Ideas: Beige Guest Room to Glam Retreat' (intent=list)
+2026-12-06 16:22:32,208 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat' | 3 Pins gerados
