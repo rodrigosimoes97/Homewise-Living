@@ -76,14 +76,14 @@ Required HTML elements inside "html" field:
 7. If mode=info: do NOT include affiliate links.
 
 For "faq": array of 3-5 objects [{{"question":"...","answer":"..."}}]. Helpful, concise answers.
-For "title": clear, high-CTR, accurate SEO title (40–70 chars) based on title_hint. Avoid sensationalist clickbait.
+For "title": clear, high-CTR, accurate SEO title (40–70 chars) based on title_hint. Avoid first-person ("I", "my"), celebrity gossip, and awkward prefixes like "Stop Overcomplicating".
 For "slug": URL-friendly version of the title (lowercase, hyphens, max 80 chars, no extension).
 For "meta_description": 140–160 chars, compelling, keyword-rich and actionable.
 For "image_query": 3–5 word natural Pexels search query for the main hero photo (e.g. "modern cozy kitchen storage", "minimalist living room interior").
 For "gallery_queries": array of 3 distinct 3–5 word Pexels search queries showing complementary room angles, styling details, or materials related to the article (e.g. ["minimalist wooden shelving detail", "warm linen sofa texture", "bright organized entryway bench"]).
-For "pin_title": 40–70 chars, benefit-driven and clickable for US Pinterest audience.
-For "pin_description": 150–250 chars. Engaging, natural US English highlighting aesthetic and practical benefits, weaving in 2-3 search phrases with a clear CTA (e.g. "Save this for your next home project!", "Pin this for easy home inspiration!").
-For "pin_keywords": 4–6 authentic US search phrases (2–3 words each, comma-separated).
+For "pin_title": 40–70 chars, benefit-driven and save-worthy for US Pinterest searchers (prefer clear numbers, checklists, room names, or "How to" outcomes).
+For "pin_description": 150–250 chars. Engaging, natural US English highlighting aesthetic and practical benefits, weaving in 2-3 high-intent search phrases with a clear save CTA (e.g. "Save this checklist for your weekend refresh!", "Save this pin for easy small-space ideas!").
+For "pin_keywords": 4–6 clean US Pinterest search phrases (2–4 words each, comma-separated, e.g. "small bathroom storage, towel rack ideas, home organization tips"). Avoid filler verbs like "overcomplicating" or "struggling".
 For "alt_text": accurate, descriptive image alt text (10–20 words).
 
 Pinterest Angle Variations (Provide 3 distinct angles for Pinterest pins):

@@ -1036,5 +1036,26 @@
       "last_updated": "2026-12-06T16:22:32.207641+00:00"
     }
   ],
-  "last_updated": "2026-12-06T16:22:32.207664+00:00"
+  "last_updated": "2026-12-07T20:43:32.306849+00:00",
+  "last_overview_summary": {
+    "total_impressions": 245,
+    "total_engagement": 10,
+    "total_pin_clicks": 8,
+    "total_outbound_clicks": 2,
+    "total_saves": 0,
+    "save_rate": 0.0,
+    "outbound_ctr": 0.82,
+    "board_count": 1,
+    "active_pins_count": 23
+  },
+  "last_overview_boards": [
+    {
+      "link": "https://www.pinterest.com/homewise_living/home/",
+      "impressions": 245,
+      "engagement": 10,
+      "pin_clicks": 8,
+      "outbound_clicks": 2,
+      "saves": 0
+    }
+  ]
 }

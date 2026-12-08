@@ -133,6 +133,10 @@ class TestSEOAndQuality(unittest.TestCase):
                 canonical_url.endswith(f"/{slug}") or canonical_url.endswith(slug),
                 f"Canonical incorreto em {slug}.html: {canonical_url}",
             )
+            pub_meta = re.search(r"<meta\s+property=['\"]article:published_time['\"]\s+content=['\"]([^'\"]+)['\"]", html_text)
+            self.assertTrue(pub_meta, f"article:published_time ausente em {slug}.html")
+            self.assertIn("T", pub_meta.group(1), f"article:published_time deve incluir horário ISO 8601 em {slug}.html")
+            self.assertIn("article:author", html_text)
 
     def test_9_editorial_and_lifestyle_quality_validation(self) -> None:
         """Testa o motor de validação editorial para detectar conteúdo superficial ou sem vocabulário de casa."""
@@ -167,7 +171,9 @@ class TestSEOAndQuality(unittest.TestCase):
                 "Scheduling semi-annual reviews helps you curate wardrobe essentials and donate unused pieces with clarity. "
                 "Sustainable home organization blends effortless functionality with inviting interior design principles. "
                 "Establishing a one-in, one-out approach prevents accumulation over time and preserves open, breathing room. "
-                "When every item has an intuitive home, tidying up takes merely minutes rather than becoming a weekend chore.</p>"
+                "When every item has an intuitive home, tidying up takes merely minutes rather than becoming a weekend chore. "
+                "Measuring shelf depth, hanger spacing, and drawer heights before purchasing baskets prevents wasted space "
+                "and ensures every container fits neatly along upper shelves, floor racks, and built-in cubbies for lasting calm.</p>"
                 "<section class='scientific-sources'><h2>Helpful Resources & Guides</h2>"
                 "<ul><li><a href='https://www.thespruce.com/closet-organization-guide' target='_blank' rel='noopener noreferrer'>The Spruce — Closet Organization Guide</a></li>"
                 "<li><a href='https://www.architecturaldigest.com/closet-design' target='_blank' rel='noopener noreferrer'>Architectural Digest — Interior Inspiration</a></li></ul></section>"
@@ -260,6 +266,27 @@ class TestSEOAndQuality(unittest.TestCase):
             field_names,
             "google_indexing_json_path deve ser removido de Settings",
         )
+
+    def test_12_trend_filter_seo_cleanup_and_analytics_parser(self) -> None:
+        """Verifica filtro de trends irrelevantes, limpeza de keywords e parser do CSV Overview."""
+        from src.app.pinterest_performance import PinterestPerformanceTracker
+        from src.app.pinterest_seo import extract_core_topic_phrase
+        from src.app.trend_research import _is_relevant
+
+        self.assertFalse(_is_relevant("Did Zendaya And Tom Holland Buy A $10.8 Million Home?"))
+        self.assertFalse(_is_relevant("I Replaced My Ugly Under-Bed Bins With This Storage Bed"))
+        self.assertTrue(_is_relevant("10 Small Pantry Storage Ideas for Busy Kitchens"))
+
+        phrase = extract_core_topic_phrase("Stop Overcomplicating 15 Smart Towel Storage Ideas")
+        self.assertNotIn("overcomplicating", phrase)
+
+        csv_path = self.repo_root / "Pinterest Analytics overview 20261107-20261207.csv"
+        if csv_path.exists():
+            tracker = PinterestPerformanceTracker()
+            parsed = tracker.parse_analytics_overview_csv(csv_path)
+            self.assertEqual(parsed["summary"]["total_impressions"], 245)
+            self.assertEqual(parsed["summary"]["board_count"], 1)
+            self.assertEqual(parsed["summary"]["active_pins_count"], 23)
 
 
 if __name__ == "__main__":

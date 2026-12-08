@@ -148,20 +148,25 @@ def write_draft_pack(
         resolved_docs_dir = out_dir.parent.parent / "docs"
 
     if resolved_docs_dir is not None:
-        from .rss_feed import write_rss_feed
+        from .rss_feed import write_category_rss_feeds, write_rss_feed
 
         active_slugs: set[str] | None = None
+        slug_to_tag: dict[str, str] = {}
         posts_json = resolved_docs_dir / "posts.json"
         if posts_json.exists():
             try:
                 posts_raw = json.loads(posts_json.read_text(encoding="utf-8"))
                 if isinstance(posts_raw, list):
-                    active_slugs = {
-                        str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
-                        for p in posts_raw
-                        if isinstance(p, dict)
-                    }
-                    active_slugs.discard("")
+                    active_slugs = set()
+                    for p in posts_raw:
+                        if not isinstance(p, dict):
+                            continue
+                        slug = str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
+                        if slug:
+                            active_slugs.add(slug)
+                            post_tag = str(p.get("tag") or "").strip()
+                            if post_tag:
+                                slug_to_tag[slug] = post_tag
             except json.JSONDecodeError:
                 active_slugs = None
 
@@ -173,6 +178,15 @@ def write_draft_pack(
             docs_dir=resolved_docs_dir,
             active_slugs=active_slugs,
         )
+        if slug_to_tag:
+            write_category_rss_feeds(
+                pins_dir=out_dir,
+                docs_dir=resolved_docs_dir,
+                slug_to_tag=slug_to_tag,
+                base_url=effective_base,
+                site_title=site_title,
+                active_slugs=active_slugs,
+            )
 
     return csv_path, json_path
 

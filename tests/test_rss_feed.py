@@ -180,6 +180,59 @@ class TestRSSFeed(unittest.TestCase):
             self.assertEqual(len(items), 1)
             self.assertEqual(items[0].findtext("title"), "Keep Post")
 
+    def test_rss_clamps_future_publish_dates_and_emits_dc_date(self) -> None:
+        """Verifica que datas futuras no CSV são ajustadas para <= now e incluem dc:date e channel pubDate."""
+        from datetime import datetime, timezone
+        from src.app.rss_feed import build_rss_xml
+
+        fixed_now = datetime(2026, 12, 6, 7, 10, 0, tzinfo=timezone.utc)
+        rows = [
+            {
+                "Title": "10 Smart Pantry Ideas for Small Kitchens",
+                "Media URL": "https://homewise-living.pages.dev/assets/pins/sample.jpeg",
+                "Pinterest board": "Kitchen Essentials & Organization",
+                "Thumbnail": "",
+                "Description": "Save these smart pantry ideas!",
+                "Link": "https://homewise-living.pages.dev/smart-pantry?utm_content=pin_seo_search",
+                "Publish date": "2026-12-06T20:30:00",
+                "Keywords": "pantry ideas, small kitchen storage",
+            }
+        ]
+        xml = build_rss_xml(rows=rows, now_utc=fixed_now)
+        root = ET.fromstring(xml)
+        channel = root.find("channel")
+        assert channel is not None
+        self.assertTrue(channel.findtext("pubDate"))
+        item = channel.find("item")
+        assert item is not None
+        parsed_pub = parsedate_to_datetime(str(item.findtext("pubDate")))
+        self.assertLessEqual(parsed_pub, fixed_now)
+        dc_date = item.findtext("{http://purl.org/dc/elements/1.1/}date")
+        self.assertTrue(dc_date)
+
+    def test_vertical_pin_image_is_2_to_3_jpeg(self) -> None:
+        """Verifica geração de imagem vertical 1000x1500 JPEG para Pinterest."""
+        from PIL import Image
+        from src.app.images import create_pinterest_image
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            src_img = root / "hero.jpeg"
+            Image.new("RGB", (1200, 800), (140, 150, 140)).save(src_img, "JPEG")
+            out_pin = root / "pin.jpeg"
+            saved = create_pinterest_image(
+                api_key="",
+                query="closet storage",
+                title="10 Smart Closet Organization Ideas for Tiny Spaces",
+                out_path=out_pin,
+                source_image_path=src_img,
+                pin_type="seo_search",
+                tag="home-organization",
+            )
+            self.assertTrue(saved.exists())
+            with Image.open(saved) as im:
+                self.assertEqual(im.size, (1000, 1500))
+
 
 if __name__ == "__main__":
     unittest.main()

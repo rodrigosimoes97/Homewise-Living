@@ -130,26 +130,132 @@ def fetch_gallery_images(
     return gallery
 
 
+def _load_font(size: int, *, bold: bool = True) -> ImageFont.ImageFont | ImageFont.FreeTypeFont:
+    """Carrega fonte TTF legível em Windows e Ubuntu sem cair em fonte minúscula."""
+    bold_candidates = [
+        "C:/Windows/Fonts/segoeuib.ttf",
+        "C:/Windows/Fonts/arialbd.ttf",
+        "C:/Windows/Fonts/georgiab.ttf",
+        "arialbd.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "LiberationSans-Bold.ttf",
+        "DejaVuSans-Bold.ttf",
+    ]
+    regular_candidates = [
+        "C:/Windows/Fonts/segoeui.ttf",
+        "C:/Windows/Fonts/arial.ttf",
+        "arial.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/liberation2/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "LiberationSans-Regular.ttf",
+        "DejaVuSans.ttf",
+    ]
+    candidates = bold_candidates if bold else regular_candidates
+    for path in candidates:
+        try:
+            if Path(path).exists() or not ("/" in path or "\\" in path):
+                return ImageFont.truetype(path, size)
+        except Exception:
+            continue
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
+def _wrap_text_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    font: ImageFont.ImageFont | ImageFont.FreeTypeFont,
+    max_width: int,
+) -> list[str]:
+    words = text.split()
+    if not words:
+        return []
+    lines: list[str] = []
+    current_line: list[str] = []
+    for word in words:
+        candidate = " ".join(current_line + [word])
+        if draw.textlength(candidate, font=font) <= max_width or not current_line:
+            current_line.append(word)
+        else:
+            lines.append(" ".join(current_line))
+            current_line = [word]
+    if current_line:
+        lines.append(" ".join(current_line))
+    return lines
+
+
+def _fit_headline_lines(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    max_width: int,
+    max_lines: int = 4,
+    start_size: int = 72,
+    min_size: int = 44,
+) -> tuple[ImageFont.ImageFont | ImageFont.FreeTypeFont, list[str], int]:
+    """Escolhe o maior tamanho de fonte que cabe confortavelmente dentro da área do card."""
+    for size in range(start_size, min_size - 1, -4):
+        font = _load_font(size, bold=True)
+        lines = _wrap_text_lines(draw, text, font, max_width)
+        if len(lines) <= max_lines:
+            return font, lines, int(size * 1.22)
+    font = _load_font(min_size, bold=True)
+    lines = _wrap_text_lines(draw, text, font, max_width)[:max_lines]
+    return font, lines, int(min_size * 1.22)
+
+
+def _crop_vertical_2_3(img: Image.Image, crop_anchor: str = "center") -> Image.Image:
+    """Recorta para proporção Pinterest 2:3 (1000×1500) com ancoragem variável."""
+    target_ratio = 1000 / 1500
+    w, h = img.size
+    current_ratio = w / max(h, 1)
+
+    if current_ratio > target_ratio:
+        new_w = max(1, int(h * target_ratio))
+        max_offset = max(0, w - new_w)
+        if crop_anchor == "left":
+            offset = int(max_offset * 0.15)
+        elif crop_anchor == "right":
+            offset = int(max_offset * 0.85)
+        else:
+            offset = max_offset // 2
+        img = img.crop((offset, 0, offset + new_w, h))
+    else:
+        new_h = max(1, int(w / target_ratio))
+        max_offset = max(0, h - new_h)
+        offset = max_offset // 2
+        img = img.crop((0, offset, w, offset + new_h))
+
+    return img.resize((1000, 1500), Image.Resampling.LANCZOS)
+
+
 def create_pinterest_image(
     api_key: str,
     query: str,
     title: str,
     out_path: Path,
     source_image_path: Path | None = None,
-) -> None:
+    *,
+    pin_type: str = "",
+    tag: str = "",
+    site_brand: str = "HOMEWISE LIVING",
+    crop_anchor: str = "",
+) -> Path:
     """
-    Cria a imagem com overlay de texto para o Pinterest e salva como PNG (1000×1500).
-    Esta imagem fica em generated/pinterest/ e é usada apenas localmente/no repo.
-    A URL pública no CSV aponta para a imagem hero (.jpeg), não para esta.
+    Cria imagem vertical otimizada para Pinterest 2:3 (1000×1500) com design Modern Organic Living.
+    Salva no formato indicado por `out_path` (.jpeg/.jpg recomendado para feed RSS público, ou .png).
     """
-    # Garante extensão .png
-    png_path = out_path.with_suffix(".png")
-    png_path.parent.mkdir(parents=True, exist_ok=True)
+    suffix = out_path.suffix.lower()
+    target_path = out_path if suffix in {".jpeg", ".jpg", ".png"} else out_path.with_suffix(".png")
+    target_path.parent.mkdir(parents=True, exist_ok=True)
 
     if source_image_path and source_image_path.exists():
         img = Image.open(source_image_path)
     else:
-        # Tenta usar .jpeg se existir
         jpeg_alt = source_image_path.with_suffix(".jpeg") if source_image_path else None
         if jpeg_alt and jpeg_alt.exists():
             img = Image.open(jpeg_alt)
@@ -159,69 +265,124 @@ def create_pinterest_image(
 
     img = img.convert("RGB")
 
-    # Recorte para proporção Pinterest 2:3 (1000×1500)
-    target_ratio = 1000 / 1500
-    w, h = img.size
-    current_ratio = w / h
+    resolved_anchor = crop_anchor or {
+        "educational": "center",
+        "problem_solution": "left",
+        "seo_search": "right",
+    }.get(pin_type, "center")
+    img = _crop_vertical_2_3(img, crop_anchor=resolved_anchor)
 
-    if current_ratio > target_ratio:
-        new_w = int(h * target_ratio)
-        offset = (w - new_w) // 2
-        img = img.crop((offset, 0, offset + new_w, h))
+    overlay = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay, "RGBA")
+
+    # Paleta Modern Organic Living
+    forest = (52, 72, 59, 255)      # #34483B
+    ivory = (247, 245, 240, 246)    # #F7F5F0
+    terracotta = (196, 154, 114, 255)  # #C49A72
+    charcoal = (32, 36, 33, 255)    # #202421
+    white = (255, 255, 255, 255)
+
+    clean_tag = (tag or "HOME & LIVING").replace("-", " ").upper()
+    badge_map = {
+        "educational": f"STEP-BY-STEP GUIDE  ·  {clean_tag}",
+        "problem_solution": f"SMART HOME FIX  ·  {clean_tag}",
+        "seo_search": f"TOP IDEAS  ·  {clean_tag}",
+    }
+    badge_text = badge_map.get(pin_type, clean_tag)
+    brand_text = (site_brand or "HOMEWISE LIVING").upper()
+
+    font_badge = _load_font(26, bold=True)
+    font_cta = _load_font(26, bold=True)
+
+    layout = {
+        "educational": "editorial_top",
+        "problem_solution": "bold_center",
+        "seo_search": "magazine_bottom",
+    }.get(pin_type)
+    if not layout:
+        layout = random.choice(["editorial_top", "bold_center", "magazine_bottom"])
+
+    if layout == "editorial_top":
+        # Faixa editorial clara no topo + imagem limpa embaixo + barra de marca no rodapé
+        draw.rectangle([0, 0, 1000, 480], fill=ivory)
+        draw.rectangle([0, 0, 1000, 14], fill=forest)
+        draw.rectangle([64, 474, 936, 480], fill=terracotta)
+
+        # Pill de categoria
+        pill_w = min(872, int(draw.textlength(badge_text, font=font_badge)) + 48)
+        draw.rounded_rectangle([64, 52, 64 + pill_w, 102], radius=25, fill=forest)
+        draw.text((88, 63), badge_text, font=font_badge, fill=white)
+
+        font_head, lines, line_h = _fit_headline_lines(draw, title, max_width=872, max_lines=4, start_size=68)
+        y = 130
+        for line in lines:
+            draw.text((64, y), line, font=font_head, fill=charcoal)
+            y += line_h
+
+        # Barra inferior discreta
+        draw.rectangle([0, 1418, 1000, 1500], fill=(52, 72, 59, 236))
+        draw.text((64, 1445), brand_text, font=font_cta, fill=white)
+        cta_label = "SAVE & READ GUIDE"
+        cta_w = int(draw.textlength(cta_label, font=font_cta))
+        draw.text((936 - cta_w, 1445), cta_label, font=font_cta, fill=(233, 226, 214, 255))
+
+    elif layout == "bold_center":
+        # Escurecimento suave na foto + cartão central contrastante
+        draw.rectangle([0, 0, 1000, 1500], fill=(20, 24, 22, 72))
+        font_head, lines, line_h = _fit_headline_lines(draw, title, max_width=760, max_lines=4, start_size=66)
+        block_h = len(lines) * line_h
+        card_h = max(360, block_h + 210)
+        top_y = (1500 - card_h) // 2
+        bot_y = top_y + card_h
+
+        draw.rounded_rectangle([58, top_y, 942, bot_y], radius=24, fill=ivory)
+        draw.rounded_rectangle([74, top_y + 16, 926, bot_y - 16], radius=18, outline=forest, width=3)
+
+        pill_w = min(780, int(draw.textlength(badge_text, font=font_badge)) + 44)
+        pill_x = (1000 - pill_w) // 2
+        draw.rounded_rectangle([pill_x, top_y + 44, pill_x + pill_w, top_y + 92], radius=24, fill=terracotta)
+        draw.text((pill_x + 22, top_y + 54), badge_text, font=font_badge, fill=white)
+
+        y = top_y + 124
+        for line in lines:
+            lw = int(draw.textlength(line, font=font_head))
+            draw.text(((1000 - lw) // 2, y), line, font=font_head, fill=charcoal)
+            y += line_h
+
+        footer_label = f"SAVE THIS FIX  ·  {brand_text}"
+        fw = int(draw.textlength(footer_label, font=font_cta))
+        draw.text(((1000 - fw) // 2, bot_y - 66), footer_label, font=font_cta, fill=forest)
+
     else:
-        new_h = int(w / target_ratio)
-        offset = (h - new_h) // 2
-        img = img.crop((0, offset, w, offset + new_h))
+        # Gradiente escuro inferior estilo revista (deixa 55% superiores da foto limpos)
+        for step_y in range(680, 1500, 4):
+            progress = (step_y - 680) / (1500 - 680)
+            alpha = int(min(230, (progress ** 1.25) * 235))
+            draw.rectangle([0, step_y, 1000, step_y + 4], fill=(22, 29, 25, alpha))
 
-    img = img.resize((1000, 1500), Image.Resampling.LANCZOS)
-    draw = ImageDraw.Draw(img, "RGBA")
+        font_head, lines, line_h = _fit_headline_lines(draw, title, max_width=872, max_lines=4, start_size=70)
+        total_text_h = len(lines) * line_h
+        headline_top = max(860, 1340 - total_text_h)
 
-    try:
-        font_paths = [
-            "arial.ttf",
-            "LiberationSans-Regular.ttf",
-            "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        ]
-        font_path = next((p for p in font_paths if Path(p).exists()), "arial.ttf")
-        font_bold = ImageFont.truetype(font_path, 95)
-        font_small = ImageFont.truetype(font_path, 40)
-    except Exception:
-        font_bold = ImageFont.load_default()
-        font_small = ImageFont.load_default()
+        pill_w = min(872, int(draw.textlength(badge_text, font=font_badge)) + 44)
+        draw.rounded_rectangle([64, headline_top - 72, 64 + pill_w, headline_top - 22], radius=25, fill=terracotta)
+        draw.text((86, headline_top - 61), badge_text, font=font_badge, fill=white)
 
-    style = random.choice(["modern", "classic", "bold"])
-    site_name = "PRACTICALHABITS.NET"
+        y = headline_top
+        for line in lines:
+            draw.text((66, y + 3), line, font=font_head, fill=(0, 0, 0, 140))
+            draw.text((64, y), line, font=font_head, fill=white)
+            y += line_h
 
-    if style == "modern":
-        draw.rectangle([0, 0, 1000, 450], fill=(255, 255, 255, 220))
-        _draw_wrapped_text(draw, title.upper(), font_bold, (20, 20, 20, 255), 50, 80, 900)
-        draw.rectangle([0, 1430, 1000, 1500], fill=(29, 78, 216, 255))
-        draw.text((350, 1445), site_name, font=font_small, fill=(255, 255, 255, 255))
-    elif style == "classic":
-        draw.rectangle([0, 1000, 1000, 1500], fill=(0, 0, 0, 180))
-        _draw_wrapped_text(draw, title, font_bold, (255, 255, 255, 255), 50, 1050, 900)
-        draw.text((50, 1420), site_name, font=font_small, fill=(200, 200, 200, 255))
+        draw.line([(64, 1396), (936, 1396)], fill=(196, 154, 114, 190), width=2)
+        draw.text((64, 1422), brand_text, font=font_cta, fill=(233, 226, 214, 255))
+        save_label = "PIN FOR LATER"
+        sw = int(draw.textlength(save_label, font=font_cta))
+        draw.text((936 - sw, 1422), save_label, font=font_cta, fill=white)
+
+    composed = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
+    if target_path.suffix.lower() in {".jpeg", ".jpg"}:
+        composed.save(target_path, "JPEG", quality=88, optimize=True)
     else:
-        draw.rectangle([50, 450, 950, 1050], fill=(29, 78, 216, 230))
-        draw.rectangle([60, 460, 940, 1040], outline=(255, 255, 255, 255), width=5)
-        _draw_wrapped_text(draw, title, font_bold, (255, 255, 255, 255), 100, 550, 800)
-        draw.text((400, 1070), site_name, font=font_small, fill=(255, 255, 255, 255))
-
-    img.save(png_path, "PNG")
-
-
-def _draw_wrapped_text(draw, text, font, fill, x, y, max_width):
-    words = text.split()
-    lines = []
-    current_line = []
-    for word in words:
-        current_line.append(word)
-        if draw.textlength(" ".join(current_line), font=font) > max_width:
-            current_line.pop()
-            lines.append(" ".join(current_line))
-            current_line = [word]
-    lines.append(" ".join(current_line))
-    current_y = y
-    for line in lines:
-        draw.text((x, current_y), line, font=font, fill=fill)
-        current_y += 110
+        composed.save(target_path, "PNG")
+    return target_path

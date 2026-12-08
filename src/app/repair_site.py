@@ -262,6 +262,99 @@ def _rerender_existing_posts(
     return updated
 
 
+def _rebuild_vertical_pins(
+    docs_dir: Path,
+    pins_dir: Path,
+    posts: list[dict[str, Any]],
+    base_url: str,
+    site_title: str,
+) -> int:
+    """Regenera imagens verticais 2:3 (1000×1500 JPEG) em docs/assets/pins/ e atualiza CSVs/JSONs."""
+    import csv
+    from urllib.parse import parse_qs, urlparse
+    from .images import create_pinterest_image
+
+    if not pins_dir.exists():
+        return 0
+
+    post_by_slug = {str(p.get("slug") or "").strip(): p for p in posts if p.get("slug")}
+    public_base = site_mod._effective_base_url(base_url)
+    rebuilt = 0
+
+    for csv_path in sorted(pins_dir.glob("*_pins.csv")):
+        date_prefix = csv_path.name.replace("_pins.csv", "")
+        with csv_path.open("r", newline="", encoding="utf-8") as handle:
+            rows = list(csv.DictReader(handle))
+        if not rows:
+            continue
+
+        updated_rows: list[dict[str, str]] = []
+        for idx, row in enumerate(rows):
+            link = (row.get("Link") or "").strip()
+            parsed = urlparse(link)
+            slug = parsed.path.strip("/").replace(".html", "")
+            qs = parse_qs(parsed.query)
+            utm_content = (qs.get("utm_content") or [""])[0]
+            pin_type = {
+                "pin_educational": "educational",
+                "pin_problem_solution": "problem_solution",
+                "pin_seo_search": "seo_search",
+            }.get(utm_content, f"pin_{idx + 1}")
+
+            post_meta = post_by_slug.get(slug, {})
+            tag = str(post_meta.get("tag") or "home-organization")
+            hero_rel = str(post_meta.get("hero") or "").lstrip("/")
+            hero_path = (docs_dir / hero_rel) if hero_rel else None
+
+            gallery_paths: list[Path] = []
+            for g in post_meta.get("gallery", []) or []:
+                if isinstance(g, dict) and g.get("src"):
+                    gp = docs_dir / str(g["src"]).lstrip("/")
+                    if gp.exists():
+                        gallery_paths.append(gp)
+
+            source_pool = ([hero_path] if hero_path and hero_path.exists() else []) + gallery_paths
+            if source_pool:
+                source_img = source_pool[idx % len(source_pool)]
+                pin_rel = f"assets/pins/{date_prefix}_{slug}_{pin_type}.jpeg"
+                pin_abs = docs_dir / pin_rel
+                create_pinterest_image(
+                    api_key="",
+                    query=slug.replace("-", " "),
+                    title=(row.get("Title") or slug.replace("-", " ")).strip(),
+                    out_path=pin_abs,
+                    source_image_path=source_img,
+                    pin_type=pin_type,
+                    tag=tag,
+                    site_brand=site_title,
+                )
+                row["Media URL"] = f"{public_base}/{pin_rel}"
+                rebuilt += 1
+
+            # Remove resíduos antigos de keywords ("overcomplicating ...")
+            kws = [
+                k.strip()
+                for k in (row.get("Keywords") or "").split(",")
+                if k.strip() and "overcomplicating" not in k.lower()
+            ]
+            row["Keywords"] = ", ".join(kws)
+            updated_rows.append(row)
+
+        fieldnames = [
+            "Title", "Media URL", "Pinterest board", "Thumbnail",
+            "Description", "Link", "Publish date", "Keywords",
+        ]
+        with csv_path.open("w", newline="", encoding="utf-8") as handle:
+            handle.write(",".join(fieldnames) + "\r\n")
+            writer = csv.DictWriter(handle, fieldnames=fieldnames, quoting=csv.QUOTE_NONNUMERIC)
+            writer.writerows(updated_rows)
+
+        json_path = csv_path.with_suffix(".json")
+        json_path.write_text(json.dumps(updated_rows, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return rebuilt
+
+
 def main() -> None:
     docs_dir = Path("docs")
     posts_path = docs_dir / "posts.json"
@@ -330,13 +423,23 @@ def main() -> None:
             if changed_posts:
                 posts_path.write_text(json.dumps(filtered[:200], indent=2), encoding="utf-8")
 
+    rebuilt_pins = 0
+    if "--rebuild-pins" in sys.argv:
+        rebuilt_pins = _rebuild_vertical_pins(
+            docs_dir=docs_dir,
+            pins_dir=Path("generated") / "pinterest",
+            posts=filtered,
+            base_url=base_url,
+            site_title=site_title,
+        )
+
     # write_site_state regenerates index/tag/sitemap/robots/feed
     site_mod.write_site_state(docs_dir, base_url, site_title, filtered)
     posts_rerendered = _rerender_existing_posts(docs_dir, base_url, site_title, filtered)
 
     print(
         f"repair_site: posts kept={len(filtered)} html_changed={changed_files} "
-        f"canonical_fixed={canonical_fixed} posts_rerendered={posts_rerendered}"
+        f"canonical_fixed={canonical_fixed} posts_rerendered={posts_rerendered} pins_rebuilt={rebuilt_pins}"
     )
 
 

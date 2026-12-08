@@ -304,7 +304,47 @@ def _truncate_meta_description(description: str, limit: int = 156) -> str:
 
 def _iso_date_or_fallback(value: object, fallback: str) -> str:
     text = str(value or "").strip()
-    return text if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text) else fallback
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", text):
+        return text
+    if len(text) >= 10 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", text[:10]):
+        return text[:10]
+    return fallback
+
+
+def _iso_datetime_utc(iso_date: str) -> str:
+    clean = _iso_date_or_fallback(iso_date, date.today().isoformat())
+    return f"{clean}T12:00:00+00:00"
+
+
+def _resolve_image_dimensions(docs_dir: Path | None, rel_path: str, default_w: int = 1200, default_h: int = 800) -> tuple[int, int]:
+    if not docs_dir or not rel_path:
+        return default_w, default_h
+    candidate = docs_dir / rel_path.lstrip("/")
+    if candidate.exists() and candidate.is_file():
+        try:
+            from PIL import Image
+
+            with Image.open(candidate) as im:
+                return im.size
+        except Exception:
+            pass
+    return default_w, default_h
+
+
+def _resolve_vertical_pin_rel(docs_dir: Path | None, pub_date: str, slug: str) -> str:
+    if not docs_dir or not slug:
+        return ""
+    pins_dir = docs_dir / "assets" / "pins"
+    if not pins_dir.exists():
+        return ""
+    for suffix in ("seo_search", "educational", "problem_solution"):
+        candidate = pins_dir / f"{pub_date}_{slug}_{suffix}.jpeg"
+        if candidate.exists():
+            return f"assets/pins/{candidate.name}"
+    matches = sorted(pins_dir.glob(f"*_{slug}_*.jpeg"))
+    if matches:
+        return f"assets/pins/{matches[0].name}"
+    return ""
 
 
 def _extract_faq_items(article_html: str) -> list[dict[str, str]]:
@@ -756,6 +796,11 @@ def _render_post_html(
     modified_date = _iso_date_or_fallback(
         post.get("dateModified") or post.get("date_modified"), published_date
     )
+    published_iso = _iso_datetime_utc(published_date)
+    modified_iso = _iso_datetime_utc(modified_date)
+    og_w, og_h = _resolve_image_dimensions(docs_dir, hero_clean)
+    vertical_pin_rel = _resolve_vertical_pin_rel(docs_dir, published_date, post_slug)
+    pin_media_url = f"{public_base}/{vertical_pin_rel}" if vertical_pin_rel else og_image
     is_recipe = str(tag) == "recipes"
     recipe_data = post.get("recipe") if is_recipe and isinstance(post.get("recipe"), dict) else None
 
@@ -787,8 +832,8 @@ def _render_post_html(
         "@type": "Article",
         "headline": post["title"],
         "description": description,
-        "datePublished": published_date,
-        "dateModified": modified_date,
+        "datePublished": published_iso,
+        "dateModified": modified_iso,
         "author": {
             "@type": "Person",
             "name": "RodrigoS",
@@ -807,8 +852,8 @@ def _render_post_html(
         "image": {
             "@type": "ImageObject",
             "url": og_image,
-            "width": 1200,
-            "height": 630,
+            "width": og_w,
+            "height": og_h,
         },
         "wordCount": _word_count,
         "articleSection": str(tag).title(),
@@ -954,7 +999,7 @@ def _render_post_html(
     pin_share_url = (
         f"https://www.pinterest.com/pin/create/button/"
         f"?url={_url_quote(canonical, safe='')}"
-        f"&media={_url_quote(og_image, safe='')}"
+        f"&media={_url_quote(pin_media_url, safe='')}"
         f"&description={_url_quote(str(post['title']), safe='')}"
     )
 
@@ -1003,11 +1048,13 @@ def _render_post_html(
 <meta property='og:description' content='{escape(description)}'>
 <meta property='og:url' content='{canonical}'>
 <meta property='og:image' content='{og_image}'>
-<meta property='og:image:width' content='1200'>
-<meta property='og:image:height' content='630'>
+<meta property='og:image:width' content='{og_w}'>
+<meta property='og:image:height' content='{og_h}'>
 <meta property='og:image:alt' content='{alt_text_safe}'>
-<meta property='article:published_time' content='{published_date}'>
-<meta property='article:modified_time' content='{modified_date}'>
+<meta property='og:updated_time' content='{modified_iso}'>
+<meta property='article:published_time' content='{published_iso}'>
+<meta property='article:modified_time' content='{modified_iso}'>
+<meta property='article:author' content='RodrigoS'>
 <meta property='article:section' content='{escape(str(tag))}'>
 <meta name='twitter:card' content='summary_large_image'>
 <meta name='twitter:title' content='{escape(str(post["title"]))}'>
@@ -1330,7 +1377,7 @@ def _write_index(
         "name": site_title,
         "url": public_base,
         "logo": f"{public_base}/assets/logo.png",
-        "sameAs": ["https://www.pinterest.com/your-profile"],
+        "sameAs": ["https://www.pinterest.com/homewise_living/"],
     })
     web_schema = json.dumps({
         "@context": "https://schema.org",
@@ -1694,25 +1741,39 @@ def _write_rss_feed(
     site_title: str,
     posts: list[dict[str, str]],
 ) -> None:
-    from .rss_feed import write_rss_feed
+    from .rss_feed import write_category_rss_feeds, write_rss_feed
 
     pins_dir = docs_dir.parent / "generated" / "pinterest"
     active_slugs: set[str] | None = None
+    slug_to_tag: dict[str, str] = {}
     if posts or (docs_dir / "posts.json").exists():
-        active_slugs = {
-            str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
-            for p in posts
-        }
-        active_slugs.discard("")
+        active_slugs = set()
+        for p in posts:
+            slug = str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
+            if slug:
+                active_slugs.add(slug)
+                tag = str(p.get("tag") or "").strip()
+                if tag:
+                    slug_to_tag[slug] = tag
 
+    effective_base = _effective_base_url(base_url)
     write_rss_feed(
         pins_dir=pins_dir,
         out_path=docs_dir / "feed.xml",
-        base_url=_effective_base_url(base_url),
+        base_url=effective_base,
         site_title=site_title,
         docs_dir=docs_dir,
         active_slugs=active_slugs,
     )
+    if slug_to_tag:
+        write_category_rss_feeds(
+            pins_dir=pins_dir,
+            docs_dir=docs_dir,
+            slug_to_tag=slug_to_tag,
+            base_url=effective_base,
+            site_title=site_title,
+            active_slugs=active_slugs,
+        )
 
 
 # ─────────────────────────────────────────────────────────────────────────────

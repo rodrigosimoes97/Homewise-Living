@@ -150,15 +150,101 @@ class PinterestPerformanceTracker:
 
         return found
 
+    def parse_analytics_overview_csv(self, csv_path: Path | str) -> dict[str, Any]:
+        """
+        Analisa o CSV multi-seção exportado do Pinterest Analytics Overview
+        (Daily Impressions, Top Boards, Top Pins) e retorna métricas agregadas.
+        """
+        path = Path(csv_path)
+        if not path.exists():
+            return {}
+
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        daily: list[dict[str, Any]] = []
+        boards: list[dict[str, Any]] = []
+        top_pins: list[dict[str, Any]] = []
+
+        section = ""
+        for raw_line in lines:
+            line = raw_line.strip()
+            if not line:
+                continue
+            if line == "Date,Impressions":
+                section = "daily"
+                continue
+            if line.startswith("Pinterest Link,Impressions,Engagement"):
+                section = "boards"
+                continue
+            if line.startswith("Pinterest Link,Content Type,Source"):
+                section = "pins"
+                continue
+            if line.startswith("Top Boards ") or line.startswith("Top Pins ") or line.startswith("Data starting") or line.startswith('"Top '):
+                continue
+
+            row = next(csv.reader([line]))
+            if section == "daily" and len(row) >= 2 and len(row[0]) == 10 and row[0][4] == "-":
+                imp = int(float(row[1])) if row[1].strip() else 0
+                daily.append({"date": row[0], "impressions": imp})
+            elif section == "boards" and len(row) >= 6 and row[0].startswith("http"):
+                boards.append({
+                    "link": row[0],
+                    "impressions": int(float(row[1] or 0)),
+                    "engagement": int(float(row[2] or 0)),
+                    "pin_clicks": int(float(row[3] or 0)),
+                    "outbound_clicks": int(float(row[4] or 0)),
+                    "saves": int(float(row[5] or 0)),
+                })
+            elif section == "pins" and len(row) >= 5 and row[0].startswith("http"):
+                top_pins.append({
+                    "link": row[0],
+                    "content_type": row[1],
+                    "source": row[2],
+                    "canonical": row[3],
+                    "impressions": int(float(row[4] or 0)),
+                })
+
+        total_impressions = sum(b["impressions"] for b in boards) or sum(d["impressions"] for d in daily)
+        total_engagement = sum(b["engagement"] for b in boards)
+        total_pin_clicks = sum(b["pin_clicks"] for b in boards)
+        total_outbound_clicks = sum(b["outbound_clicks"] for b in boards)
+        total_saves = sum(b["saves"] for b in boards)
+
+        return {
+            "daily": daily,
+            "boards": boards,
+            "top_pins": top_pins,
+            "summary": {
+                "total_impressions": total_impressions,
+                "total_engagement": total_engagement,
+                "total_pin_clicks": total_pin_clicks,
+                "total_outbound_clicks": total_outbound_clicks,
+                "total_saves": total_saves,
+                "save_rate": round((total_saves / total_impressions) * 100, 2) if total_impressions else 0.0,
+                "outbound_ctr": round((total_outbound_clicks / total_impressions) * 100, 2) if total_impressions else 0.0,
+                "board_count": len(boards),
+                "active_pins_count": len(top_pins),
+            },
+        }
+
     def update_from_analytics_csv(self, csv_path: Path | str) -> int:
         """
         Importa métricas a partir de um arquivo CSV exportado do Pinterest Analytics.
-        Aceita cabeçalhos comuns do Pinterest Analytics (Pin URL, Pin title, Impressions, Saves, Clicks, Engagements).
+        Suporta tanto CSV plano por Pin quanto exportações multi-seção Analytics Overview.
         """
         path = Path(csv_path)
         if not path.exists():
             LOG.error("[PinterestPerformance] Arquivo CSV de métricas não encontrado: %s", path)
             return 0
+
+        first_line = path.read_text(encoding="utf-8", errors="replace").splitlines()[:1]
+        if first_line and first_line[0].strip().lower().startswith("analytics overview"):
+            overview = self.parse_analytics_overview_csv(path)
+            data = self._load_data()
+            data["last_overview_summary"] = overview.get("summary", {})
+            data["last_overview_boards"] = overview.get("boards", [])
+            self._save_data(data)
+            LOG.info("[PinterestPerformance] Overview importado: %s", overview.get("summary", {}))
+            return len(overview.get("top_pins", []))
 
         updated_count = 0
         with path.open("r", encoding="utf-8", errors="replace") as f:

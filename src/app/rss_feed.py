@@ -28,6 +28,15 @@ DEFAULT_CHANNEL_DESCRIPTION = (
 # XML 1.0 forbids C0 control characters other than tab, LF, CR.
 _INVALID_XML_CHARS_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
+# Slots determinísticos no passado caso Publish date esteja no futuro ao gerar o feed
+_SLOT_BACKOFF_MINUTES = {
+    "T10:00:00": 90,
+    "T13:00:00": 70,
+    "T15:30:00": 50,
+    "T18:00:00": 30,
+    "T20:30:00": 10,
+}
+
 
 def _clean_xml_text(value: object) -> str:
     return _INVALID_XML_CHARS_RE.sub("", str(value or "")).strip()
@@ -47,25 +56,38 @@ def _eastern_tz() -> timezone | object:
     return timezone(timedelta(hours=-5))
 
 
-def _parse_publish_datetime(raw_date: str) -> datetime:
-    """Converte a coluna 'Publish date' (ISO em ET) para datetime timezone-aware em UTC."""
+def _parse_publish_datetime(raw_date: str, now_utc: datetime | None = None) -> datetime:
+    """Converte a coluna 'Publish date' (ISO em ET) para datetime timezone-aware em UTC, nunca no futuro."""
+    ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     text = (raw_date or "").strip()
+    dt_utc: datetime | None = None
     if text:
         try:
             dt = datetime.fromisoformat(text)
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=_eastern_tz())
-            return dt.astimezone(timezone.utc)
+            dt_utc = dt.astimezone(timezone.utc)
         except ValueError:
-            pass
-        try:
-            dt = datetime.strptime(text[:10], "%Y-%m-%d").replace(
-                hour=10, minute=0, second=0, tzinfo=_eastern_tz()
-            )
-            return dt.astimezone(timezone.utc)
-        except ValueError:
-            pass
-    return datetime.now(timezone.utc)
+            dt_utc = None
+        if dt_utc is None:
+            try:
+                dt = datetime.strptime(text[:10], "%Y-%m-%d").replace(
+                    hour=10, minute=0, second=0, tzinfo=_eastern_tz()
+                )
+                dt_utc = dt.astimezone(timezone.utc)
+            except ValueError:
+                dt_utc = None
+
+    if dt_utc is None:
+        return ref_now
+
+    # Se o horário agendado em ET ainda está no futuro em relação ao momento atual (ex.: cron às 07:10 UTC),
+    # ajusta deterministicamente para antes de ref_now para que o Pinterest RSS reconheça e exiba a data.
+    if dt_utc > ref_now:
+        time_part = text[10:19] if len(text) >= 19 and text[10] == "T" else ""
+        backoff_min = _SLOT_BACKOFF_MINUTES.get(time_part, 15)
+        return (ref_now - timedelta(minutes=backoff_min)).replace(microsecond=0)
+    return dt_utc
 
 
 def _guess_image_mime_type(media_url: str) -> str:
@@ -112,15 +134,17 @@ def _slug_from_link(link: str) -> str:
 def load_csv_pin_rows(
     pins_dir: Path,
     active_slugs: set[str] | None = None,
+    now_utc: datetime | None = None,
 ) -> list[dict[str, str]]:
     """
-    Lê todos os arquivos *_pins.csv em `pins_dir`, mantendo exatamente os dados
-    gerados para o Pinterest Bulk Upload, deduplicados por Link e ordenados
+    Lê todos os arquivos *_pins.csv em `pins_dir`, mantendo os dados
+    gerados para o Pinterest, deduplicados por Link e ordenados
     do mais recente para o mais antigo.
     """
     if not pins_dir.exists():
         return []
 
+    ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
     deduped: dict[str, tuple[datetime, dict[str, str]]] = {}
     for csv_path in sorted(pins_dir.glob("*_pins.csv")):
         try:
@@ -138,7 +162,7 @@ def load_csv_pin_rows(
                         if slug and slug not in active_slugs:
                             continue
 
-                    pub_dt = _parse_publish_datetime(row.get("Publish date", ""))
+                    pub_dt = _parse_publish_datetime(row.get("Publish date", ""), now_utc=ref_now)
                     deduped[link] = (pub_dt, row)
         except Exception as exc:
             LOG.warning("[RSS] Falha ao ler CSV %s: %s", csv_path.name, exc)
@@ -154,32 +178,44 @@ def build_rss_xml(
     channel_description: str = DEFAULT_CHANNEL_DESCRIPTION,
     docs_dir: Path | None = None,
     max_items: int = 600,
+    feed_rel_path: str = "feed.xml",
+    now_utc: datetime | None = None,
 ) -> str:
-    """Constrói XML RSS 2.0 compatível com importação automática do Pinterest Business."""
+    """Constrói XML RSS 2.0 compatível com importação automática e exibição de datas do Pinterest Business."""
     public_base = _effective_base_url(base_url)
-    feed_url = f"{public_base}/feed.xml"
+    clean_rel = feed_rel_path.lstrip("/") or "feed.xml"
+    feed_url = f"{public_base}/{clean_rel}"
     selected_rows = rows[:max_items] if max_items > 0 else rows
+    ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc).replace(microsecond=0)
 
-    latest_dt = (
-        _parse_publish_datetime(selected_rows[0].get("Publish date", ""))
-        if selected_rows
-        else datetime.now(timezone.utc)
-    )
+    item_dates = [
+        _parse_publish_datetime(row.get("Publish date", ""), now_utc=ref_now)
+        for row in selected_rows
+    ]
+    latest_dt = max(item_dates) if item_dates else ref_now
+    if latest_dt > ref_now:
+        latest_dt = ref_now
     last_build_date = format_datetime(latest_dt)
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
-        '<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">',
+        (
+            '<rss version="2.0" '
+            'xmlns:media="http://search.yahoo.com/mrss/" '
+            'xmlns:atom="http://www.w3.org/2005/Atom" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/">'
+        ),
         "  <channel>",
         f"    <title>{escape(_clean_xml_text(site_title))}</title>",
         f"    <link>{escape(public_base)}/</link>",
         f"    <description>{escape(_clean_xml_text(channel_description))}</description>",
         "    <language>en-us</language>",
+        f"    <pubDate>{escape(last_build_date)}</pubDate>",
         f"    <lastBuildDate>{escape(last_build_date)}</lastBuildDate>",
         f"    <atom:link href={quoteattr(feed_url)} rel=\"self\" type=\"application/rss+xml\" />",
     ]
 
-    for row in selected_rows:
+    for row, pub_dt in zip(selected_rows, item_dates):
         title = _clean_xml_text(row.get("Title", ""))
         link = _clean_xml_text(row.get("Link", ""))
         description = _clean_xml_text(row.get("Description", ""))
@@ -187,8 +223,8 @@ def build_rss_xml(
         thumbnail_url = _clean_xml_text(row.get("Thumbnail", ""))
         board = _clean_xml_text(row.get("Pinterest board", ""))
         keywords_raw = _clean_xml_text(row.get("Keywords", ""))
-        pub_dt = _parse_publish_datetime(row.get("Publish date", ""))
         pub_date_rfc = format_datetime(pub_dt)
+        pub_date_iso = pub_dt.isoformat()
 
         if not title or not link:
             continue
@@ -199,6 +235,8 @@ def build_rss_xml(
         lines.append(f'      <guid isPermaLink="true">{escape(link)}</guid>')
         lines.append(f"      <description>{escape(description)}</description>")
         lines.append(f"      <pubDate>{escape(pub_date_rfc)}</pubDate>")
+        lines.append(f"      <dc:date>{escape(pub_date_iso)}</dc:date>")
+        lines.append(f"      <dc:creator>{escape(_clean_xml_text(site_title))}</dc:creator>")
 
         categories: list[str] = []
         if board:
@@ -238,23 +276,81 @@ def write_rss_feed(
     docs_dir: Path | None = None,
     active_slugs: set[str] | None = None,
     max_items: int = 600,
+    now_utc: datetime | None = None,
 ) -> Path:
     """
     Gera `feed.xml` (RSS 2.0) consolidando todos os CSVs em `pins_dir`.
     """
     resolved_docs_dir = docs_dir if docs_dir is not None else out_path.parent
-    rows = load_csv_pin_rows(pins_dir, active_slugs=active_slugs)
+    ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    rows = load_csv_pin_rows(pins_dir, active_slugs=active_slugs, now_utc=ref_now)
     xml = build_rss_xml(
         rows=rows,
         base_url=base_url,
         site_title=site_title,
         docs_dir=resolved_docs_dir,
         max_items=max_items,
+        feed_rel_path=out_path.name,
+        now_utc=ref_now,
     )
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(xml, encoding="utf-8")
     LOG.info("[RSS] Feed atualizado: %s (%d itens)", out_path, len(rows[:max_items] if max_items > 0 else rows))
     return out_path
+
+
+def write_category_rss_feeds(
+    pins_dir: Path,
+    docs_dir: Path,
+    slug_to_tag: dict[str, str],
+    base_url: str = PUBLIC_BASE_URL,
+    site_title: str = DEFAULT_SITE_TITLE,
+    active_slugs: set[str] | None = None,
+    max_items: int = 200,
+    now_utc: datetime | None = None,
+) -> list[Path]:
+    """
+    Gera feeds RSS 2.0 segmentados por categoria/board em `docs/feeds/{tag}.xml`
+    para conectar cada pasta nichada do Pinterest ao seu feed dedicado.
+    """
+    from .pinterest_seo import US_PINTEREST_BOARDS
+
+    ref_now = (now_utc or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    all_rows = load_csv_pin_rows(pins_dir, active_slugs=active_slugs, now_utc=ref_now)
+
+    board_to_tag = {board.lower(): tag for tag, board in US_PINTEREST_BOARDS.items()}
+    grouped: dict[str, list[dict[str, str]]] = {tag: [] for tag in US_PINTEREST_BOARDS}
+
+    for row in all_rows:
+        slug = _slug_from_link(row.get("Link", ""))
+        tag = slug_to_tag.get(slug, "")
+        if not tag:
+            board = row.get("Pinterest board", "").strip().lower()
+            tag = board_to_tag.get(board, "")
+        if tag in grouped:
+            grouped[tag].append(row)
+
+    feeds_dir = docs_dir / "feeds"
+    feeds_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    for tag, tag_rows in grouped.items():
+        if not tag_rows:
+            continue
+        board_name = US_PINTEREST_BOARDS.get(tag, tag.replace("-", " ").title())
+        out_path = feeds_dir / f"{tag}.xml"
+        xml = build_rss_xml(
+            rows=tag_rows,
+            base_url=base_url,
+            site_title=f"{site_title} — {board_name}",
+            channel_description=f"{board_name} ideas, practical guides, and visual inspiration from {site_title}.",
+            docs_dir=docs_dir,
+            max_items=max_items,
+            feed_rel_path=f"feeds/{tag}.xml",
+            now_utc=ref_now,
+        )
+        out_path.write_text(xml, encoding="utf-8")
+        written.append(out_path)
+    return written
 
 
 def main() -> None:
@@ -267,6 +363,7 @@ def main() -> None:
     site_title = (os.getenv("SITE_TITLE") or DEFAULT_SITE_TITLE).strip()
 
     active_slugs: set[str] | None = None
+    slug_to_tag: dict[str, str] = {}
     posts_json = docs_dir / "posts.json"
     if posts_json.exists():
         import json
@@ -274,12 +371,16 @@ def main() -> None:
         try:
             posts = json.loads(posts_json.read_text(encoding="utf-8"))
             if isinstance(posts, list):
-                active_slugs = {
-                    str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
-                    for p in posts
-                    if isinstance(p, dict)
-                }
-                active_slugs.discard("")
+                active_slugs = set()
+                for p in posts:
+                    if not isinstance(p, dict):
+                        continue
+                    slug = str(p.get("slug") or p.get("url") or "").replace(".html", "").strip().lstrip("/")
+                    if slug:
+                        active_slugs.add(slug)
+                        tag = str(p.get("tag") or "").strip()
+                        if tag:
+                            slug_to_tag[slug] = tag
         except json.JSONDecodeError:
             active_slugs = None
 
@@ -291,6 +392,15 @@ def main() -> None:
         docs_dir=docs_dir,
         active_slugs=active_slugs,
     )
+    if slug_to_tag:
+        write_category_rss_feeds(
+            pins_dir=pins_dir,
+            docs_dir=docs_dir,
+            slug_to_tag=slug_to_tag,
+            base_url=base_url,
+            site_title=site_title,
+            active_slugs=active_slugs,
+        )
 
 
 if __name__ == "__main__":

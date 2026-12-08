@@ -29,6 +29,9 @@ STOPWORDS = {
     "about", "into", "their", "will", "our", "all", "so", "up", "may",
     "could", "should", "has", "have", "had", "was", "were", "are",
     "been", "being", "does", "did", "new", "find", "finds", "by",
+    "overcomplicating", "struggling", "actually", "really", "turned",
+    "boring", "controversial", "lifesaver", "things", "stuff", "just",
+    "instead", "replaced", "didn", "wasn", "isn", "don", "won", "didn't",
 }
 
 _GENERIC_TITLE_PREFIXES = [
@@ -372,13 +375,13 @@ def build_pinterest_description(
     clean_meta = _normalize_whitespace(meta_description)
 
     intent_ctas: dict[str, str] = {
-        "how_to": "Save this pin to follow these simple home steps!",
-        "list": "Save this pin to keep these inspiring home ideas handy!",
-        "checklist": "Save this checklist and start your weekend home reset!",
-        "tips": "Save this pin for daily home and organizing inspiration!",
-        "mistakes": "Save this pin and avoid these common decorating mistakes!",
-        "guide": "Save this pin and read the complete home styling guide!",
-        "routine": "Save this routine and keep your space clutter-free!",
+        "how_to": "Save this step-by-step home guide for your next weekend refresh!",
+        "list": "Save this pin so these practical home ideas are handy when you decorate!",
+        "checklist": "Save this checklist to organize your space room by room!",
+        "tips": "Save these realistic home tips for clutter-free everyday living!",
+        "mistakes": "Save this pin to avoid common layout mistakes and upgrade your space!",
+        "guide": "Save this practical home guide to plan your next room upgrade!",
+        "routine": "Save this simple home routine to keep every room effortlessly tidy!",
     }
     cta = intent_ctas.get(intent, "Save this pin for smart ideas for a better home!")
 

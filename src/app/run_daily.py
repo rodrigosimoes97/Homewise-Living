@@ -275,19 +275,25 @@ def main() -> None:
 
         mode = _choose_mode(state)
 
-        # ── Escolhe tópico (sem chamar Gemini) ───────────────────────────────
+        # ── Escolhe tópico equilibrando categorias/boards ──────────────────────
         topic: Topic | None = None
+        min_tag_count = min((int(tag_counts.get(t, 0)) for t in PRIORITY_TAGS), default=0)
+        underrepresented_tags = {
+            t for t in PRIORITY_TAGS if int(tag_counts.get(t, 0)) <= min_tag_count + 1
+        }
         for trend in list(trends):
             temp_slug = re.sub(r"[^a-z0-9]+", "-", trend.lower()).strip("-")[:50]
             if temp_slug not in recent_topics and temp_slug not in daily_topics:
-                LOG.info("[%s] Usando trending topic: %s", slot_label, trend)
-                topic = _topic_from_trend_local(trend)
-                trends.remove(trend)
-                break
+                candidate_topic = _topic_from_trend_local(trend)
+                if candidate_topic.tag in underrepresented_tags:
+                    LOG.info("[%s] Usando trending topic balanceado (%s): %s", slot_label, candidate_topic.tag, trend)
+                    topic = candidate_topic
+                    trends.remove(trend)
+                    break
 
         if not topic:
             topic = _local_fallback_topic(recent_topics, recent_tags, tag_counts, daily_topics, topic_rotation)
-            LOG.info("[%s] Tópico selecionado: %s (tag: %s)", slot_label, topic.name, topic.tag)
+            LOG.info("[%s] Tópico selecionado para equilíbrio de board: %s (tag: %s)", slot_label, topic.name, topic.tag)
 
         offer = _pick_offer(settings.repo_root, topic.tag) if mode == "offer" else None
         title_hint = _local_title_hint(topic)
@@ -383,6 +389,34 @@ def main() -> None:
                 LOG.warning("[%s] Falha ao buscar galeria extra (não fatal): %s", slot_label, gal_exc)
                 post["gallery"] = []
 
+            # Gera os 3 Pins verticais 2:3 (1000×1500 JPEG) públicos em docs/assets/pins/
+            # usando fotos distintas (hero + galeria) e layouts distintos para maximizar CTR/Saves.
+            gallery_paths = [
+                settings.repo_root / "docs" / str(g.get("src", "")).lstrip("/")
+                for g in post.get("gallery", [])
+                if isinstance(g, dict) and g.get("src")
+            ]
+            gallery_paths = [p for p in gallery_paths if p.exists()]
+            source_pool = [actual_hero_path] + gallery_paths
+
+            prepared_pins: list[dict[str, Any]] = []
+            for idx, pin_info in enumerate(triple_pins):
+                pin_type = pin_info["pin_type"]
+                pin_title = pin_info["pin_title"]
+                source_img = source_pool[idx % len(source_pool)]
+                pin_public_rel = f"assets/pins/{today.isoformat()}_{post['slug']}_{pin_type}.jpeg"
+                create_pinterest_image(
+                    settings.pexels_api_key,
+                    post["image_query"],
+                    pin_title,
+                    settings.repo_root / "docs" / pin_public_rel,
+                    source_image_path=source_img,
+                    pin_type=pin_type,
+                    tag=post.get("tag", ""),
+                    site_brand=settings.site_title,
+                )
+                prepared_pins.append({**pin_info, "public_rel": pin_public_rel})
+
             record = publish_post(
                 docs_dir=settings.repo_root / "docs",
                 base_url=settings.base_url,
@@ -400,7 +434,7 @@ def main() -> None:
 
             # Itera sobre os 3 Pins estratégicos do artigo
             created_pins_for_summary: list[dict[str, str]] = []
-            for pin_info in triple_pins:
+            for pin_info in prepared_pins:
                 pin_type = pin_info["pin_type"]
                 pin_title = pin_info["pin_title"]
                 pin_desc = pin_info["pin_description"]
@@ -408,16 +442,7 @@ def main() -> None:
                 pin_intent = pin_info["intent"]
                 pin_board = pin_info.get("board", "Home Organization & Storage Solutions")
                 pin_kws = pin_info["keywords"]
-
-                # Imagem Pinterest vertical (.png local) com overlay dedicada ao título do pin
-                pin_rel = f"generated/pinterest/{today.isoformat()}_{post['slug']}_{pin_type}.png"
-                create_pinterest_image(
-                    settings.pexels_api_key,
-                    post["image_query"],
-                    pin_title,
-                    settings.repo_root / pin_rel,
-                    source_image_path=actual_hero_path,
-                )
+                pin_public_rel = pin_info["public_rel"]
 
                 # URL com UTM dedicado para rastrear cada um dos 3 pins individualmente
                 pinterest_link = f"{settings.base_url}/{post_slug}?utm_source=pinterest&utm_medium=organic_social&utm_campaign={post_slug}&utm_content={pin_info['utm_content']}"
@@ -428,7 +453,7 @@ def main() -> None:
                     pin_title=pin_title,
                     pin_description=pin_desc,
                     link=pinterest_link,
-                    image_path=hero_rel,
+                    image_path=pin_public_rel,
                     tag=post.get("tag", ""),
                     slot_index=pin_slot,
                     keywords=pin_kws,
@@ -448,7 +473,7 @@ def main() -> None:
                         title=pin_title,
                         description=pin_desc,
                         link=pinterest_link,
-                        image_url=f"{settings.base_url}/{hero_rel}",
+                        image_url=f"{settings.base_url}/{pin_public_rel}",
                         alt_text=post.get("alt_text", post["title"]),
                         log_path=settings.repo_root / "generated" / "logs" / "pinterest.log",
                     )

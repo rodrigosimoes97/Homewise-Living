@@ -10,37 +10,38 @@ from .topics import Topic
 # ──────────────────────────────────────────────────────────────────────────────
 
 _TITLE_TEMPLATES = [
-    "How to {verb} Your {topic} Without Breaking the Bank",
-    "{count} Practical Ways to {verb} Your {topic} This Weekend",
-    "Struggling with {topic}? Try This {adj} Reset",
-    "Create a Calmer Space with This {adj} {topic} Guide",
-    "The Honest Guide to {topic} for Busy Homes",
-    "What Nobody Tells You About {topic}",
-    "Stop Overcomplicating {topic} — Here's What Actually Works",
-    "A Realistic {topic} Setup That Fits Your Daily Routine",
-    "How to Organize {topic} and Keep It Clutter-Free",
-    "{count} Inspiring {topic} Ideas Worth Trying",
+    "How to {verb} Your {topic} on Any Budget",
+    "{count} Practical {topic} Ideas That Save Space",
+    "Smart {topic} Tips for a Calmer, Clutter-Free Home",
+    "{adj} {topic} Solutions for Small and Busy Spaces",
+    "The Step-by-Step {topic} Checklist for Everyday Homes",
+    "{count} Genius {topic} Hacks Worth Saving",
+    "Modern Organic {topic} Ideas You Can Try This Weekend",
+    "A Functional {topic} Layout That Actually Stays Tidy",
 ]
 
 _VERBS = ["transform", "organize", "upgrade", "refresh", "elevate", "simplify", "declutter", "style"]
 _ADJS = ["Simple", "Cozy", "15-Minute", "Practical", "Modern", "Functional"]
-_COUNTS = ["3", "5", "7", "4", "6"]
+_COUNTS = ["5", "7", "9", "10", "12"]
 
 
 def _local_title_hint(topic: Topic) -> str:
     """
-    Gera um hint de título localmente (sem Gemini).
-    O modelo refinará isso no prompt unificado de artigo.
+    Gera um hint de título localmente (sem Gemini) sem colidir com números ou verbos iniciais.
     """
+    name = " ".join(str(topic.name).strip().split())
+    if len(name) >= 35 and (name[0].isdigit() or name.lower().startswith(("how to ", "why "))):
+        return name[:70]
+
     template = random.choice(_TITLE_TEMPLATES)
     title = template.format(
-        topic=topic.name,
+        topic=name,
         verb=random.choice(_VERBS),
         adj=random.choice(_ADJS),
         count=random.choice(_COUNTS),
     )
-    if len(title) > 80:
-        title = title[:77].rsplit(" ", 1)[0] + "..."
+    if len(title) > 70:
+        title = title[:67].rsplit(" ", 1)[0]
     return title
 
 

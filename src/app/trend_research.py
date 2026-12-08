@@ -6,7 +6,6 @@ from typing import Any
 
 import requests
 from bs4 import BeautifulSoup
-from pytrends.request import TrendReq
 
 LOG = logging.getLogger(__name__)
 
@@ -34,6 +33,8 @@ def get_trending_topics() -> list[str]:
 
     # 1. Google Trends
     try:
+        from pytrends.request import TrendReq
+
         pytrends = TrendReq(hl='en-US', tz=360, timeout=(10, 25))
         try:
             trending_searches = pytrends.trending_searches(pn='united_states')
@@ -98,8 +99,18 @@ def get_trending_topics() -> list[str]:
     return unique_topics[:15]
 
 
+_FIRST_PERSON_OR_NEWS_PATTERNS = [
+    r"\b(i|my|me|we|our|she|he|her|his|they|their)\b",
+    r"\$\d",
+    r"\b(million|billion|cyber monday|black friday|prime day|sale|sales|deals|discount|promo)\b",
+    r"\b(celebrity|zendaya|holland|jensen|huang|mansion|house tour|couples|couple|lisbon|apartment tour)\b",
+    r"\b(anthropologie|west elm|pottery barn|ikea|target|walmart|amazon|terrain|wayfair)\b",
+    r"\b(bought|buy a|just made|revealed|controversial|shocking|obsessed)\b",
+]
+
+
 def _is_relevant(text: str) -> bool:
-    """Filters for home, decor, kitchen, garden, organization, and living."""
+    """Filters for evergreen, searchable home, decor, kitchen, garden, organization, office, and pet topics."""
     if not text:
         return False
 
@@ -107,12 +118,11 @@ def _is_relevant(text: str) -> bool:
         "home", "house", "room", "decor", "interior", "living room", "kitchen",
         "bedroom", "bathroom", "closet", "pantry", "organize", "organization",
         "storage", "declutter", "garden", "gardening", "plants", "patio",
-        "furniture", "design", "aesthetic", "cozy", "desk", "office", "smart home",
-        "cleaning", "diy", "makeover", "renovation", "lighting", "shelf",
-        "shelves", "containers", "countertop", "cooking", "meal prep", "appliances",
-        "tools", "backyard", "outdoor", "balcony", "indoor plants", "pets",
-        "pet friendly", "dog", "cat", "dog bed", "cat tree", "rug", "curtains",
-        "paint", "woodwork", "minimalist", "scandinavian", "modern organic",
+        "furniture", "design", "cozy", "desk", "office", "smart home",
+        "cleaning", "diy", "makeover", "lighting", "shelf",
+        "shelves", "containers", "countertop", "meal prep",
+        "backyard", "outdoor", "balcony", "indoor plants", "pets",
+        "pet friendly", "dog", "cat", "laundry", "entryway", "small space",
     ]
 
     exclude = [
@@ -123,6 +133,10 @@ def _is_relevant(text: str) -> bool:
 
     text_lower = text.lower()
     if any(ex in text_lower for ex in exclude):
+        return False
+    if any(re.search(pat, text_lower) for pat in _FIRST_PERSON_OR_NEWS_PATTERNS):
+        return False
+    if len(text.strip()) > 75:
         return False
 
     return any(kw in text_lower for kw in keywords)
