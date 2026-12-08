@@ -1,5 +1,5 @@
 {
-  "runs": 26,
+  "runs": 27,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -25,7 +25,8 @@
     "15-smart-towel-storage-ideas-for-small-bathrooms",
     "these-10-stylish-storage-boxes-are-a-lifesaver-in-",
     "this-controversial-feature-turned-a-boring-beige-g",
-    "the-44-best-cozy-gifts-that-any-homebody-will-love"
+    "the-44-best-cozy-gifts-that-any-homebody-will-love",
+    "beginner-gardening"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -51,9 +52,10 @@
     "15-smart-towel-storage-ideas-for-small-bathrooms",
     "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
     "controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
-    "the-44-best-cozy-gifts-that-any-homebody-will-love"
+    "the-44-best-cozy-gifts-that-any-homebody-will-love",
+    "space-saving-beginner-gardening-ideas"
   ],
-  "last_run": "2026-12-07",
+  "last_run": "2026-12-08",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -78,7 +80,8 @@
     "home-organization",
     "home-organization",
     "decor",
-    "decor"
+    "decor",
+    "garden"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -104,16 +107,19 @@
     "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
     "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
     "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
-    "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide"
+    "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
+    "5 Space-Saving Beginner Gardening Ideas for Small Spaces"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 14,
-    "kitchen": 3
+    "kitchen": 3,
+    "garden": 1
   },
   "topic_rotation": {
     "home-organization": 16,
     "decor": 7,
-    "kitchen": 1
+    "kitchen": 1,
+    "garden": 1
   }
 }

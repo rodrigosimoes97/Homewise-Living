@@ -1328,3 +1328,27 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-07 20:47:16,304 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (72 itens)
 2026-12-07 20:47:16,305 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'The 44 Best Cozy Gifts That Any Homebody Will Love' (intent=list)
 2026-12-07 20:47:16,305 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide' | 3 Pins gerados
+2026-12-08 19:30:46,551 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-08 19:30:46,578 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-08 19:30:46,703 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-08 19:30:46,728 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-08 19:30:46,768 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-08 19:30:46,772 INFO __main__ - Buscando trending topics para USA...
+2026-12-08 19:30:54,970 INFO src.app.trend_research - Gathered 7 unique trending topics.
+2026-12-08 19:30:54,971 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-08 19:30:54,971 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-08 19:30:54,971 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Beginner Gardening (tag: garden)
+2026-12-08 19:30:54,971 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-08 19:31:34,090 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=8017
+2026-12-08 19:31:34,192 INFO src.app.duplicate_checker - Indexed post: space-saving-beginner-gardening-ideas (Total: 25)
+2026-12-08 19:31:38,080 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (72 itens)
+2026-12-08 19:31:38,085 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-08_pins.csv com 8 keywords
+2026-12-08 19:31:38,089 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (73 itens)
+2026-12-08 19:31:38,095 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Beginner Gardening 101: 5 Space-Saving Home Ideas' (intent=guide)
+2026-12-08 19:31:38,095 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-08_pins.csv com 8 keywords
+2026-12-08 19:31:38,099 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (74 itens)
+2026-12-08 19:31:38,105 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'No Yard? Try These 5 Compact Beginner Gardening Hacks' (intent=mistakes)
+2026-12-08 19:31:38,106 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-08_pins.csv com 8 keywords
+2026-12-08 19:31:38,110 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (75 itens)
+2026-12-08 19:31:38,116 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Easy Beginner Gardening Ideas for Small Spaces' (intent=list)
+2026-12-08 19:31:38,116 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '5 Space-Saving Beginner Gardening Ideas for Small Spaces' | 3 Pins gerados
