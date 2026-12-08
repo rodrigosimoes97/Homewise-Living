@@ -2,8 +2,11 @@
 /sitemap.xml
   Content-Type: application/xml; charset=utf-8
 
-# RSS feed header
+# RSS feed headers
 /feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+
+/feeds/*
   Content-Type: application/rss+xml; charset=utf-8
 
 # Security and SEO headers for all pages
