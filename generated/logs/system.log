@@ -1352,3 +1352,40 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-08 19:31:38,110 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (75 itens)
 2026-12-08 19:31:38,116 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Easy Beginner Gardening Ideas for Small Spaces' (intent=list)
 2026-12-08 19:31:38,116 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '5 Space-Saving Beginner Gardening Ideas for Small Spaces' | 3 Pins gerados
+2026-12-09 22:25:49,497 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-09 22:25:49,644 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-09 22:25:49,931 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-09 22:25:50,029 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-09 22:25:50,163 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-09 22:25:50,169 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-09 22:25:50,170 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-09 22:25:50,170 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-09 22:25:50,172 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Home Office Setup (tag: home-office)
+2026-12-09 22:25:50,172 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'home-office'; alternando para modo 'info'.
+2026-12-09 22:25:50,172 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-09 22:26:50,254 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-09 22:26:50,254 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-09 22:26:54,636 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-09 22:26:59,637 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-09 22:27:34,914 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-09 22:27:39,914 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-09 22:28:40,013 WARNING src.app.gemini_client - [Gemini] key#4 timeout
+2026-12-09 22:28:40,013 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.6-flash na rodada 1. Aguardando 5s antes de tentar no modelo gemini-3.8-flash.
+2026-12-09 22:28:45,013 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=2 enviando...
+2026-12-09 22:29:45,076 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-09 22:29:45,076 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#2 rodada=2 enviando...
+2026-12-09 22:30:45,138 WARNING src.app.gemini_client - [Gemini] key#2 timeout
+2026-12-09 22:30:45,139 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=2 enviando...
+2026-12-09 22:31:42,892 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=2 OK finishReason=STOP len_chars=7875
+2026-12-09 22:31:43,158 INFO src.app.duplicate_checker - Indexed post: simple-home-office-setup-small-spaces (Total: 26)
+2026-12-09 22:31:47,982 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (75 itens)
+2026-12-09 22:31:47,991 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-09_pins.csv com 8 keywords
+2026-12-09 22:31:47,999 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (76 itens)
+2026-12-09 22:31:48,010 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Set Up an Ergonomic Small Home Office' (intent=guide)
+2026-12-09 22:31:48,011 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-09_pins.csv com 8 keywords
+2026-12-09 22:31:48,019 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (77 itens)
+2026-12-09 22:31:48,030 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Fix Desk Clutter in Small Spaces with These 3 Tricks' (intent=mistakes)
+2026-12-09 22:31:48,031 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-09_pins.csv com 8 keywords
+2026-12-09 22:31:48,039 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (78 itens)
+2026-12-09 22:31:48,050 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Small Home Office Setup Ideas You Will Love' (intent=list)
+2026-12-09 22:31:48,050 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Simple Home Office Setup Ideas for Small Spaces' | 3 Pins gerados
