@@ -47,6 +47,7 @@ EDITORIAL & LIFESTYLE INTEGRITY RULES:
 SEO & CONTENT STRUCTURE:
 - Include {topic_name} naturally in: title, first paragraph, headings, and meta_description.
 - Provide a clear, actionable angle: {angle}.
+- NUMERICAL PROMISE INTEGRITY: If your title includes a specific count (e.g. "7 Ways", "10 Ideas", "12 Tips"), the HTML body MUST contain ALL of those distinct numbered items as separate sections or list items. Otherwise, avoid putting a large count in the title.
 
 Input:
 - topic_name: {topic_name}
@@ -392,6 +393,16 @@ def validate_article_quality(post: dict[str, Any], topic_name: str) -> tuple[boo
     found_action_markers = sum(1 for kw in ACTIONABLE_INDICATOR_KEYWORDS if kw in words)
     if found_action_markers < 3 and "<div class='quick-win'>" not in html and "<div class=\"quick-win\">" not in html:
         return False, "Artigo sem conteúdo acionável ou orientações práticas suficientes para o leitor"
+
+    # 10. Validação crítica de promessa numérica no título
+    from .editorial_audit import validate_numerical_promise
+    num_check = validate_numerical_promise(title, html)
+    if num_check["has_numerical_promise"] and not num_check["fulfilled"]:
+        return (
+            False,
+            f"Promessa numérica no título não cumprida: título promete {num_check['promised_count']} itens, "
+            f"mas apenas {num_check['delivered_count']} foram entregues no conteúdo",
+        )
 
     return True, ""
 

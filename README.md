@@ -1,130 +1,160 @@
 # Homewise Living — Editorial Home & Lifestyle Platform
 
-Plataforma editorial e guia de compras de afiliados voltada para o mercado dos Estados Unidos, focada em organização da casa, decoração de interiores, itens essenciais de cozinha, jardinagem, home office, casa inteligente e convivência com pets.
+Plataforma editorial e guia de compras de afiliados voltada para o mercado dos Estados Unidos, focada em organização da casa, cozinha, decoração de interiores, jardinagem, home office, casa inteligente e convivência com pets.
 
-O projeto combina a estética de uma revista de lifestyle americana de alto padrão (*Modern Organic Living*) com um sistema automatizado de ponta a ponta para geração de conteúdo, publicação estática ultra-rápida no **Cloudflare Pages** (`https://homewise-living.pages.dev`) e automação de tráfego no Pinterest.
+O projeto combina uma estética editorial minimalista (**Architectural Editorial / Scandinavian Minimalism**) com um pipeline automatizado de ponta a ponta em Python: pesquisa de tendências, geração de artigos com **Gemini AI**, deduplicação semântica, curadoria de imagens e geração de Pins verticais (**Pexels + Pillow**), feeds **RSS 2.0** segmentados para o Pinterest, validação técnica de SEO/links e publicação estática no **Cloudflare Pages** (`https://homewise-living.pages.dev`).
 
 ---
 
 ## 📌 Sumário
-- [Visão Geral e Posicionamento](#-visão-geral-e-posicionamento)
+- [Visão Geral e Pilares](#-visão-geral-e-pilares)
 - [Identidade Visual e Design System](#-identidade-visual-e-design-system)
 - [Arquitetura do Pipeline](#-arquitetura-do-pipeline)
-- [Categorias e Editorias](#-categorias-e-editorias)
+- [Categorias, Editorias e Boards](#-categorias-editorias-e-boards)
 - [Sistema de Afiliados e Monetização](#-sistema-de-afiliados-e-monetização)
-- [Automação de Tráfego no Pinterest](#-automação-de-tráfego-no-pinterest)
+- [Automação de Pinterest, RSS e Performance](#-automação-de-pinterest-rss-e-performance)
 - [Configuração e Variáveis de Ambiente](#-configuração-e-variáveis-de-ambiente)
 - [Estrutura do Repositório](#-estrutura-do-repositório)
-- [Execução Local e Testes](#-execução-local-e-testes)
-- [Deploy e Hospedagem](#-deploy-e-hospedagem)
+- [Execução Local, Manutenção e Testes](#-execução-local-manutenção-e-testes)
+- [Workflows e Deploy (GitHub Actions + Cloudflare)](#-workflows-e-deploy-github-actions--cloudflare)
 
 ---
 
-## 🏡 Visão Geral e Posicionamento
+## 🏡 Visão Geral e Pilares
 
-O **Homewise Living** (*"Smart Ideas for a Better Home."*) é um destino prático, inspirador e confiável para pessoas que desejam transformar e otimizar suas casas através de soluções inteligentes, produtos úteis e ideias acessíveis de organização e design.
+O **Homewise Living** (*"Smart ideas for a better home"*) é um portal estático de conteúdo prático e inspirador para o público norte-americano interessado em organização, design funcional e melhoria contínua do lar.
 
-### Pilares da Plataforma:
-1. **Identidade Visual Premium (Modern Organic Living)**: Tipografia editorial clássica aliada a uma paleta natural e acolhedora centrada no verde *Forest Green*, *Warm Ivory*, *Soft Beige* e toques de *Terracotta*.
-2. **Arquitetura Estática de Alta Performance**: Hospedado no Cloudflare Pages através de *Clean URLs* sem dependência de banco de dados ou CMS pesado, garantindo notas máximas no Google Core Web Vitals.
-3. **SEO Técnico Avançado**: URLs limpas sem extensão `.html`, Sitemap XML automatizado, Schema.org completo (`Article`, `BreadcrumbList`, `FAQPage`, `WebSite`, `Organization`), Open Graph e Twitter Cards.
-4. **Sistema de Monetização e Afiliados Ético**: Componentes estilizados para recomendação de produtos, tabelas comparativas e caixas de prós/contras, com suporte a links patrocinados (`rel="sponsored nofollow"`) e avisos transparentes de afiliação.
-5. **Automação de Tráfego no Pinterest**: Criação de múltiplos Pins verticais em alta resolução (1000×1500) com overlay tipográfico e pacotes de rascunhos em CSV/JSON para o Pinterest Bulk Upload com parâmetros UTM.
+### Pilares da Plataforma
+1. **Design System Editorial & Galeria Bento**: Layout minimalista com tipografia editorial, tabela de conteúdo automática (*TOC*), blocos de dilema/solução, *quick wins*, galeria multi-imagem em estilo *Bento* com carrossel horizontal e *lightbox* interativo.
+2. **Arquitetura Estática com Clean URLs**: Páginas HTML pré-renderizadas em `docs/` sem dependência de banco de dados ou CMS, configuradas com `wrangler.jsonc` e `_headers` para segurança e MIME types corretos no Cloudflare Pages.
+3. **SEO Técnico e Dados Estruturados**: URLs canônicas sem `.html`, `sitemap.xml` automatizado, `robots.txt`, Open Graph, Twitter Cards e Schema.org (`Article`, `FAQPage`, `BreadcrumbList`, além de suporte a `Recipe`).
+4. **Deduplicação Semântica e Controle de Qualidade**: Embeddings via `sentence-transformers` (`all-MiniLM-L6-v2`) comparados por similaridade de cosseno para evitar conteúdo repetido (`BLOCK` > 0.85, `REWRITE` > 0.70), somados à validação editorial (mínimo de 600 palavras, blocos estruturais obrigatórios e fontes externas confiáveis).
+5. **Motor Triplo para Pinterest + Feeds RSS 2.0**: Geração de 3 Pins verticais 2:3 (`1000×1500` JPEG) por artigo, exportação para Bulk Upload (CSV/JSON) com parâmetros UTM e atualização automática dos feeds RSS (`docs/feed.xml` e `docs/feeds/{tag}.xml`).
 
 ---
 
 ## 🎨 Identidade Visual e Design System
 
-O design do site foi construído sob o conceito de **Modern Organic Living**, equilibrando calor, sofisticação e praticidade.
-
-### 1. Paleta de Cores e Tokens CSS
-- **Primary Background (Warm Ivory):** `#F7F5F0` — Superfície principal acolhedora e agradável aos olhos.
-- **Secondary Background (Soft Beige):** `#E9E2D6` — Superfícies secundárias, divisores e bordas refinadas.
-- **Primary Brand (Forest Green):** `#34483B` — Assinatura visual da marca: cabeçalho, botões principais, links de destaque e rodapé.
-- **Secondary Brand (Sage Green):** `#DCE3D5` — Acentos suaves, pills de categorias e fundos de destaque.
-- **Accent (Warm Terracotta):** `#C49A72` — Detalhes decorativos e contrastes.
-- **Primary Text (Charcoal):** `#292D29` — Leitura nítida de alto contraste.
-- **Secondary Text (Muted Gray):** `#77776F` — Metadados, datas e descrições secundárias.
-- **Pure White:** `#FFFFFF` — Superfícies de cartões e blocos de conteúdo.
+### 1. Site Editorial (`src/app/style.css` e `src/app/site.py`)
+O site adota uma paleta inspirada no minimalismo escandinavo (*Alabaster & Charcoal*):
+- **Primary Background (`--bg-primary`)**: `#F4F4F0`
+- **Secondary Background (`--bg-secondary`)**: `#EAEAE4`
+- **Card Surface (`--bg-card`)**: `#FFFFFF`
+- **Subtle Surface (`--bg-subtle`)**: `#EEEEE9`
+- **Footer Surface (`--bg-footer`)**: `#1E1E1C`
+- **Primary Brand / Text (`--brand-forest` / `--text-primary`)**: `#1A1A18`
+- **Secondary Brand (`--brand-sage`)**: `#E6E5DF`
+- **Accent (`--accent-terracotta`)**: `#7B776D`
+- **Secondary Text (`--text-secondary`)**: `#3E3E39` | **Muted (`--text-muted`)**: `#82827A`
+- **Borders (`--border-color` / `--border-strong`)**: `#E2E2DA` / `#C9C9BF`
 
 ### 2. Tipografia Editorial
-- **Títulos e Headings:** `Playfair Display` (serif editorial) — Elegância e presença de publicação impressa.
-- **Corpo e Interface:** `DM Sans` (sans-serif moderno) — Legibilidade e clareza para navegação, botões e leitura contínua.
-- **Escala Responsiva com `clamp()`:** Tipografia proporcional adaptada a smartphones, tablets e desktops.
+- **Títulos e Headings (`--font-serif`)**: `Instrument Serif` (via Google Fonts)
+- **Corpo e Interface (`--font-sans`)**: `Plus Jakarta Sans` (pesos 400–800)
 
-### 3. Logotipo e Marca
-Wordmark sofisticado acompanhado do símbolo de casa minimalista com linha contínua, presente no header desktop, mobile e rodapé escuro.
+### 3. Paleta dos Pins Verticais (`src/app/images.py`)
+Para máximo contraste no feed do Pinterest, as artes geradas pelo Pillow mantêm a paleta *Modern Organic Living*: Forest Green (`#34483B`), Warm Ivory (`#F7F5F0`), Warm Terracotta (`#C49A72`) e Charcoal (`#202421`).
 
 ---
 
 ## 🏗️ Arquitetura do Pipeline
 
-O pipeline automatizado do site pode ser executado manualmente ou agendado via GitHub Actions (`daily.yml`):
+O fluxo principal (`python -m src.app.run_daily`) executa as etapas abaixo com tolerância a falhas e até `max(6, posts_per_day * 5)` tentativas para cumprir a meta diária:
 
 ```mermaid
 flowchart TD
-    A["1. Pesquisa de Tendências e Tópicos"] --> B["2. Geração Editorial via Gemini AI"]
-    B --> C["3. Download e Otimização de Imagens (Pexels)"]
-    C --> D["4. Renderização do Artigo HTML e Canonical"]
-    D --> E["5. Atualização de Hubs, Index e Sitemap XML"]
-    E --> F["6. Geração de Pins Pinterest (CSV / JSON / Imagens 2:3)"]
-    F --> G["7. Deploy Estático no Cloudflare Pages"]
+    A["1. Pesquisa de Tendências (Google Trends, RSS, Reddit)"] --> B["2. Seleção Balanceada de Tópico e Modo (info / offer)"]
+    B --> C["3. Geração Editorial Estruturada via Gemini AI (failover de chaves/modelos)"]
+    C --> D["4. Validação de Qualidade Editorial + Deduplicação Semântica (MiniLM)"]
+    D --> E["5. Injeção de Links Internos (internal_links.py)"]
+    E --> F["6. Download Pexels: Hero (.jpeg) + Galeria (4 fotos) + 3 Pins 1000x1500"]
+    F --> G["7. Publicação HTML, Bento/Carousel, Schema.org, Sitemap e Indexes"]
+    G --> H["8. Exportação Pinterest (CSV/JSON + RSS feed.xml / feeds/*.xml + API opcional)"]
 ```
+
+### Detalhes dos Módulos Principais
+- **Pesquisa de Tendências e Oportunidades (`trend_research.py`)**: Coleta sinais reais dos EUA via `pytrends` (Google Trends), feeds RSS (Apartment Therapy, The Spruce, Architectural Digest, Better Homes & Gardens, Bob Vila) e Reddit, organiza por *search intent*, sazonalidade e lacunas de conteúdo em `generated/keyword_opportunities.json` (com cache de 24h) e evita gerar artigos redundantes para intenções já satisfeitas.
+- **Auditoria Editorial & Inteligência Comercial (`editorial_audit.py`, `commercial_opportunities.py`, `google_search_performance.py`)**: Módulos desacoplados (*review-first*) para auditar promessas numéricas e qualidade editorial (`0–100`), cruzar dados reais do Google Search Console e classificar potencial comercial sem forçar afiliados em conteúdos informacionais.
+- **Balanceamento de Categorias (`topics.py`)**: Alterna entre 24 tópicos distribuídos nas 6 editorias prioritárias, evitando repetição consecutiva de tags e equilibrando `tag_counts`.
+- **Cliente Gemini (`gemini_client.py`)**: Rotaciona até 4 chaves (`GEMINI_API_KEY_1..4`), trata rate limits (`429` com `Retry-After`) e erros transitórios `5xx`, com fallback automático entre os modelos `gemini-3.6-flash` e `gemini-3.8-flash`.
+- **Links Internos (`internal_links.py` e `site.py`)**: Substitui os 5 placeholders `#recent-1..5` e adiciona recomendações contextuais com base na sobreposição de termos e categoria.
 
 ---
 
-## 📂 Categorias e Editorias
+## 📂 Categorias, Editorias e Boards
 
-A arquitetura de conteúdo do **Homewise Living** organiza-se em 6 editorias principais para o público americano:
+O conteúdo do **Homewise Living** é organizado em 6 categorias principais (24 tópicos fixos + tópicos dinâmicos de tendências), cada uma com seu hub físico em `docs/tag/`, feed RSS dedicado e board correspondente no Pinterest:
 
-| Categoria | Slug / Hub | Descrição |
-|-----------|------------|-----------|
-| **Home Organization** | `/tag/home-organization` | Métodos de descarte, organização de closets, despensas e sistemas funcionais. |
-| **Kitchen & Cooking** | `/tag/kitchen` | Utensílios indispensáveis, meal prep e eletrodomésticos para cozinhar melhor. |
-| **Home Decor** | `/tag/decor` | Ideias de ambientação, design de interiores aconchegante e reformas econômicas. |
-| **Garden & Outdoor** | `/tag/garden` | Paisagismo residencial, plantas para interiores, hortas urbanas e varandas. |
-| **Home Office** | `/tag/home-office` | Espaços de produtividade, ergonomia e dispositivos para casa inteligente. |
-| **Pet-Friendly Home** | `/tag/pets` | Móveis resistentes, plantas seguras para pets e organização de suprimentos animais. |
+| Categoria (`tag`) | Hub no Site | Board no Pinterest (`US_PINTEREST_BOARDS`) | Feed RSS Dedicado |
+|-------------------|-------------|---------------------------------------------|-------------------|
+| `home-organization` | `/tag/home-organization` | *Home Organization & Storage Solutions* | `/feeds/home-organization.xml` |
+| `kitchen` | `/tag/kitchen` | *Kitchen Essentials & Organization* | `/feeds/kitchen.xml` |
+| `decor` | `/tag/decor` | *Home Decor & Interior Styling* | `/feeds/decor.xml` |
+| `garden` | `/tag/garden` | *Gardening & Outdoor Living* | `/feeds/garden.xml` |
+| `home-office` | `/tag/home-office` | *Home Office & Smart Living* | `/feeds/home-office.xml` |
+| `pets` | `/tag/pets` | *Pet-Friendly Home Ideas* | `/feeds/pets.xml` |
+
+*(Nota: os arquivos em `docs/feeds/{tag}.xml` são gerados conforme existem posts publicados e pins registrados na respectiva tag.)*
 
 ---
 
 ## 💎 Sistema de Afiliados e Monetização
 
-O site incorpora um ecossistema nativo de componentes para monetização ética:
-- **Product Recommendation Cards (`.product-card`)**: Cartão com foto de produto, badge temático, especificação do vendedor, preço verificado e botão de ação (*"Check Price"*, *"View on Amazon"*).
-- **Tabelas Comparativas (`.comp-table`)**: Tabelas responsivas com destaque visual para o produto recomendado (*"Editor's Pick"*).
-- **Prós e Contras (`.pros-cons-grid`)**: Caixas visuais comparativas com ícones orgânicos verdes e terracota.
-- **Aviso de Afiliados (`.affiliate-disclosure`)**: Banner transparente em conformidade com as diretrizes do FTC (Federal Trade Commission) dos EUA.
+O pipeline alterna entre artigos informativos (`mode="info"`) e artigos com recomendação de produtos (`mode="offer"`), buscando atingir uma proporção alvo próxima de 30% de artigos com oferta.
+
+- **Catálogo Estruturado (`offers.json` + `src/app/product_catalog.py`)**: Contém 36 produtos evergreen distribuídos nas 6 categorias (6 por categoria), com marca, subcategoria, URL do comerciante, preço verificado (`null` até verificação oficial), recursos, vantagens, limitações e status de verificação. Produtos não verificados ficam estritamente separados (`generated/unverified_products.json`), e o `run_daily.py` utiliza apenas itens `verified` (revertendo para `mode="info"` quando não há produtos verificados disponíveis).
+- **Integração Amazon Associates (Opcional)**: Suporte à tag de afiliado via `AMAZON_ASSOCIATES_TAG` aplicada somente sobre produtos verificados com URL da Amazon, sem geração de links falsos.
+- **Conformidade FTC**: Artigos gerados no modo `offer` exigem a inclusão da declaração explícita `"Disclosure: This page may contain affiliate links."` além da página institucional `/about`.
 
 ---
 
-## 📌 Automação de Tráfego no Pinterest
+## 📌 Automação de Pinterest, RSS e Performance
 
-O Pinterest é o principal canal de tráfego orgânico do projeto. O gerador cria automaticamente:
-- **Formato Vertical Otimizado (2:3 / 1000×1500)**: Padrão recomendado pela plataforma para máximo destaque no feed.
-- **Múltiplos Ângulos por Post**:
-  1. *Educational*: Focado no método e passo a passo.
-  2. *Problem/Solution*: Focado em erros comuns e soluções práticas para casa.
-  3. *SEO Search*: Focado em termos de alto volume de busca no Pinterest americano.
-- **Pinterest Bulk Upload**: Exportação automática em `generated/pinterest/YYYY-MM-DD_pins.csv` com títulos de alta conversão, descrições detalhadas e links rastreados via parâmetros UTM.
+Para cada artigo publicado, o sistema gera **3 Pins estratégicos** (`generate_triple_pins` em `src/app/pinterest_seo.py`), com fotos distintas (pool composto pela hero + galeria) e layouts específicos em `docs/assets/pins/`:
+
+1. **`educational`** (*layout `editorial_top`*, crop `center`): Foco em guia passo a passo / método.
+2. **`problem_solution`** (*layout `bold_center`*, crop `left`): Foco em dores práticas e soluções rápidas.
+3. **`seo_search`** (*layout `magazine_bottom`*, crop `right`): Foco em termos de busca de alto volume no Pinterest dos EUA.
+
+### Distribuição, Bulk Upload e RSS
+- **Arquivos diários**: `generated/pinterest/YYYY-MM-DD_pins.csv` e `.json`, com agendamento distribuído nos horários de pico nos EUA (Eastern Time): `10:00`, `13:00`, `15:30`, `18:00` e `20:30` e rastreamento via `utm_content`.
+- **Feeds RSS 2.0 (`src/app/rss_feed.py`)**: Atualiza `docs/feed.xml` (consolidado, até 600 itens) e `docs/feeds/{tag}.xml` (até 200 itens por categoria) com tags `<enclosure>`, `<media:content>`, `<dc:date>` e ajuste automático para não emitir datas futuras.
+- **Publicação direta via API (`src/app/pinterest_api.py`)**: Opcional via `https://api.pinterest.com/v5/pins` quando `PINTEREST_ENABLE_PUBLISH=1`.
+- **Rastreamento de Performance (`src/app/pinterest_performance.py`)**: Registra os pins em `generated/pinterest_performance.json`, importa relatórios CSV do Pinterest Analytics (incluindo formato *Analytics Overview*) e ranqueia *intents*, *tags* e tópicos por pontuação ponderada (`saves*3.0 + outbound_clicks*2.5 + engagements*1.0 + impressions*0.005`).
 
 ---
 
 ## ⚙️ Configuração e Variáveis de Ambiente
 
-Crie um arquivo `.env` na raiz do projeto ou configure as secrets no GitHub Actions:
+Configure as variáveis localmente (no shell ou `.env`) e nos *Secrets/Variables* do GitHub Actions:
 
-| Variável | Obrigatória | Descrição |
-|----------|-------------|-----------|
-| `GEMINI_API_KEY_1` | Sim | Chave de API primária do Google Gemini. |
-| `GEMINI_API_KEY_2..4` | Não | Chaves secundárias para failover automático em caso de limite de cota. |
-| `GEMINI_MODEL` | Não | Modelo Gemini (padrão: `gemini-3.6-flash`). |
-| `PEXELS_API_KEY` | Sim | Chave de API do Pexels para imagens em alta resolução livres de direitos autorais. |
-| `BASE_URL` | Não | Domínio canônico público (padrão: `https://homewise-living.pages.dev`). |
-| `SITE_TITLE` | Não | Nome da marca (padrão: `Homewise Living`). |
-| `PINTEREST_ACCESS_TOKEN` | Não | Token de acesso para publicação direta via API do Pinterest. |
-| `PINTEREST_BOARD_ID` | Não | ID da pasta do Pinterest onde os pins serão salvos. |
-| `PINTEREST_ENABLE_PUBLISH` | Não | Ativar publicação direta via API (`1` ou `0`). |
+| Variável | Obrigatória | Padrão | Descrição |
+|----------|-------------|--------|-----------|
+| `GEMINI_API_KEY_1` | **Sim** | — | Chave principal da API do Google Gemini. |
+| `GEMINI_API_KEY_2..4` | Não | — | Chaves reserva para failover automático em caso de limite de cota (`429`) ou erro. |
+| `GEMINI_MODEL` | Não | `gemini-3.6-flash` | Modelo Gemini primário (`gemini-3.8-flash` é usado como fallback). |
+| `PEXELS_API_KEY` | **Sim** | — | Chave da API do Pexels para download das imagens hero e galeria. |
+| `BASE_URL` | Não | `https://homewise-living.pages.dev` | Domínio canônico público do site. |
+| `SITE_TITLE` | Não | `Homewise Living` | Nome exibido no site, feeds RSS e marca dos Pins. |
+| `POSTS_PER_DAY` | Não | `1` | Meta de artigos publicados por execução diária. |
+| `POSTS_PER_WEEK` | Não | `7` | Limite semanal de dias com geração ativa. |
+| `TZ` | Não | `UTC` | Timezone base das configurações. |
+| `PINTEREST_ACCESS_TOKEN` | Não | — | Token OAuth para publicação direta via API v5 do Pinterest. |
+| `PINTEREST_BOARD_ID` | Não | — | ID do board padrão para publicação direta via API. |
+| `PINTEREST_ENABLE_PUBLISH` | Não | `0` | Habilita (`1`/`true`) ou desabilita (`0`) publicação direta via API do Pinterest. |
+| `INDEXNOW_KEY` | Não | — | Chave usada pelo workflow `daily.yml` para notificar o IndexNow após o push. |
+| `PREVIEW_TOKEN` | Não | — | Token usado pelo workflow `preview.yml` para publicar previews no repositório `Pin-preview`. |
+| `GSC_CLIENT_ID` | Não | — | Client ID OAuth2 para acesso à Google Search Console API. |
+| `GSC_CLIENT_SECRET` | Não | — | Client Secret OAuth2 para acesso à Google Search Console API. |
+| `GSC_REFRESH_TOKEN` | Não | — | Refresh Token OAuth2 para acesso à Google Search Console API. |
+| `GSC_CREDENTIALS_JSON` | Não | — | Caminho local para JSON OAuth (*authorized user*) ou *service account* do GSC (alternativa às variáveis acima). |
+| `GSC_SITE_URL` | Não | `BASE_URL` | Propriedade configurada no Google Search Console (ex.: `https://homewise-living.pages.dev/` ou `sc-domain:...`). |
+| `AMAZON_ASSOCIATES_TAG` | Não | — | Tag de afiliado da Amazon Associates aplicada apenas em produtos verificados. |
+
+### Configuração da Google Search Console API
+1. Habilite a **Google Search Console API** no Google Cloud Console e gere credenciais OAuth2 (escopo `https://www.googleapis.com/auth/webmasters.readonly`) ou *Service Account* adicionada como usuária da propriedade no Search Console.
+2. Configure `GSC_CLIENT_ID`, `GSC_CLIENT_SECRET` e `GSC_REFRESH_TOKEN` (ou `GSC_CREDENTIALS_JSON` apontando para arquivo fora do Git) e `GSC_SITE_URL`.
+3. Caso as credenciais não estejam configuradas, `google_search_performance.py` grava um fallback com `"status": "unavailable"` sem interromper o pipeline e nunca registra segredos nos logs.
 
 ---
 
@@ -132,55 +162,147 @@ Crie um arquivo `.env` na raiz do projeto ou configure as secrets no GitHub Acti
 
 ```text
 Homewise Living/
-├── docs/                      # Arquivos estáticos servidos pelo Cloudflare Pages
-│   ├── assets/                # Imagens dos artigos e folha de estilo (style.css)
-│   ├── tag/                   # Hubs de categoria física (home-organization.html, etc.)
-│   ├── index.html             # Homepage editorial do Homewise Living
-│   ├── about.html             # Página institucional, missão e política de afiliação
-│   ├── 404.html               # Página de erro customizada
-│   ├── sitemap.xml            # Sitemap XML canônico atualizado automaticamente
-│   └── robots.txt             # Diretivas para motores de busca
+├── .github/
+│   └── workflows/
+│       ├── daily.yml               # Execução agendada (07:10 UTC), validação, commit e ping sitemap/IndexNow
+│       ├── delete_post.yml         # Remoção manual de post por slug (+ opção --delete-hero)
+│       └── preview.yml             # Publicação automática da branch dev para rodrigosimoes97/Pin-preview
+├── docs/                           # Raiz estática publicada no Cloudflare Pages
+│   ├── assets/                     # Imagens hero/galeria (.jpeg), pins/ (2:3) e style.css
+│   ├── feeds/                      # Feeds RSS 2.0 segmentados por categoria ({tag}.xml)
+│   ├── tag/                        # Páginas de hub por categoria (decor.html, kitchen.html, etc.)
+│   ├── index.html                  # Homepage editorial
+│   ├── about.html                  # Página institucional e política de afiliados
+│   ├── 404.html                    # Página de erro customizada
+│   ├── posts.json                  # Índice JSON dos artigos publicados
+│   ├── feed.xml                    # Feed RSS 2.0 consolidado de Pins/artigos
+│   ├── sitemap.xml                 # Sitemap XML canônico (sem .html)
+│   ├── robots.txt                  # Regras de rastreamento e declaração do sitemap
+│   └── _headers                    # Headers HTTP (Content-Type de XML/RSS e segurança)
+├── generated/                      # Estado, índices e saídas de automação
+│   ├── logs/                       # Logs do sistema, trends, duplicatas e Pinterest API
+│   ├── pinterest/                  # Pacotes diários YYYY-MM-DD_pins.csv e YYYY-MM-DD_pins.json
+│   ├── reports/                    # Relatórios editoriais e comerciais (editorial_audit.json, commercial_opportunities.json)
+│   ├── content_index.json          # Embeddings semânticos dos artigos publicados
+│   ├── google_search_performance.json # Métricas e oportunidades orgânicas do Google Search Console
+│   ├── keyword_opportunities.json  # Banco estruturado de keywords por intenção de busca
+│   ├── pinterest_performance.json  # Histórico de Pins e métricas de performance
+│   ├── state.json                  # Estado de execução, contadores de tags e rotação de tópicos
+│   └── unverified_products.json    # Produtos do catálogo ainda pendentes de verificação de preço/fonte
 ├── src/
 │   └── app/
-│       ├── config.py          # Configurações do ambiente e parâmetros de execução
-│       ├── site.py            # Motor gerador HTML, templates e design system CSS
-│       ├── topics.py          # Lista de tópicos e rotação das editorias de casa/lifestyle
-│       ├── content.py         # Motor de geração de artigos via Gemini AI e validações
-│       ├── repair_site.py     # Script de reconciliação de links, sitemap e canonicidade
-│       ├── run_daily.py       # Fluxo mestre diário de geração, imagens e Pinterest
-│       └── pinterest_seo.py   # Motor de geração de metadados, títulos e pins
+│       ├── commercial_opportunities.py # Classificação comercial dos artigos e aderência ao catálogo
+│       ├── config.py               # Leitura e validação de variáveis de ambiente
+│       ├── content.py              # Prompt editorial, normalização de tags e validação de qualidade
+│       ├── content_cleanup.py      # Limpeza de duplicatas por slug, sync de posts.json e assets órfãos
+│       ├── delete_post.py          # CLI para excluir artigo e reconstruir índices do site
+│       ├── duplicate_checker.py    # Detector de similaridade semântica (all-MiniLM-L6-v2)
+│       ├── editorial_audit.py      # Auditoria editorial review-first (promessas numéricas, lacunas e score 0–100)
+│       ├── gemini_client.py        # Cliente REST do Gemini com retry, backoff e rotação de chaves/modelos
+│       ├── google_search_performance.py # Integração oficial com Google Search Console API v1
+│       ├── images.py               # Download Pexels (hero + galeria) e geração de Pins 1000×1500
+│       ├── indexing.py             # Stub depreciado da Google Indexing API (substituída por Sitemap + IndexNow)
+│       ├── internal_links.py       # Seleção de links internos relacionados por palavras-chave
+│       ├── pinterest_api.py        # Integração opcional com Pinterest API v5
+│       ├── pinterest_drafts.py     # Exportação de CSV/JSON para Bulk Upload e atualização de RSS
+│       ├── pinterest_performance.py# Rastreamento de métricas e parser de CSV Analytics Overview
+│       ├── pinterest_seo.py        # Geração de 3 variações de Pin, intents, boards e keywords US
+│       ├── product_catalog.py      # Validação, separação (aprovados vs pendentes) e Amazon Associates opcional
+│       ├── repair_site.py          # Re-renderização de posts, canonicals, galeria e reconstrução de pins
+│       ├── rss_feed.py             # Gerador de feeds RSS 2.0 (principal e por categoria)
+│       ├── run_daily.py            # Orquestrador principal do pipeline diário
+│       ├── site.py                 # Motor de renderização HTML, Schema.org, Bento/Carousel e CSS
+│       ├── state.py                # Persistência de state.json
+│       ├── style.css               # Folha de estilos base do Design System
+│       ├── titles.py               # Gerador local de sugestões de títulos (e prompt legado)
+│       ├── topics.py               # Catálogo de 24 tópicos e algoritmo de seleção balanceada
+│       ├── trend_research.py       # Coleta de tendências e banco keyword_opportunities.json por intenção
+│       ├── validate_links.py       # Validador de integridade de links internos em docs/
+│       └── verify_seo.py           # Verificador isolado de sitemap, canonicals, robots e tags
 ├── tests/
-│   └── test_seo_and_quality.py # Suíte de testes automatizados de SEO, links e integridade
-├── melhorias.md               # Especificação visual detalhada e log de implementação
-└── requirements.txt           # Dependências Python
+│   ├── test_article_layout.py      # Testes de galeria multi-imagem, Bento/carousel, lightbox e idempotência
+│   ├── test_editorial_foundation.py# Testes de auditoria, promessa numérica, keywords, catálogo, GSC e oportunidades
+│   ├── test_rss_feed.py            # Testes do feed RSS 2.0, datas futuras e imagem vertical 2:3
+│   └── test_seo_and_quality.py     # Testes de sitemap, _headers, links, canonicals, qualidade e Pinterest SEO
+├── offers.json                     # Catálogo estruturado de produtos (36 itens nas 6 categorias)
+├── pyproject.toml                  # Metadados do pacote Python (>=3.11) e dependências
+├── requirements.txt                # Dependências principais para instalação rápida / CI
+└── wrangler.jsonc                  # Configuração de assets estáticos (docs/) para Cloudflare
 ```
 
 ---
 
-## 🧪 Execução Local e Testes
+## 🧪 Execução Local, Manutenção e Testes
 
-### 1. Instalação de Dependências
+### 1. Configuração do Ambiente (Python >= 3.11)
 ```bash
 python -m venv venv
-venv\Scripts\activate       # No Windows (PowerShell)
+venv\Scripts\activate          # Windows (PowerShell/CMD)
+# source venv/bin/activate     # Linux/macOS
 pip install -r requirements.txt
 ```
 
-### 2. Reconstruir e Reparar o Site Estático
-Para regenerar o arquivo `docs/assets/style.css`, sitemap, canonicals e páginas de hub:
+### 2. Executar Pipeline Diário
 ```bash
-python -m src.app.repair_site
+python -m src.app.run_daily
 ```
 
-### 3. Executar os Testes Automatizados
+### 3. Auditoria, Pesquisa, Catálogo e Relatórios
+- **Auditoria editorial dos artigos publicados** (gera `generated/reports/editorial_audit.json` sem alterar HTMLs):
+  ```bash
+  python -m src.app.editorial_audit
+  ```
+- **Pesquisa de palavras-chave por intenção de busca** (gera `generated/keyword_opportunities.json`):
+  ```bash
+  python -m src.app.trend_research
+  ```
+- **Validação e separação do catálogo de produtos** (separa pendentes em `generated/unverified_products.json`):
+  ```bash
+  python -m src.app.product_catalog
+  ```
+- **Coleta do Google Search Console** (gera `generated/google_search_performance.json`):
+  ```bash
+  python -m src.app.google_search_performance
+  ```
+- **Detecção de oportunidades comerciais** (gera `generated/reports/commercial_opportunities.json`):
+  ```bash
+  python -m src.app.commercial_opportunities
+  ```
+
+### 4. Utilitários de Manutenção
+- **Reparar/re-renderizar site, sitemap, RSS e canonicals**:
+  ```bash
+  python -m src.app.repair_site
+  # Opcionais:
+  python -m src.app.repair_site --fetch-gallery --rebuild-pins
+  ```
+- **Regenerar apenas os feeds RSS (`docs/feed.xml` e `docs/feeds/*.xml`)**:
+  ```bash
+  python -m src.app.rss_feed
+  ```
+- **Remover um artigo específico**:
+  ```bash
+  python -m src.app.delete_post --slug nome-do-slug --delete-hero
+  ```
+- **Limpeza de duplicatas e assets órfãos** (usa *dry-run* por padrão; passe `--commit` para aplicar):
+  ```bash
+  python -m src.app.content_cleanup
+  python -m src.app.content_cleanup --commit
+  ```
+
+### 5. Testes e Validações
 ```bash
-python -m unittest discover tests
-python test_pinterest_features.py
+python -m unittest discover tests -v
+python -m src.app.validate_links
+python -m src.app.verify_seo
 ```
-*Todos os testes devem passar com `OK` (10/10 na suíte de qualidade de SEO e 5/5 nos testes de Pinterest).*
+*(Suíte atual em `tests/`: 25 testes cobrindo layout/galeria, fundação editorial/GSC/afiliados, feeds RSS e SEO/qualidade.)*
 
 ---
 
-## 🚀 Deploy e Hospedagem (Cloudflare Pages)
+## 🚀 Workflows e Deploy (GitHub Actions + Cloudflare)
 
-O deploy ocorre automaticamente via GitHub Actions quando commits são enviados para a branch `main`. A pasta raiz de publicação no Cloudflare Pages é configurada como `/docs`.
+- **Cloudflare Pages / Wrangler**: Publicação automática a partir da branch `main` servindo o diretório `docs/` (configurado também em `wrangler.jsonc`).
+- **`.github/workflows/daily.yml`**: Agendado diariamente às `07:10 UTC` (ou via `workflow_dispatch`). Executa `src.app.run_daily`, valida links com `src.app.validate_links`, faz commit em `docs/` e `generated/`, e realiza ping no Google Sitemap e IndexNow.
+- **`.github/workflows/delete_post.yml`**: Permite remover um post publicado via `workflow_dispatch` informando o `slug` (com opção de apagar a imagem hero) e valida os links antes de comitar.
+- **`.github/workflows/preview.yml`**: Executado em pushes na branch `dev` (ou manualmente), gera o conteúdo e sincroniza `docs/` para o repositório de preview `rodrigosimoes97/Pin-preview`.

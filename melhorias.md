@@ -1,181 +1,237 @@
-TASK: Design and Implement the Complete Visual Identity of Homewise Living
+HOMEWISE LIVING — EDITORIAL FOUNDATION UPGRADE
 
-Act as a Senior UI/UX Designer, Brand Designer, and Frontend Engineer specializing in premium American home, lifestyle, and affiliate content websites.
+Act as a Senior Python Engineer, SEO Strategist, and Editorial Systems Architect.
 
-Your task is to redesign and implement the visual identity of Homewise Living, a US-focused editorial website covering home organization, interior design, kitchen essentials, gardening, home office, smart home products, and pet-friendly living.
+Your task is to upgrade the existing Homewise Living project by implementing the first phase of its editorial growth strategy.
 
-The website must look like a premium American lifestyle magazine combined with a modern affiliate shopping guide.
+IMPORTANT: Inspect the existing repository before making changes. Preserve the current architecture, publishing pipeline, Cloudflare Pages deployment, Gemini integration, and existing functionality.
 
-IMPORTANT:
+Do not rewrite the entire project.
 
-- [x] First inspect the existing repository and identify its framework, architecture, templates, CSS structure, and current functionality.
-- [x] Preserve all existing working functionality.
-- [x] Do not unnecessarily replace the existing architecture.
-- [x] Implement the design directly in the current project.
-- [x] Do not create a disconnected mockup or prototype.
+1. ARTICLE CONTENT AUDIT [✅ IMPLEMENTADO]
+> Status: Implementado em `src/app/editorial_audit.py` com relatório gerado em `generated/reports/editorial_audit.json` (modo review-first).
 
----
+Create an automated editorial auditing system to identify published articles that fail to deliver their title promises.
 
-### STATUS DE EXECUÇÃO: TODAS AS ETAPAS CONCLUÍDAS ✅
-*(As alterações foram implementadas diretamente no código-fonte em `src/app/site.py`, `src/app/topics.py`, `src/app/config.py`, `src/app/repair_site.py`, `src/app/verify_seo.py`, `src/app/content.py`, `docs/assets/style.css` e nas páginas geradas em `docs/`).*
+Requirements:
 
----
+Extract each article's title, H1, headings, and main content.
+Detect numerical promises that are not fulfilled (e.g., "44 Best Gifts" without 44 distinct recommendations).
+Identify misleading titles, missing sections, repetitive content, and generic AI-generated language.
+Generate an editorial quality score from 0–100.
+Identify articles requiring updates.
+Generate actionable correction recommendations.
 
-## 1. BRAND IDENTITY
-- [x] **Brand name:** Homewise Living
-- [x] **Tagline:** "Smart Ideas for a Better Home."
-- [x] **Brand positioning:** A practical, inspiring, and trustworthy destination for people who want to improve their homes through smart ideas, useful products, organization, and everyday solutions.
-- [x] **Target audience:** United States, primarily adults interested in home organization, home improvement, interior design, cooking, gardening, and lifestyle products.
-- [x] **Brand personality:**
-  - [x] Elegant
-  - [x] Warm
-  - [x] Trustworthy
-  - [x] Modern
-  - [x] Practical
-  - [x] Editorial
-  - [x] Approachable
-  - [x] Premium but not luxurious or inaccessible
-- [x] **Visual direction:** Modern Organic Living.
-- [x] Use inspiration from premium American home and lifestyle magazines, contemporary interior design publications, and minimalist editorial websites.
-- [x] Do not copy any existing brand or website.
+Create: src/app/editorial_audit.py
 
-## 2. COLOR PALETTE
-- [x] Escolha visual: o verde Forest Green como assinatura da marca, complementado por Warm Ivory e Soft Beige, evitando aparência excessivamente bege.
-- [x] Implement exact design tokens using CSS variables:
-  - [x] **Primary background:** Warm Ivory — `#F7F5F0` (`--cream`, `--s50`)
-  - [x] **Secondary background:** Soft Beige — `#E9E2D6` (`--s100`, `--bd`)
-  - [x] **Primary brand:** Forest Green — `#34483B` (`--sage`, `--sage-d`)
-  - [x] **Secondary brand:** Sage Green — `#DCE3D5` (`--sage-l`, `--s200`)
-  - [x] **Accent:** Warm Terracotta — `#C49A72` (`--terra`)
-  - [x] **Primary text:** Charcoal — `#292D29` (`--tp`, `--s800`, `--s900`)
-  - [x] **Secondary text:** Muted Gray — `#77776F` (`--ts`, `--tm`, `--s400`, `--s600`)
-  - [x] **White:** `#FFFFFF` (`--white`)
-- [x] Token ratios e contrastes acessíveis implementados em `_base_css()` e `style.css`.
-- [x] Forest Green como cor dos botões principais, cabeçalhos, destaques e rodapé.
-- [x] Terracotta usado com moderação em badges, detalhes e contrastes de prós/contras.
+Generate a report: generated/reports/editorial_audit.json
 
-## 3. TYPOGRAPHY
-- [x] Google Fonts configurados no HTML e CSS:
-  - [x] **Headings:** `Playfair Display` (serif editorial)
-  - [x] **Body text e interface:** `DM Sans` (clean sans-serif)
-- [x] Regras tipográficas e escala responsiva com `clamp()`:
-  - [x] Homepage hero: `clamp(36px, 4.5vw, 64px)` desktop.
-  - [x] H1 article title: `clamp(32px, 4.5vw, 50px)` desktop.
-  - [x] H2: `clamp(24px, 3vw, 36px)`.
-  - [x] H3: `clamp(18px, 2vw, 26px)`.
-  - [x] Body: 16–18px (line-height confortável de 1.75–1.85).
-  - [x] Small labels: 11–14px.
-  - [x] Mobile naturalmente escalado sem overflow horizontal.
+Do not automatically modify published articles. Use a review-first approach.
 
-## 4. LOGO AND BRAND PRESENTATION
-- [x] Wordmark em texto limpo: **Homewise Living** em Playfair Display / serif elegante.
-- [x] Símbolo arquitetônico minimalista de casa (`_brand_icon_svg`) integrado.
-- [x] Aplicação consistente do logotipo em:
-  - [x] Header desktop.
-  - [x] Header mobile.
-  - [x] Footer (com variante clara `brand-icon-light`).
-  - [x] Suporte a favicon e meta tags.
+2. KEYWORD RESEARCH IMPROVEMENT [✅ IMPLEMENTADO]
+> Status: Implementado em `src/app/trend_research.py` com banco estruturado em `generated/keyword_opportunities.json`, classificação de intenção de busca, sazonalidade, detecção de cobertura existente e cache configurável.
 
-## 5. WEBSITE STRUCTURE
-- [x] **Header:**
-  - [x] Limpo e elegante com bordas sutis.
-  - [x] Logotipo proeminente com ícone da marca.
-  - [x] Menu de navegação temático completo: Home, Organization, Kitchen, Decor, Garden, Home Office, Pets.
-  - [x] Campo de busca responsivo integrado.
-  - [x] Botão CTA de inscrição ("Subscribe").
-- [x] **Hero Section:**
-  - [x] Headline: "Make Your Home Work Better."
-  - [x] Supporting text: "Practical ideas, thoughtful products, and everyday inspiration for a home you love."
-  - [x] Primary CTA: "Explore Ideas"
-  - [x] Secondary CTA: "Discover Home Essentials →"
-  - [x] Card em destaque editorial e lista lateral curada.
-- [x] **Category Section & Hubs:**
-  - [x] Home Organization
-  - [x] Kitchen & Cooking
-  - [x] Home Decor & Improvement
-  - [x] Garden & Outdoor Living
-  - [x] Home Office & Smart Living
-  - [x] Pet-Friendly Home
-  - [x] Hub cards com cores de acento, descrições claras e contagem de posts.
-- [x] **Trust Bar:**
-  - [x] 100+ home & lifestyle guides
-  - [x] 6 categories covered
-  - [x] 5× new posts per week
-  - [x] 0 fake reviews or prices
-- [x] **Featured Articles & Grid:**
-  - [x] Article cards com proporção consistente, badge de categoria, data, meta e hover suave.
-- [x] **Newsletter:**
-  - [x] Headline: "Make Every Day at Home a Little Better."
-  - [x] Supporting text: "Get practical home ideas, useful product discoveries, and fresh inspiration delivered to your inbox."
-  - [x] Formulário limpo estilizado em Forest Green com input e botão contrastantes.
-- [x] **Footer:**
-  - [x] Logo com símbolo e tagline da marca.
-  - [x] Links de categorias organizados.
-  - [x] About Us, Sitemap, Termos e Divulgação de Afiliados.
-  - [x] Copyright atualizado e link Back to Top funcional.
+Upgrade trend_research.py to organize research opportunities around search intent.
 
-## 6. ARTICLE PAGE DESIGN
-- [x] Breadcrumb navigation estruturado com Schema BreadcrumbList.
-- [x] Category label destacada com pill tag.
-- [x] Large H1 editorial com Playfair Display.
-- [x] Informações de autor, data de publicação e tempo de leitura.
-- [x] Quick Answer box e Key Takeaways no topo.
-- [x] Table of Contents dinâmica e acessível.
-- [x] Imagem hero destacada com suporte WebP e picture tag.
-- [x] Blocos para recomendações de produtos de afiliados visualmente distintos.
-- [x] Seção de artigos relacionados e "More in [Category]".
-- [x] Bloco de newsletter na barra lateral.
-- [x] Aviso editorial e transparência de afiliados no rodapé do artigo.
+For each topic, identify:
 
-## 7. AFFILIATE DESIGN SYSTEM
-- [x] **Componentes de Afiliados implementados no CSS e templates:**
-  - [x] `.product-card`: Card com grid imagem + detalhes, badge, título, descrição e meta.
-  - [x] Preço verificado e atribuição de merchant (`.product-price`, `.product-merchant`).
-  - [x] Botões de CTA claros e não apelativos: `.btn-affiliate` ("Check Price", "View on Amazon", "See Product Details").
-  - [x] Variante Terracotta para destaques especiais (`.btn-terracotta`).
-  - [x] `.table-wrap` e `.comp-table`: Tabelas de comparação responsivas com coluna vencedora destacada.
-  - [x] `.pros-cons-grid`: Caixas de prós e contras estilizadas com ícones e cores orgânicas.
-  - [x] `.affiliate-disclosure`: Caixa de divulgação clara e visível de links afiliados.
-  - [x] Suporte para atributos `rel="sponsored nofollow"` em links comerciais.
+Primary keyword.
+Secondary keywords.
+Long-tail opportunities.
+Search intent.
+Related questions.
+Seasonal relevance.
+Existing published articles covering the topic.
+Potential content gaps.
 
-## 8. PINTEREST OPTIMIZATION
-- [x] Suporte a imagens verticais proporção 2:3 (1000x1500) via `.pinterest-card`.
-- [x] Botão de salvar no Pinterest (`.pin-save-btn`).
-- [x] Metadados Open Graph e Twitter Cards atualizados para Homewise Living.
-- [x] Alt text descritivo em todas as imagens.
-- [x] URLs amigáveis e canônicas preservadas.
+Do not invent search volume, keyword difficulty, or ranking metrics.
 
-## 9. RESPONSIVE DESIGN
-- [x] Layout totalmente responsivo (Desktop, Laptop, Tablet, Mobile).
-- [x] Grid adaptativo do hero split, artigos e hubs.
-- [x] Navegação móvel sem quebra ou overflow horizontal.
-- [x] Espaçamentos confortáveis e áreas de toque acessíveis em botões móveis.
+Use available Google Trends, RSS, Reddit, and other existing research sources.
 
-## 10. TECHNICAL REQUIREMENTS
-- [x] SEO e URLs canônicas preservadas (todas as URLs limpas sem `.html`).
-- [x] Geração e integridade do `sitemap.xml` verificadas.
-- [x] `robots.txt` apontando para o sitemap canônico.
-- [x] Structured data Schema.org (Article, WebSite, Organization, BreadcrumbList, FAQPage) preservados e válidos.
-- [x] Links internos íntegros validados por teste automatizado.
-- [x] Conteúdo dos artigos preservado.
-- [x] Busca e filtragem por categoria funcionando no frontend sem dependências pesadas.
-- [x] 100% dos testes automatizados passando (`test_seo_and_quality.py` e `test_pinterest_features.py`).
+Create a structured keyword opportunity database.
 
-## 11. DESIGN QUALITY REQUIREMENTS
-- [x] Estética editorial premium American home & lifestyle (Modern Organic Living).
-- [x] Cores refinadas: Forest Green, Warm Ivory, Soft Beige e Terracotta.
-- [x] Tipografia nobre com Playfair Display e DM Sans.
-- [x] Sem elementos genéricos, sombras excessivas ou banners apelativos.
+Output: generated/keyword_opportunities.json
 
-## 12. IMPLEMENTATION WORKFLOW
-- [x] 1. Inspeção da arquitetura e repositório realizada.
-- [x] 2. Templates de homepage, artigos, categorias e CSS identificados.
-- [x] 3. Design system reutilizável implementado com tokens CSS.
-- [x] 4. Header e footer atualizados com a nova marca e símbolo.
-- [x] 5. Homepage e páginas de categoria atualizadas.
-- [x] 6. Páginas de artigos e layout editorial atualizados.
-- [x] 7. Componentes de afiliados e prós/contras criados no CSS.
-- [x] 8. Responsividade validada.
-- [x] 9. Todas as rotas, links internos e arquivos estáticos verificados.
-- [x] 10. Testes automatizados executados com sucesso (10/10 OK).
-- [x] 11. Resumo das alterações registrado neste arquivo.
+Avoid generating new articles when an existing article already satisfies the same search intent.
+
+3. VERIFIED PRODUCT CATALOG [✅ IMPLEMENTADO]
+> Status: `offers.json` atualizado com 36 produtos estruturados nas 6 categorias (6 por categoria) e novo módulo `src/app/product_catalog.py` com separação estrita entre produtos aprovados (`verified`) e pendentes (`generated/unverified_products.json`), sem preços/ASINs/links de afiliados inventados e com suporte a `AMAZON_ASSOCIATES_TAG`.
+
+Upgrade offers.json into a structured editorial product catalog containing 30–50 verified products across the six existing categories:
+
+Home Organization
+Kitchen
+Decor
+Garden
+Home Office
+Pets
+
+Each product should support:
+
+Product ID.
+Product name.
+Brand.
+Category and subcategory.
+Product URL.
+Merchant.
+Verified price.
+Currency.
+Product image URL.
+Main features.
+Advantages and limitations.
+Relevant article topics.
+Verification status.
+Last verification date.
+Affiliate URL, when available.
+
+PRODUCT ACCURACY RULES:
+
+Never invent products, prices, ASINs, ratings, or URLs.
+Do not mark products as verified without a reliable source.
+Keep unverified products separate from approved products.
+Do not generate fake affiliate links.
+Support future Amazon Associates integration without requiring it immediately.
+
+Prioritize products with strong editorial relevance and evergreen demand.
+
+4. COMMERCIAL OPPORTUNITY DETECTION [✅ IMPLEMENTADO]
+> Status: Implementado em `src/app/commercial_opportunities.py` gerando `generated/reports/commercial_opportunities.json`, cruzando categoria, intenção de busca, catálogo verificado/pendente, estrutura do artigo, oportunidades de keywords e dados do GSC (quando disponíveis).
+
+Create a module that identifies which existing articles have the greatest potential for future affiliate monetization.
+
+Create: src/app/commercial_opportunities.py
+
+Analyze:
+
+Article category.
+Search intent.
+Product relevance.
+Available verified products.
+Existing article structure.
+Keyword opportunities.
+Google Search Console performance, when available.
+
+Classify articles as:
+
+Informational.
+Commercial potential.
+High commercial potential.
+Product buying guide opportunity.
+
+Generate: generated/reports/commercial_opportunities.json
+
+Do not force affiliate recommendations into purely informational articles.
+
+5. GOOGLE SEARCH CONSOLE INTEGRATION [✅ IMPLEMENTADO]
+> Status: Implementado em `src/app/google_search_performance.py` com suporte à API oficial Search Console v1 (OAuth2/JSON via variáveis de ambiente), análises de CTR/ranking/queda de visibilidade/intenção comercial, fallback gracioso sem credenciais e sanitização de logs, salvando em `generated/google_search_performance.json`.
+
+Create: src/app/google_search_performance.py
+
+Implement integration with the official Google Search Console API.
+
+Support:
+
+OAuth authentication using secure credentials.
+Search analytics queries.
+Date ranges.
+Page-level performance.
+Query-level performance.
+Clicks.
+Impressions.
+CTR.
+Average position.
+Country and device segmentation when useful.
+
+Store processed data in: generated/google_search_performance.json
+
+Identify:
+
+Articles with high impressions and low CTR.
+Queries with ranking improvement opportunities.
+Articles losing organic visibility.
+Pages with commercial search intent.
+Keywords already generating organic traffic.
+
+The system must work gracefully when API credentials are unavailable.
+
+Never expose credentials in logs or committed files.
+
+6. PIPELINE INTEGRATION [✅ IMPLEMENTADO]
+> Status: `content.py` passou a barrar artigos com promessa numérica não cumprida; `run_daily.py` reutiliza cache de `generated/keyword_opportunities.json`, evita gerar artigos com intenção já satisfeita e seleciona exclusivamente ofertas verificadas via `product_catalog.pick_verified_offer` (com fallback seguro para modo `info`). Auditoria e relatórios permanecem desacoplados da publicação.
+
+Integrate these capabilities into the existing architecture without disrupting:
+
+run_daily.py
+content.py
+trend_research.py
+offers.json
+internal_links.py
+site.py
+Existing Pinterest automation.
+Existing Cloudflare deployment.
+
+Separate research, auditing, and reporting from article publication.
+
+Do not automatically publish articles that fail critical editorial validation.
+
+Avoid making every daily execution unnecessarily expensive or slow. Cache research results and reuse existing data when appropriate.
+
+7. TESTING AND DOCUMENTATION [✅ IMPLEMENTADO]
+> Status: Suíte `tests/test_editorial_foundation.py` adicionada (25 testes totais passando em `unittest discover tests`) e `README.md` atualizado com novos módulos, variáveis de ambiente, configuração de APIs, relatórios gerados e instruções de execução e testes.
+
+Add automated tests for:
+
+Numerical title promise validation.
+Keyword opportunity deduplication.
+Product verification.
+Commercial opportunity classification.
+Google Search Console API error handling.
+Missing credentials.
+Existing pipeline compatibility.
+
+Update README.md with:
+
+New modules.
+Environment variables.
+API configuration.
+Execution instructions.
+Generated reports.
+Testing instructions.
+
+Run the existing test suite and all relevant new tests.
+
+8. IMPLEMENTATION RULES
+
+Before coding:
+
+Inspect the repository.
+Read the current data schemas.
+Identify reusable functions.
+Identify compatibility risks.
+Propose a concise implementation plan.
+
+Then implement the changes.
+
+Do not replace working functionality without a technical reason.
+
+Do not introduce unnecessary dependencies.
+
+Keep all existing public URLs and published articles intact.
+
+At completion, provide:
+
+Files created.
+Files modified.
+Features implemented.
+API credentials required.
+Tests executed and results.
+Remaining manual configuration.
+Any limitations.
+
+SUCCESS CRITERIA:
+
+Homewise Living must gain the ability to audit existing articles, identify keyword opportunities, maintain a verified product catalog, prioritize commercially relevant content, and make editorial decisions using real Google Search Console data.
+
+The objective is not to publish more articles.
+
+The objective is to build a more intelligent, data-driven, trustworthy editorial platform.

@@ -21,8 +21,14 @@ from .state import load_state, save_state
 from .titles import _local_title_hint
 from .topics import pick_topic, Topic, PRIORITY_TAGS
 from .duplicate_checker import DuplicateChecker
-from .trend_research import get_trending_topics
+from .trend_research import (
+    build_keyword_opportunities_database,
+    classify_search_intent,
+    get_trending_topics,
+    is_intent_satisfied_by_existing,
+)
 from .internal_links import get_related_internal_links
+from .product_catalog import pick_verified_offer
 from .pinterest_performance import PinterestPerformanceTracker
 from .pinterest_seo import generate_pinterest_seo, generate_triple_pins
 
@@ -119,12 +125,8 @@ def _choose_mode(state: dict) -> str:
 
 
 def _pick_offer(repo_root: Path, topic_tag: str) -> dict | None:
-    offers_path = repo_root / "offers.json"
-    if not offers_path.exists():
-        return None
-    offers = json.loads(offers_path.read_text(encoding="utf-8"))
-    compatible = [item for item in offers if topic_tag in item.get("tags", []) or "us" in item.get("tags", [])]
-    return random.choice(compatible or offers) if offers else None
+    """Seleciona exclusivamente um produto verificado do catálogo para modo offer."""
+    return pick_verified_offer(repo_root, topic_tag)
 
 
 def _should_generate_today(posts_per_week: int) -> bool:
@@ -229,15 +231,31 @@ def main() -> None:
     checker = DuplicateChecker(index_path=settings.repo_root / "generated" / "content_index.json")
     tracker = PinterestPerformanceTracker(storage_path=settings.repo_root / "generated" / "pinterest_performance.json")
 
-    # Tendências (404 não interrompe o pipeline)
-    LOG.info("Buscando trending topics para USA...")
+    # Pesquisa de keywords e tendências com cache (24h) para evitar custo/latência diária
+    LOG.info("Carregando banco de oportunidades de palavras-chave e tendências (USA)...")
+    trends: list[str] = []
     try:
-        trends = get_trending_topics()
+        kw_db = build_keyword_opportunities_database(
+            repo_root=settings.repo_root,
+            use_live_sources=True,
+            max_age_hours=24,
+        )
+        trends = [
+            str(opp.get("topic_name") or "").strip()
+            for opp in kw_db.get("opportunities", [])
+            if opp.get("source") != "editorial_catalog"
+            and not opp.get("intent_already_satisfied", False)
+            and opp.get("topic_name")
+        ]
         for trend in trends:
-            _log_to_file(settings.repo_root, "trends.log", f"Found trend: {trend}")
+            _log_to_file(settings.repo_root, "trends.log", f"Found open trend: {trend}")
     except Exception as exc:
-        LOG.warning("Falha ao buscar trends (não fatal): %s", exc)
-        trends = []
+        LOG.warning("Falha ao carregar keyword_opportunities (fallback para get_trending_topics): %s", exc)
+        try:
+            trends = get_trending_topics()
+        except Exception as inner_exc:
+            LOG.warning("Falha ao buscar trends (não fatal): %s", inner_exc)
+            trends = []
 
     recent_topics = list(state.get("recent_topics", []))
     recent_tags = list(state.get("recent_tags", []))
@@ -285,6 +303,17 @@ def main() -> None:
             temp_slug = re.sub(r"[^a-z0-9]+", "-", trend.lower()).strip("-")[:50]
             if temp_slug not in recent_topics and temp_slug not in daily_topics:
                 candidate_topic = _topic_from_trend_local(trend)
+                candidate_intent = classify_search_intent(candidate_topic.name, candidate_topic.tag)
+                already_covered, _ = is_intent_satisfied_by_existing(
+                    candidate_topic.name,
+                    candidate_intent,
+                    existing_posts,
+                    tag=candidate_topic.tag,
+                )
+                if already_covered:
+                    LOG.info("[%s] Ignorando trend '%s' — intenção '%s' já satisfeita por artigo publicado.", slot_label, trend, candidate_intent)
+                    trends.remove(trend)
+                    continue
                 if candidate_topic.tag in underrepresented_tags:
                     LOG.info("[%s] Usando trending topic balanceado (%s): %s", slot_label, candidate_topic.tag, trend)
                     topic = candidate_topic
@@ -292,10 +321,23 @@ def main() -> None:
                     break
 
         if not topic:
-            topic = _local_fallback_topic(recent_topics, recent_tags, tag_counts, daily_topics, topic_rotation)
+            excluded_for_pick = set(daily_topics)
+            for _ in range(len(PRIORITY_TAGS) * 4):
+                candidate_fb = _local_fallback_topic(recent_topics, recent_tags, tag_counts, excluded_for_pick, topic_rotation)
+                fb_intent = classify_search_intent(candidate_fb.name, candidate_fb.tag)
+                covered, _ = is_intent_satisfied_by_existing(candidate_fb.name, fb_intent, existing_posts, tag=candidate_fb.tag)
+                if not covered:
+                    topic = candidate_fb
+                    break
+                excluded_for_pick.add(candidate_fb.slug)
+            if not topic:
+                topic = _local_fallback_topic(recent_topics, recent_tags, tag_counts, daily_topics, topic_rotation)
             LOG.info("[%s] Tópico selecionado para equilíbrio de board: %s (tag: %s)", slot_label, topic.name, topic.tag)
 
         offer = _pick_offer(settings.repo_root, topic.tag) if mode == "offer" else None
+        if mode == "offer" and offer is None:
+            LOG.info("[%s] Nenhum produto verificado disponível para '%s'; alternando para modo 'info'.", slot_label, topic.tag)
+            mode = "info"
         title_hint = _local_title_hint(topic)
 
         try:

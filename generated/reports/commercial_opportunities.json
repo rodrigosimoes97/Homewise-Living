@@ -1,0 +1,1399 @@
+{
+  "generated_at": "2026-12-09T19:51:21.491213+00:00",
+  "gsc_data_used": false,
+  "catalog_verified_products_available": 0,
+  "catalog_staged_products_available": 36,
+  "summary": {
+    "total_articles_analyzed": 25,
+    "by_classification": {
+      "Informational": 6,
+      "Commercial potential": 7,
+      "High commercial potential": 8,
+      "Product buying guide opportunity": 4
+    }
+  },
+  "articles": [
+    {
+      "slug": "the-44-best-cozy-gifts-that-any-homebody-will-love",
+      "url": "/the-44-best-cozy-gifts-that-any-homebody-will-love",
+      "title": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 95,
+      "classification": "Product buying guide opportunity",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Priorizar verificação de produtos do catálogo e estruturar guia comparativo com especificações, prós/contras e disclosure FTC."
+    },
+    {
+      "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+      "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+      "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+      "tag": "kitchen",
+      "search_intent": "tips",
+      "commercial_score": 85,
+      "classification": "Product buying guide opportunity",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "kt-john-boos-maple-board",
+          "name": "John Boos Maple Edge Grain Cutting Board",
+          "brand": "John Boos",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "kt-victorinox-fibrox-chef-knife",
+          "name": "Victorinox Fibrox Pro 8-Inch Chef's Knife",
+          "brand": "Victorinox",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "kt-rubbermaid-brilliance-glass",
+          "name": "Rubbermaid Brilliance Glass Food Storage Set",
+          "brand": "Rubbermaid",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "kt-oxo-stainless-dish-rack",
+          "name": "OXO Good Grips Stainless Steel Foldaway Dish Rack",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "gd-aerogarden-harvest",
+          "name": "AeroGarden Harvest Indoor Hydroponic Herb Garden",
+          "brand": "AeroGarden",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [
+        "kitchen essentials",
+        "kitchen storage",
+        "kitchen upgrades"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Priorizar verificação de produtos do catálogo e estruturar guia comparativo com especificações, prós/contras e disclosure FTC."
+    },
+    {
+      "slug": "one-question-designers-ask-before-buying-new-furniture",
+      "url": "/one-question-designers-ask-before-buying-new-furniture",
+      "title": "This Is The One Question Designers Ask Before Buying New Furniture",
+      "tag": "home-organization",
+      "search_intent": "checklist",
+      "commercial_score": 84,
+      "classification": "Product buying guide opportunity",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "pt-chomchom-hair-roller",
+          "name": "ChomChom Roller Reusable Pet Hair Remover",
+          "brand": "ChomChom",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "ho-simplehouseware-closet-hangers",
+          "name": "Simple Houseware Velvet Non-Slip Hangers",
+          "brand": "Simple Houseware",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Priorizar verificação de produtos do catálogo e estruturar guia comparativo com especificações, prós/contras e disclosure FTC."
+    },
+    {
+      "slug": "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+      "url": "/i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+      "title": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
+      "tag": "home-organization",
+      "search_intent": "checklist",
+      "commercial_score": 76,
+      "classification": "Product buying guide opportunity",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-idesign-clear-bins",
+          "name": "iDesign Crisp Clear Stackable Storage Bins",
+          "brand": "iDesign",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "ho-oxo-pop-containers-10pc",
+          "name": "OXO Good Grips POP Container Set",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "ho-simplehouseware-closet-hangers",
+          "name": "Simple Houseware Velvet Non-Slip Hangers",
+          "brand": "Simple Houseware",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Priorizar verificação de produtos do catálogo e estruturar guia comparativo com especificações, prós/contras e disclosure FTC."
+    },
+    {
+      "slug": "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+      "url": "/these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+      "title": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
+      "tag": "home-organization",
+      "search_intent": "list",
+      "commercial_score": 74,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-idesign-clear-bins",
+          "name": "iDesign Crisp Clear Stackable Storage Bins",
+          "brand": "iDesign",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "pt-gamma2-vittles-vault",
+          "name": "Gamma2 Vittles Vault Airtight Pet Food Container",
+          "brand": "Gamma2",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-oxo-pop-containers-10pc",
+          "name": "OXO Good Grips POP Container Set",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
+      "url": "/our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
+      "title": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 74,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "url": "/my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "title": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 70,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "why-this-dark-blue-modular-sectional-fits-any-home",
+      "url": "/why-this-dark-blue-modular-sectional-fits-any-home",
+      "title": "Why This Dark Blue Modular Sectional Fits Any Home",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 66,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 21
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
+      "url": "/she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
+      "title": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
+      "tag": "home-organization",
+      "search_intent": "checklist",
+      "commercial_score": 65,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "pt-chomchom-hair-roller",
+          "name": "ChomChom Roller Reusable Pet Hair Remover",
+          "brand": "ChomChom",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "pt-bissell-little-green",
+          "name": "BISSELL Little Green Portable Carpet and Upholstery Cleaner",
+          "brand": "BISSELL",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "pt-gamma2-vittles-vault",
+          "name": "Gamma2 Vittles Vault Airtight Pet Food Container",
+          "brand": "Gamma2",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
+      "url": "/struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
+      "title": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
+      "tag": "kitchen",
+      "search_intent": "tips",
+      "commercial_score": 64,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "kt-oxo-stainless-dish-rack",
+          "name": "OXO Good Grips Stainless Steel Foldaway Dish Rack",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "kt-fellow-stagg-kettle",
+          "name": "Fellow Stagg EKG Electric Pour-Over Kettle",
+          "brand": "Fellow",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "ho-oxo-pop-containers-10pc",
+          "name": "OXO Good Grips POP Container Set",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 7
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
+      "url": "/this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
+      "title": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 58,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+      "url": "/she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+      "title": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 55,
+      "classification": "High commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "bathroom refresh"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Adicionar caixa de recomendação contextual (somente com produtos verificados) e tabela comparativa."
+    },
+    {
+      "slug": "5-items-designers-say-add-instant-polish-living-room",
+      "url": "/5-items-designers-say-add-instant-polish-living-room",
+      "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 54,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 23
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 21
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+      "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
+      "title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 54,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "bedroom makeover",
+        "bathroom refresh",
+        "wall decor ideas"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
+      "url": "/anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
+      "title": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 46,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "wall decor ideas"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "space-saving-beginner-gardening-ideas",
+      "url": "/space-saving-beginner-gardening-ideas",
+      "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+      "tag": "garden",
+      "search_intent": "tips",
+      "commercial_score": 45,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "gd-lechuza-self-watering-planter",
+          "name": "Lechuza Classico Self-Watering Planter",
+          "brand": "Lechuza",
+          "verification_status": "pending_verification",
+          "relevance_score": 21
+        },
+        {
+          "product_id": "gd-aerogarden-harvest",
+          "name": "AeroGarden Harvest Indoor Hydroponic Herb Garden",
+          "brand": "AeroGarden",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "gd-vego-raised-garden-bed",
+          "name": "Vego Garden Modular Metal Raised Garden Bed",
+          "brand": "Vego Garden",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "gd-felco-f2-pruning-shears",
+          "name": "Felco F-2 Classic Manual Hand Pruner",
+          "brand": "Felco",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "gd-brightech-ambience-string-lights",
+          "name": "Brightech Ambience Pro Waterproof Patio String Lights",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        }
+      ],
+      "related_keyword_opportunities": [
+        "beginner gardening",
+        "container gardening"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+      "url": "/5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+      "title": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
+      "tag": "home-organization",
+      "search_intent": "tips",
+      "commercial_score": 45,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "pt-gamma2-vittles-vault",
+          "name": "Gamma2 Vittles Vault Airtight Pet Food Container",
+          "brand": "Gamma2",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "ho-idesign-clear-bins",
+          "name": "iDesign Crisp Clear Stackable Storage Bins",
+          "brand": "iDesign",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
+      "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
+      "title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
+      "tag": "home-organization",
+      "search_intent": "tips",
+      "commercial_score": 40,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "ho-idesign-clear-bins",
+          "name": "iDesign Crisp Clear Stackable Storage Bins",
+          "brand": "iDesign",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-fleximounts-garage-rack",
+          "name": "FLEXIMOUNTS Overhead Garage Storage Rack",
+          "brand": "FLEXIMOUNTS",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-simplehouseware-closet-hangers",
+          "name": "Simple Houseware Velvet Non-Slip Hangers",
+          "brand": "Simple Houseware",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "match-this-one-detail-to-make-open-concept-homes-flow-better",
+      "url": "/match-this-one-detail-to-make-open-concept-homes-flow-better",
+      "title": "Match This One Detail To Make Open-Concept Homes Flow Better",
+      "tag": "home-organization",
+      "search_intent": "checklist",
+      "commercial_score": 32,
+      "classification": "Commercial potential",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "pt-weathertech-pet-feeding-mat",
+          "name": "WeatherTech Pet Feeding System with Raised Mat",
+          "brand": "WeatherTech",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "ho-oxo-pop-containers-10pc",
+          "name": "OXO Good Grips POP Container Set",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        },
+        {
+          "product_id": "pt-gamma2-vittles-vault",
+          "name": "Gamma2 Vittles Vault Airtight Pet Food Container",
+          "brand": "Gamma2",
+          "verification_status": "pending_verification",
+          "relevance_score": 9
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Avaliar inclusão pontual de 1–2 soluções verificadas onde houver aderência natural ao problema do leitor."
+    },
+    {
+      "slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+      "url": "/why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+      "title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
+      "tag": "decor",
+      "search_intent": "how_to",
+      "commercial_score": 18,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "wall decor ideas"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    },
+    {
+      "slug": "controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
+      "url": "/controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
+      "title": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 0,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 19
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    },
+    {
+      "slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+      "url": "/a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+      "title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 0,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 25
+        },
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "wall decor ideas"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    },
+    {
+      "slug": "this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
+      "url": "/this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
+      "title": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
+      "tag": "kitchen",
+      "search_intent": "tips",
+      "commercial_score": 0,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "kt-john-boos-maple-board",
+          "name": "John Boos Maple Edge Grain Cutting Board",
+          "brand": "John Boos",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "ho-simplehuman-step-can-45l",
+          "name": "simplehuman 45L Rectangular Step Trash Can",
+          "brand": "simplehuman",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "kt-rubbermaid-brilliance-glass",
+          "name": "Rubbermaid Brilliance Glass Food Storage Set",
+          "brand": "Rubbermaid",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "kt-victorinox-fibrox-chef-knife",
+          "name": "Victorinox Fibrox Pro 8-Inch Chef's Knife",
+          "brand": "Victorinox",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        },
+        {
+          "product_id": "kt-oxo-stainless-dish-rack",
+          "name": "OXO Good Grips Stainless Steel Foldaway Dish Rack",
+          "brand": "OXO",
+          "verification_status": "pending_verification",
+          "relevance_score": 11
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    },
+    {
+      "slug": "did-zendaya-and-tom-holland-buy-a-10-8-million-home",
+      "url": "/did-zendaya-and-tom-holland-buy-a-10-8-million-home",
+      "title": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 0,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-brightech-arc-floor-lamp",
+          "name": "Brightech Sparq Arc LED Floor Lamp",
+          "brand": "Brightech",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "pt-furhaven-orthopedic-bed",
+          "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+          "brand": "Furhaven",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        },
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 13
+        }
+      ],
+      "related_keyword_opportunities": [],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    },
+    {
+      "slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+      "url": "/7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+      "title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+      "tag": "decor",
+      "search_intent": "list",
+      "commercial_score": 0,
+      "classification": "Informational",
+      "available_verified_products": [],
+      "staged_catalog_products": [
+        {
+          "product_id": "dc-umbra-mira-wall-mirror",
+          "name": "Umbra Hubba Arched Wall Mirror",
+          "brand": "Umbra",
+          "verification_status": "pending_verification",
+          "relevance_score": 17
+        },
+        {
+          "product_id": "ho-yamazaki-tower-shoe-rack",
+          "name": "Yamazaki Home Frame Slim Shoe Rack",
+          "brand": "Yamazaki Home",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-brooklinen-linen-duvet",
+          "name": "Brooklinen Washed Linen Duvet Cover",
+          "brand": "Brooklinen",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-safavieh-jute-area-rug",
+          "name": "Safavieh Natural Fiber Jute Area Rug",
+          "brand": "Safavieh",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        },
+        {
+          "product_id": "dc-americanflat-gallery-frames",
+          "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+          "brand": "Americanflat",
+          "verification_status": "pending_verification",
+          "relevance_score": 15
+        }
+      ],
+      "related_keyword_opportunities": [
+        "living room decor",
+        "bedroom makeover",
+        "bathroom refresh"
+      ],
+      "gsc_performance": {
+        "available": false,
+        "clicks": 0,
+        "impressions": 0
+      },
+      "recommended_action": "Manter estritamente informativo sem inserção forçada de links de afiliado."
+    }
+  ]
+}

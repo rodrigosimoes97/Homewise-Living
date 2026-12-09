@@ -1,0 +1,1226 @@
+{
+  "generated_at": "2026-12-09T19:45:28.572663+00:00",
+  "sources_used": [
+    "editorial_catalog",
+    "google_trends",
+    "rss",
+    "reddit"
+  ],
+  "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
+  "summary": {
+    "total_opportunities": 24,
+    "open_opportunities": 23,
+    "already_satisfied_count": 1,
+    "by_intent": {
+      "guide": 6,
+      "checklist": 2,
+      "mistakes": 1,
+      "tips": 10,
+      "comparison": 1,
+      "list": 2,
+      "how_to": 2
+    }
+  },
+  "opportunities": [
+    {
+      "topic_slug": "declutter-guide",
+      "topic_name": "Declutter Guide",
+      "tag": "home-organization",
+      "source": "editorial_catalog",
+      "primary_keyword": "declutter guide",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "declutter guide for small spaces",
+        "practical declutter guide on a budget",
+        "step by step declutter guide checklist",
+        "modern organic declutter guide"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach declutter guide in a small home?",
+        "How much time or budget does declutter guide typically take?",
+        "Which materials or storage solutions work best for declutter guide?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "spring_refresh"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'declutter guide' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "declutter-guide"
+    },
+    {
+      "topic_slug": "closet-organization",
+      "topic_name": "Closet Organization",
+      "tag": "home-organization",
+      "source": "editorial_catalog",
+      "primary_keyword": "closet organization",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "pantry organization hacks",
+        "storage solutions for small spaces",
+        "cleaning and organizing"
+      ],
+      "long_tail_opportunities": [
+        "closet organization for small spaces",
+        "practical closet organization on a budget",
+        "step by step closet organization checklist",
+        "modern organic closet organization"
+      ],
+      "search_intent": "checklist",
+      "related_questions": [
+        "What is the best way to approach closet organization in a small home?",
+        "How much time or budget does closet organization typically take?",
+        "Which materials or storage solutions work best for closet organization?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'closet organization' — oportunidade inédita de guia pilar (checklist)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "closet-organization"
+    },
+    {
+      "topic_slug": "garage-organization",
+      "topic_name": "Garage Organization",
+      "tag": "home-organization",
+      "source": "editorial_catalog",
+      "primary_keyword": "garage organization",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "common garage organization mistakes to avoid",
+        "garage organization for small spaces",
+        "practical garage organization on a budget",
+        "step by step garage organization checklist",
+        "modern organic garage organization"
+      ],
+      "search_intent": "mistakes",
+      "related_questions": [
+        "What is the best way to approach garage organization in a small home?",
+        "How much time or budget does garage organization typically take?",
+        "Which materials or storage solutions work best for garage organization?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'garage organization' — oportunidade inédita de guia pilar (mistakes)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "garage-organization"
+    },
+    {
+      "topic_slug": "pantry-organization",
+      "topic_name": "Pantry Organization",
+      "tag": "home-organization",
+      "source": "editorial_catalog",
+      "primary_keyword": "pantry organization",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "pantry organization for small spaces",
+        "practical pantry organization on a budget",
+        "step by step pantry organization checklist",
+        "modern organic pantry organization"
+      ],
+      "search_intent": "checklist",
+      "related_questions": [
+        "What is the best way to approach pantry organization in a small home?",
+        "How much time or budget does pantry organization typically take?",
+        "Which materials or storage solutions work best for pantry organization?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'pantry organization' — oportunidade inédita de guia pilar (checklist)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "pantry-organization"
+    },
+    {
+      "topic_slug": "kitchen-essentials",
+      "topic_name": "Kitchen Essentials",
+      "tag": "kitchen",
+      "source": "editorial_catalog",
+      "primary_keyword": "kitchen essentials",
+      "secondary_keywords": [
+        "kitchen organization",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools",
+        "pantry organization"
+      ],
+      "long_tail_opportunities": [
+        "kitchen essentials for small spaces",
+        "practical kitchen essentials on a budget",
+        "step by step kitchen essentials checklist",
+        "modern organic kitchen essentials"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach kitchen essentials in a small home?",
+        "How much time or budget does kitchen essentials typically take?",
+        "Which materials or storage solutions work best for kitchen essentials?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+          "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "kitchen-essentials"
+    },
+    {
+      "topic_slug": "meal-prep-tools",
+      "topic_name": "Meal Prep Tools",
+      "tag": "kitchen",
+      "source": "editorial_catalog",
+      "primary_keyword": "meal prep tools",
+      "secondary_keywords": [
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "pantry organization"
+      ],
+      "long_tail_opportunities": [
+        "best meal prep tools tools and materials",
+        "meal prep tools for small spaces",
+        "practical meal prep tools on a budget",
+        "step by step meal prep tools checklist",
+        "modern organic meal prep tools"
+      ],
+      "search_intent": "comparison",
+      "related_questions": [
+        "What is the best way to approach meal prep tools in a small home?",
+        "How much time or budget does meal prep tools typically take?",
+        "Which materials or storage solutions work best for meal prep tools?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'meal prep tools' — oportunidade inédita de guia pilar (comparison)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "meal-prep-tools"
+    },
+    {
+      "topic_slug": "kitchen-storage",
+      "topic_name": "Kitchen Storage",
+      "tag": "kitchen",
+      "source": "editorial_catalog",
+      "primary_keyword": "kitchen storage",
+      "secondary_keywords": [
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools"
+      ],
+      "long_tail_opportunities": [
+        "kitchen storage for small spaces",
+        "practical kitchen storage on a budget",
+        "step by step kitchen storage checklist",
+        "modern organic kitchen storage"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach kitchen storage in a small home?",
+        "How much time or budget does kitchen storage typically take?",
+        "Which materials or storage solutions work best for kitchen storage?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
+          "title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
+          "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
+          "tag": "home-organization",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "storage"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+          "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+          "title": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
+          "url": "/these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+          "tag": "home-organization",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "storage"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+          "title": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
+          "url": "/i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+          "tag": "home-organization",
+          "detected_intent": "checklist",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "storage"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "kitchen-storage"
+    },
+    {
+      "topic_slug": "kitchen-upgrades",
+      "topic_name": "Kitchen Upgrades",
+      "tag": "kitchen",
+      "source": "editorial_catalog",
+      "primary_keyword": "kitchen upgrades",
+      "secondary_keywords": [
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools"
+      ],
+      "long_tail_opportunities": [
+        "kitchen upgrades for small spaces",
+        "practical kitchen upgrades on a budget",
+        "step by step kitchen upgrades checklist",
+        "modern organic kitchen upgrades"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach kitchen upgrades in a small home?",
+        "How much time or budget does kitchen upgrades typically take?",
+        "Which materials or storage solutions work best for kitchen upgrades?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+          "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "kitchen-upgrades"
+    },
+    {
+      "topic_slug": "living-room-decor",
+      "topic_name": "Living Room Decor",
+      "tag": "decor",
+      "source": "editorial_catalog",
+      "primary_keyword": "living room decor",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "living room decor for small spaces",
+        "practical living room decor on a budget",
+        "step by step living room decor checklist",
+        "modern organic living room decor"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach living room decor in a small home?",
+        "How much time or budget does living room decor typically take?",
+        "Which materials or storage solutions work best for living room decor?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "5-items-designers-say-add-instant-polish-living-room",
+          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+          "url": "/5-items-designers-say-add-instant-polish-living-room",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.67,
+          "matched_terms": [
+            "living",
+            "room"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'living room decor'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "living-room-decor"
+    },
+    {
+      "topic_slug": "bedroom-makeover",
+      "topic_name": "Bedroom Makeover",
+      "tag": "decor",
+      "source": "editorial_catalog",
+      "primary_keyword": "bedroom makeover",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "aesthetic room decor",
+        "cozy home vibes"
+      ],
+      "long_tail_opportunities": [
+        "bedroom makeover for small spaces",
+        "practical bedroom makeover on a budget",
+        "step by step bedroom makeover checklist",
+        "modern organic bedroom makeover"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach bedroom makeover in a small home?",
+        "How much time or budget does bedroom makeover typically take?",
+        "Which materials or storage solutions work best for bedroom makeover?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+          "title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+          "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "makeover"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+          "title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+          "url": "/7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "makeover"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'bedroom makeover'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "bedroom-makeover"
+    },
+    {
+      "topic_slug": "bathroom-refresh",
+      "topic_name": "Bathroom Refresh",
+      "tag": "decor",
+      "source": "editorial_catalog",
+      "primary_keyword": "bathroom refresh",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "bathroom refresh for small spaces",
+        "practical bathroom refresh on a budget",
+        "step by step bathroom refresh checklist",
+        "modern organic bathroom refresh"
+      ],
+      "search_intent": "list",
+      "related_questions": [
+        "What is the best way to approach bathroom refresh in a small home?",
+        "How much time or budget does bathroom refresh typically take?",
+        "Which materials or storage solutions work best for bathroom refresh?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+          "title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+          "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "bathroom"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+          "title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+          "url": "/7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "bathroom"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+          "title": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
+          "url": "/she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "bathroom"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "bathroom-refresh"
+    },
+    {
+      "topic_slug": "wall-decor-ideas",
+      "topic_name": "Wall Decor Ideas",
+      "tag": "decor",
+      "source": "editorial_catalog",
+      "primary_keyword": "wall decor ideas",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "wall decor ideas for small spaces",
+        "practical wall decor ideas on a budget",
+        "step by step wall decor ideas checklist",
+        "modern organic wall decor ideas"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach wall decor ideas in a small home?",
+        "How much time or budget does wall decor ideas typically take?",
+        "Which materials or storage solutions work best for wall decor ideas?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+          "title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+          "url": "/a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "decor"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+          "title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
+          "url": "/why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+          "tag": "decor",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "decor"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'wall decor ideas'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "wall-decor-ideas"
+    },
+    {
+      "topic_slug": "beginner-gardening",
+      "topic_name": "Beginner Gardening",
+      "tag": "garden",
+      "source": "editorial_catalog",
+      "primary_keyword": "beginner gardening",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "beginner gardening for small spaces",
+        "practical beginner gardening on a budget",
+        "step by step beginner gardening checklist",
+        "modern organic beginner gardening"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach beginner gardening in a small home?",
+        "How much time or budget does beginner gardening typically take?",
+        "Which materials or storage solutions work best for beginner gardening?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "space-saving-beginner-gardening-ideas",
+          "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+          "url": "/space-saving-beginner-gardening-ideas",
+          "tag": "garden",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "beginner",
+            "gardening"
+          ],
+          "satisfies_intent": true
+        }
+      ],
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'beginner gardening'."
+      ],
+      "recommended_action": "skip_duplicate_intent",
+      "catalog_slug": "beginner-gardening"
+    },
+    {
+      "topic_slug": "patio-design",
+      "topic_name": "Patio Design",
+      "tag": "garden",
+      "source": "editorial_catalog",
+      "primary_keyword": "patio design",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "patio design for small spaces",
+        "practical patio design on a budget",
+        "step by step patio design checklist",
+        "modern organic patio design"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach patio design in a small home?",
+        "How much time or budget does patio design typically take?",
+        "Which materials or storage solutions work best for patio design?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "summer_outdoor"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'patio design' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "patio-design"
+    },
+    {
+      "topic_slug": "container-gardening",
+      "topic_name": "Container Gardening",
+      "tag": "garden",
+      "source": "editorial_catalog",
+      "primary_keyword": "container gardening",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "herb garden indoors",
+        "backyard landscape ideas"
+      ],
+      "long_tail_opportunities": [
+        "container gardening for small spaces",
+        "practical container gardening on a budget",
+        "step by step container gardening checklist",
+        "modern organic container gardening"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach container gardening in a small home?",
+        "How much time or budget does container gardening typically take?",
+        "Which materials or storage solutions work best for container gardening?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "summer_outdoor"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "space-saving-beginner-gardening-ideas",
+          "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+          "url": "/space-saving-beginner-gardening-ideas",
+          "tag": "garden",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "gardening"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'container gardening'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "container-gardening"
+    },
+    {
+      "topic_slug": "outdoor-entertaining",
+      "topic_name": "Outdoor Entertaining",
+      "tag": "garden",
+      "source": "editorial_catalog",
+      "primary_keyword": "outdoor entertaining",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "outdoor entertaining for small spaces",
+        "practical outdoor entertaining on a budget",
+        "step by step outdoor entertaining checklist",
+        "modern organic outdoor entertaining"
+      ],
+      "search_intent": "guide",
+      "related_questions": [
+        "What is the best way to approach outdoor entertaining in a small home?",
+        "How much time or budget does outdoor entertaining typically take?",
+        "Which materials or storage solutions work best for outdoor entertaining?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "summer_outdoor"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'outdoor entertaining' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "outdoor-entertaining"
+    },
+    {
+      "topic_slug": "home-office-setup",
+      "topic_name": "Home Office Setup",
+      "tag": "home-office",
+      "source": "editorial_catalog",
+      "primary_keyword": "home office setup",
+      "secondary_keywords": [
+        "desk organization ideas",
+        "ergonomic home office",
+        "productivity space",
+        "smart home devices",
+        "cable management ideas"
+      ],
+      "long_tail_opportunities": [
+        "home office setup for small spaces",
+        "practical home office setup on a budget",
+        "step by step home office setup checklist",
+        "modern organic home office setup"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach home office setup in a small home?",
+        "How much time or budget does home office setup typically take?",
+        "Which materials or storage solutions work best for home office setup?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'home office setup' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "home-office-setup"
+    },
+    {
+      "topic_slug": "smart-home-basics",
+      "topic_name": "Smart Home Basics",
+      "tag": "home-office",
+      "source": "editorial_catalog",
+      "primary_keyword": "smart home basics",
+      "secondary_keywords": [
+        "home office setup",
+        "desk organization ideas",
+        "ergonomic home office",
+        "productivity space",
+        "smart home devices"
+      ],
+      "long_tail_opportunities": [
+        "smart home basics for small spaces",
+        "practical smart home basics on a budget",
+        "step by step smart home basics checklist",
+        "modern organic smart home basics"
+      ],
+      "search_intent": "how_to",
+      "related_questions": [
+        "What is the best way to approach smart home basics in a small home?",
+        "How much time or budget does smart home basics typically take?",
+        "Which materials or storage solutions work best for smart home basics?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'smart home basics' — oportunidade inédita de guia pilar (how_to)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "smart-home-basics"
+    },
+    {
+      "topic_slug": "productivity-space",
+      "topic_name": "Productivity Space",
+      "tag": "home-office",
+      "source": "editorial_catalog",
+      "primary_keyword": "productivity space",
+      "secondary_keywords": [
+        "home office setup",
+        "desk organization ideas",
+        "ergonomic home office",
+        "smart home devices",
+        "cable management ideas"
+      ],
+      "long_tail_opportunities": [
+        "productivity space for small spaces",
+        "practical productivity space on a budget",
+        "step by step productivity space checklist",
+        "modern organic productivity space"
+      ],
+      "search_intent": "how_to",
+      "related_questions": [
+        "What is the best way to approach productivity space in a small home?",
+        "How much time or budget does productivity space typically take?",
+        "Which materials or storage solutions work best for productivity space?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "space-saving-beginner-gardening-ideas",
+          "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+          "url": "/space-saving-beginner-gardening-ideas",
+          "tag": "garden",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "space"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "productivity-space"
+    },
+    {
+      "topic_slug": "tech-for-home",
+      "topic_name": "Tech for Home",
+      "tag": "home-office",
+      "source": "editorial_catalog",
+      "primary_keyword": "tech for home",
+      "secondary_keywords": [
+        "home office setup",
+        "desk organization ideas",
+        "ergonomic home office",
+        "productivity space",
+        "smart home devices"
+      ],
+      "long_tail_opportunities": [
+        "tech for home for small spaces",
+        "practical tech for home on a budget",
+        "step by step tech for home checklist",
+        "modern organic tech for home"
+      ],
+      "search_intent": "list",
+      "related_questions": [
+        "What is the best way to approach tech for home in a small home?",
+        "How much time or budget does tech for home typically take?",
+        "Which materials or storage solutions work best for tech for home?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'tech for home' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "tech-for-home"
+    },
+    {
+      "topic_slug": "pet-friendly-furniture",
+      "topic_name": "Pet-Friendly Furniture",
+      "tag": "pets",
+      "source": "editorial_catalog",
+      "primary_keyword": "pet-friendly furniture",
+      "secondary_keywords": [
+        "pet friendly home ideas",
+        "dog room ideas",
+        "cat safe house plants",
+        "pet organization storage",
+        "pet friendly furniture"
+      ],
+      "long_tail_opportunities": [
+        "pet-friendly furniture for small spaces",
+        "practical pet-friendly furniture on a budget",
+        "step by step pet-friendly furniture checklist",
+        "modern organic pet-friendly furniture"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach pet-friendly furniture in a small home?",
+        "How much time or budget does pet-friendly furniture typically take?",
+        "Which materials or storage solutions work best for pet-friendly furniture?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'pet-friendly furniture' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "pet-friendly-furniture"
+    },
+    {
+      "topic_slug": "pet-organization",
+      "topic_name": "Pet Organization",
+      "tag": "pets",
+      "source": "editorial_catalog",
+      "primary_keyword": "pet organization",
+      "secondary_keywords": [
+        "pet friendly home ideas",
+        "dog room ideas",
+        "cat safe house plants",
+        "pet organization storage",
+        "pet friendly furniture"
+      ],
+      "long_tail_opportunities": [
+        "pet organization for small spaces",
+        "practical pet organization on a budget",
+        "step by step pet organization checklist",
+        "modern organic pet organization"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach pet organization in a small home?",
+        "How much time or budget does pet organization typically take?",
+        "Which materials or storage solutions work best for pet organization?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'pet organization' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "pet-organization"
+    },
+    {
+      "topic_slug": "pet-safe-plants",
+      "topic_name": "Pet-Safe Plants",
+      "tag": "pets",
+      "source": "editorial_catalog",
+      "primary_keyword": "pet-safe plants",
+      "secondary_keywords": [
+        "pet friendly home ideas",
+        "dog room ideas",
+        "cat safe house plants",
+        "pet organization storage",
+        "pet friendly furniture"
+      ],
+      "long_tail_opportunities": [
+        "pet-safe plants for small spaces",
+        "practical pet-safe plants on a budget",
+        "step by step pet-safe plants checklist",
+        "modern organic pet-safe plants"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach pet-safe plants in a small home?",
+        "How much time or budget does pet-safe plants typically take?",
+        "Which materials or storage solutions work best for pet-safe plants?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'pet-safe plants' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "pet-safe-plants"
+    },
+    {
+      "topic_slug": "pet-home-tips",
+      "topic_name": "Pet Home Tips",
+      "tag": "pets",
+      "source": "editorial_catalog",
+      "primary_keyword": "pet home tips",
+      "secondary_keywords": [
+        "pet friendly home ideas",
+        "dog room ideas",
+        "cat safe house plants",
+        "pet organization storage",
+        "pet friendly furniture"
+      ],
+      "long_tail_opportunities": [
+        "pet home tips for small spaces",
+        "practical pet home tips on a budget",
+        "step by step pet home tips checklist",
+        "modern organic pet home tips"
+      ],
+      "search_intent": "tips",
+      "related_questions": [
+        "What is the best way to approach pet home tips in a small home?",
+        "How much time or budget does pet home tips typically take?",
+        "Which materials or storage solutions work best for pet home tips?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'pet home tips' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "create_or_expand_pillar",
+      "catalog_slug": "pet-home-tips"
+    }
+  ]
+}

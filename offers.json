@@ -1,62 +1,1190 @@
 [
   {
-    "name": "Clear Stackable Storage Bins (4-Pack)",
-    "link": "https://www.amazon.com/s?k=clear+stackable+storage+bins",
-    "tags": ["home-organization", "kitchen", "us"]
+    "product_id": "ho-oxo-pop-containers-10pc",
+    "name": "OXO Good Grips POP Container Set",
+    "brand": "OXO",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Pantry Storage",
+    "tags": ["home-organization", "kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=OXO+Good+Grips+POP+Container+Set",
+    "link": "https://www.amazon.com/s?k=OXO+Good+Grips+POP+Container+Set",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Push-button airtight seal for dry pantry staples",
+      "Modular stackable footprint with curved corners for pouring",
+      "BPA-free clear body with fill-line markings"
+    ],
+    "advantages": [
+      "Easy one-handed opening and closing",
+      "Standardized lid sizes across multiple container heights"
+    ],
+    "limitations": [
+      "Higher cost per container than generic plastic bins",
+      "Gasket lids require periodic hand-cleaning"
+    ],
+    "relevant_article_topics": ["pantry-organization", "kitchen-storage", "declutter-guide"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Fabric Closet Organizer with Drawers",
-    "link": "https://www.amazon.com/s?k=closet+organizer+hanging+drawers",
-    "tags": ["home-organization", "decor", "us"]
+    "product_id": "ho-simplehuman-step-can-45l",
+    "name": "simplehuman 45L Rectangular Step Trash Can",
+    "brand": "simplehuman",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Waste & Utility Organization",
+    "tags": ["home-organization", "kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=simplehuman+45L+Rectangular+Step+Trash+Can",
+    "link": "https://www.amazon.com/s?k=simplehuman+45L+Rectangular+Step+Trash+Can",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Brushed stainless steel exterior with fingerprint-resistant coating",
+      "Internal liner pocket dispenses replacement bags cleanly",
+      "Slow-close lid shox and heavy-duty steel pedal"
+    ],
+    "advantages": [
+      "Slim rectangular profile sits flush against cabinetry",
+      "Durable pedal mechanism built for daily high-traffic kitchens"
+    ],
+    "limitations": [
+      "Premium price tier compared to resin trash cans",
+      "Designed primarily around brand-specific liner sizes"
+    ],
+    "relevant_article_topics": ["kitchen-storage", "kitchen-upgrades", "declutter-guide"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Airtight Glass Food Storage Containers Set",
-    "link": "https://www.amazon.com/s?k=airtight+glass+food+storage+containers",
-    "tags": ["kitchen", "home-organization", "us"]
+    "product_id": "ho-idesign-clear-bins",
+    "name": "iDesign Crisp Clear Stackable Storage Bins",
+    "brand": "iDesign",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Modular Bins & Totes",
+    "tags": ["home-organization", "kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=iDesign+Clear+Stackable+Storage+Bins",
+    "link": "https://www.amazon.com/s?k=iDesign+Clear+Stackable+Storage+Bins",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Transparent BPA-free PET plastic for instant visual inventory",
+      "Integrated side handles for pulling from deep shelves",
+      "Stackable rim design for pantry, fridge, and closet shelves"
+    ],
+    "advantages": [
+      "Eliminates hidden clutter in deep cabinets",
+      "Versatile sizing fits closets, pantries, and under-sink zones"
+    ],
+    "limitations": [
+      "Not dishwasher safe; requires hand washing",
+      "Rigid plastic can crack if dropped when heavily loaded"
+    ],
+    "relevant_article_topics": ["pantry-organization", "closet-organization", "kitchen-storage"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Stainless Steel Kitchen Knife Set with Wooden Block",
-    "link": "https://www.amazon.com/s?k=kitchen+knife+set+block",
-    "tags": ["kitchen", "us"]
+    "product_id": "ho-simplehouseware-closet-hangers",
+    "name": "Simple Houseware Velvet Non-Slip Hangers",
+    "brand": "Simple Houseware",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Closet Systems",
+    "tags": ["home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=Simple+Houseware+Velvet+Non+Slip+Hangers",
+    "link": "https://www.amazon.com/s?k=Simple+Houseware+Velvet+Non+Slip+Hangers",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Ultra-slim flocked velvet profile maximizes closet rod capacity",
+      "Contoured shoulder notches prevent straps from slipping",
+      "360-degree swivel chrome hook"
+    ],
+    "advantages": [
+      "Reclaims significant horizontal closet rod space",
+      "Creates uniform visual alignment across wardrobes"
+    ],
+    "limitations": [
+      "Not ideal for dripping wet laundry",
+      "Heavy winter coats may require thicker wooden hangers"
+    ],
+    "relevant_article_topics": ["closet-organization", "declutter-guide"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Textured Linen Throw Pillow Covers (Set of 2)",
-    "link": "https://www.amazon.com/s?k=linen+throw+pillow+covers",
-    "tags": ["decor", "us"]
+    "product_id": "ho-fleximounts-garage-rack",
+    "name": "FLEXIMOUNTS Overhead Garage Storage Rack",
+    "brand": "FLEXIMOUNTS",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Garage Storage",
+    "tags": ["home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=FLEXIMOUNTS+Overhead+Garage+Storage+Rack",
+    "link": "https://www.amazon.com/s?k=FLEXIMOUNTS+Overhead+Garage+Storage+Rack",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Ceiling-mounted heavy-gauge steel frame for seasonal totes",
+      "Adjustable drop-down height for varied ceiling clearances",
+      "Integrated wire grid deck prevents shifting"
+    ],
+    "advantages": [
+      "Frees garage floor space for vehicles and workbenches",
+      "Keeps seasonal bins off damp concrete floors"
+    ],
+    "limitations": [
+      "Requires stud/joist installation and power tools",
+      "Awkward to access daily-use items overhead"
+    ],
+    "relevant_article_topics": ["garage-organization", "declutter-guide"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Solid Wood Gallery Wall Frame Set",
-    "link": "https://www.amazon.com/s?k=gallery+wall+frame+set",
-    "tags": ["decor", "home-office", "us"]
+    "product_id": "ho-yamazaki-tower-shoe-rack",
+    "name": "Yamazaki Home Frame Slim Shoe Rack",
+    "brand": "Yamazaki Home",
+    "category": "Home Organization",
+    "category_slug": "home-organization",
+    "subcategory": "Entryway Organization",
+    "tags": ["home-organization", "decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Yamazaki+Home+Slim+Shoe+Rack",
+    "link": "https://www.amazon.com/s?k=Yamazaki+Home+Slim+Shoe+Rack",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Powder-coated steel frame with minimalist Japanese profile",
+      "Compact narrow depth suited for apartment entryways",
+      "Open-tier airflow helps damp footwear dry faster"
+    ],
+    "advantages": [
+      "Blends seamlessly into modern organic interiors",
+      "Takes minimal floor space near front doors"
+    ],
+    "limitations": [
+      "Narrow tiers may not fit tall winter boots",
+      "Open design leaves shoes visible"
+    ],
+    "relevant_article_topics": ["closet-organization", "declutter-guide", "living-room-decor"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Indoor Herb Garden Starter Kit with LED Grow Light",
-    "link": "https://www.amazon.com/s?k=indoor+herb+garden+starter+kit",
-    "tags": ["garden", "kitchen", "us"]
+    "product_id": "kt-rubbermaid-brilliance-glass",
+    "name": "Rubbermaid Brilliance Glass Food Storage Set",
+    "brand": "Rubbermaid",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Food Storage & Meal Prep",
+    "tags": ["kitchen", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=Rubbermaid+Brilliance+Glass+Food+Storage+Set",
+    "link": "https://www.amazon.com/s?k=Rubbermaid+Brilliance+Glass+Food+Storage+Set",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Tempered oven-safe glass bases with stain-resistant clarity",
+      "Latching leak-proof lids with built-in microwave steam vents",
+      "Modular nesting bases for compact cabinet stacking"
+    ],
+    "advantages": [
+      "Safe for fridge, freezer, microwave, and oven reheating",
+      "Resists tomato-sauce stains and lingering odors"
+    ],
+    "limitations": [
+      "Heavier than plastic meal-prep containers",
+      "Lids are plastic and should stay away from high oven heat"
+    ],
+    "relevant_article_topics": ["meal-prep-tools", "kitchen-storage", "kitchen-essentials"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Ergonomic Bypass Pruning Shears for Gardening",
-    "link": "https://www.amazon.com/s?k=bypass+pruning+shears",
-    "tags": ["garden", "us"]
+    "product_id": "kt-lodge-cast-iron-skillet",
+    "name": "Lodge 10.25 Inch Cast Iron Skillet",
+    "brand": "Lodge",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Cookware Essentials",
+    "tags": ["kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=Lodge+10.25+Inch+Cast+Iron+Skillet",
+    "link": "https://www.amazon.com/s?k=Lodge+10.25+Inch+Cast+Iron+Skillet",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Pre-seasoned US-made cast iron with high heat retention",
+      "Dual pour spouts and assist handle for oven transfer",
+      "Compatible with gas, induction, oven, and outdoor grill"
+    ],
+    "advantages": [
+      "Decades-long durability when seasoned properly",
+      "Transitions effortlessly from stovetop searing to oven baking"
+    ],
+    "limitations": [
+      "Heavy weight for one-handed tossing",
+      "Requires hand-washing and thorough drying to prevent rust"
+    ],
+    "relevant_article_topics": ["kitchen-essentials", "kitchen-upgrades"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Under Desk Cable Management Tray & Organizer",
-    "link": "https://www.amazon.com/s?k=under+desk+cable+management+tray",
-    "tags": ["home-office", "home-organization", "us"]
+    "product_id": "kt-victorinox-fibrox-chef-knife",
+    "name": "Victorinox Fibrox Pro 8-Inch Chef's Knife",
+    "brand": "Victorinox",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Cutlery & Prep",
+    "tags": ["kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=Victorinox+Fibrox+Pro+8+Inch+Chefs+Knife",
+    "link": "https://www.amazon.com/s?k=Victorinox+Fibrox+Pro+8+Inch+Chefs+Knife",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "High-carbon Swiss stainless steel blade with conical edge",
+      "Textured non-slip Fibrox ergonomic handle",
+      "Lightweight balanced feel for daily chopping and slicing"
+    ],
+    "advantages": [
+      "Reliable workhorse blade favored by home cooks and culinary schools",
+      "Easy to hone and resharpen"
+    ],
+    "limitations": [
+      "Utilitarian handle aesthetic compared to wood-handled knives",
+      "Should be hand-washed to preserve edge longevity"
+    ],
+    "relevant_article_topics": ["kitchen-essentials", "meal-prep-tools"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Adjustable Aluminum Ergonomic Laptop Stand",
-    "link": "https://www.amazon.com/s?k=adjustable+aluminum+laptop+stand",
-    "tags": ["home-office", "us"]
+    "product_id": "kt-oxo-stainless-dish-rack",
+    "name": "OXO Good Grips Stainless Steel Foldaway Dish Rack",
+    "brand": "OXO",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Sink & Countertop Organization",
+    "tags": ["kitchen", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=OXO+Good+Grips+Foldaway+Dish+Rack",
+    "link": "https://www.amazon.com/s?k=OXO+Good+Grips+Foldaway+Dish+Rack",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Collapsible legs and foldable plate racks for compact storage",
+      "Rotatable drain spout directs runoff straight into the sink",
+      "Removable utensil cup with divided compartments"
+    ],
+    "advantages": [
+      "Saves valuable countertop space in small kitchens",
+      "Stowable when hosting or when dishwasher handles daily loads"
+    ],
+    "limitations": [
+      "Drain spout channel benefits from weekly descaling",
+      "Smaller capacity than oversized two-tier racks"
+    ],
+    "relevant_article_topics": ["kitchen-storage", "kitchen-upgrades"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Multi-Surface Pet Hair Remover Roller",
-    "link": "https://www.amazon.com/s?k=pet+hair+remover+roller",
-    "tags": ["pets", "home-organization", "us"]
+    "product_id": "kt-john-boos-maple-board",
+    "name": "John Boos Maple Edge Grain Cutting Board",
+    "brand": "John Boos",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Prep Surfaces",
+    "tags": ["kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=John+Boos+Maple+Cutting+Board",
+    "link": "https://www.amazon.com/s?k=John+Boos+Maple+Cutting+Board",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Sustainably harvested North American hard rock maple",
+      "Knife-friendly edge grain surface with recessed hand grips",
+      "Reversible prep surface"
+    ],
+    "advantages": [
+      "Preserves knife edges better than glass or bamboo boards",
+      "Warm natural wood doubles as countertop styling piece"
+    ],
+    "limitations": [
+      "Requires regular conditioning with food-grade mineral oil",
+      "Never dishwasher safe"
+    ],
+    "relevant_article_topics": ["kitchen-essentials", "meal-prep-tools", "kitchen-upgrades"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   },
   {
-    "name": "Orthopedic Memory Foam Pet Bed with Washable Cover",
-    "link": "https://www.amazon.com/s?k=orthopedic+memory+foam+dog+bed",
-    "tags": ["pets", "decor", "us"]
+    "product_id": "kt-fellow-stagg-kettle",
+    "name": "Fellow Stagg EKG Electric Pour-Over Kettle",
+    "brand": "Fellow",
+    "category": "Kitchen",
+    "category_slug": "kitchen",
+    "subcategory": "Coffee & Tea Station",
+    "tags": ["kitchen", "decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Fellow+Stagg+EKG+Electric+Kettle",
+    "link": "https://www.amazon.com/s?k=Fellow+Stagg+EKG+Electric+Kettle",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Precision gooseneck spout for controlled pour-over brewing",
+      "Degree-by-degree PID temperature control with 60-minute hold",
+      "Minimalist matte body with subtle LCD base"
+    ],
+    "advantages": [
+      "Elevate-ready countertop aesthetic without visual clutter",
+      "Accurate temperature control for green tea, oolong, and specialty coffee"
+    ],
+    "limitations": [
+      "0.9L capacity is tuned for 1–3 cups rather than large pots",
+      "Premium price for an electric kettle"
+    ],
+    "relevant_article_topics": ["kitchen-upgrades", "kitchen-essentials"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-brooklinen-linen-duvet",
+    "name": "Brooklinen Washed Linen Duvet Cover",
+    "brand": "Brooklinen",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Bedding & Textiles",
+    "tags": ["decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Washed+European+Flax+Linen+Duvet+Cover",
+    "link": "https://www.amazon.com/s?k=Washed+European+Flax+Linen+Duvet+Cover",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "100% European flax linen stonewashed for soft drape",
+      "Interior corner ties and large button closure",
+      "Breathable weave suited to warm and cool sleepers"
+    ],
+    "advantages": [
+      "Relaxed organic texture fits modern organic bedrooms",
+      "Softens over repeated laundering cycles"
+    ],
+    "limitations": [
+      "Natural linen wrinkles easily compared to sateen cotton",
+      "Higher upfront cost than microfiber bedding"
+    ],
+    "relevant_article_topics": ["bedroom-makeover", "living-room-decor"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-safavieh-jute-area-rug",
+    "name": "Safavieh Natural Fiber Jute Area Rug",
+    "brand": "Safavieh",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Rugs & Flooring",
+    "tags": ["decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Safavieh+Natural+Fiber+Jute+Area+Rug",
+    "link": "https://www.amazon.com/s?k=Safavieh+Natural+Fiber+Jute+Area+Rug",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Hand-woven natural jute fibers with warm neutral tone",
+      "Low-profile pile works well beneath dining or coffee tables",
+      "Great base layer under patterned wool accent rugs"
+    ],
+    "advantages": [
+      "Adds immediate organic warmth to wood or tile floors",
+      "Budget-friendly way to anchor large seating zones"
+    ],
+    "limitations": [
+      "Not suited for damp bathrooms or heavy liquid spills",
+      "Coarse weave can shed mildly during early use"
+    ],
+    "relevant_article_topics": ["living-room-decor", "bedroom-makeover"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-umbra-mira-wall-mirror",
+    "name": "Umbra Hubba Arched Wall Mirror",
+    "brand": "Umbra",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Mirrors & Wall Accents",
+    "tags": ["decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Umbra+Hubba+Arched+Wall+Mirror",
+    "link": "https://www.amazon.com/s?k=Umbra+Hubba+Arched+Wall+Mirror",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Slim metallic frame with soft arched silhouette",
+      "Includes mounting hardware for drywall or stud hanging",
+      "Reflects daylight to visually expand compact rooms"
+    ],
+    "advantages": [
+      "Elevates dark hallways, entryways, and small bathrooms",
+      "Clean thin rim avoids visual heaviness"
+    ],
+    "limitations": [
+      "Requires secure wall anchors due to glass weight",
+      "Metallic finish should be wiped dry in humid bathrooms"
+    ],
+    "relevant_article_topics": ["wall-decor-ideas", "bathroom-refresh", "living-room-decor"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-americanflat-gallery-frames",
+    "name": "Americanflat Solid Wood Gallery Wall Frame Set",
+    "brand": "Americanflat",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Wall Art & Framing",
+    "tags": ["decor", "home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=Americanflat+Wood+Gallery+Wall+Frame+Set",
+    "link": "https://www.amazon.com/s?k=Americanflat+Wood+Gallery+Wall+Frame+Set",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Coordinated multi-frame set with removable white mats",
+      "Shatter-resistant glass front with horizontal/vertical hangers",
+      "Warm oak, walnut, or matte black finishes"
+    ],
+    "advantages": [
+      "Simplifies creating balanced gallery walls without mismatched frames",
+      "Included mats give affordable prints a gallery-grade border"
+    ],
+    "limitations": [
+      "Hanging multiple frames accurately requires careful measuring or paper templates",
+      "Backing tabs must be handled gently during swaps"
+    ],
+    "relevant_article_topics": ["wall-decor-ideas", "living-room-decor", "home-office-setup"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-waffle-weave-shower-curtain",
+    "name": "Barossa Design Waffle Weave Fabric Shower Curtain",
+    "brand": "Barossa Design",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Bathroom Textiles",
+    "tags": ["decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Waffle+Weave+Fabric+Shower+Curtain+Hotel+Style",
+    "link": "https://www.amazon.com/s?k=Waffle+Weave+Fabric+Shower+Curtain+Hotel+Style",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Heavyweight cotton-blend waffle texture inspired by boutique hotels",
+      "Machine-washable fabric with reinforced buttonhole header",
+      "Water-repellent treatment pairs with an inner liner"
+    ],
+    "advantages": [
+      "Instantly upgrades plain rental bathrooms without renovation",
+      "Tactile texture adds depth to monochromatic tile"
+    ],
+    "limitations": [
+      "Still performs best with a separate waterproof inner liner",
+      "Requires full-length rod height check before ordering"
+    ],
+    "relevant_article_topics": ["bathroom-refresh", "bedroom-makeover"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "dc-brightech-arc-floor-lamp",
+    "name": "Brightech Sparq Arc LED Floor Lamp",
+    "brand": "Brightech",
+    "category": "Decor",
+    "category_slug": "decor",
+    "subcategory": "Ambient Lighting",
+    "tags": ["decor", "home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=Brightech+Warm+LED+Floor+Lamp+Linen+Shade",
+    "link": "https://www.amazon.com/s?k=Brightech+Warm+LED+Floor+Lamp+Linen+Shade",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Warm 2700K–3000K dimmable ambient illumination",
+      "Weighted base slips cleanly beneath sofas or armchairs",
+      "Diffused fabric or minimalist metallic shade"
+    ],
+    "advantages": [
+      "Replaces harsh ceiling glare with layered evening warmth",
+      "Energy-efficient integrated or replaceable LED lighting"
+    ],
+    "limitations": [
+      "Tall footprint requires clear overhead clearance",
+      "Cord routing along baseboards benefits from cord clips"
+    ],
+    "relevant_article_topics": ["living-room-decor", "bedroom-makeover", "home-office-setup"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-aerogarden-harvest",
+    "name": "AeroGarden Harvest Indoor Hydroponic Herb Garden",
+    "brand": "AeroGarden",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Indoor Herb Gardens",
+    "tags": ["garden", "kitchen", "us"],
+    "product_url": "https://www.amazon.com/s?k=AeroGarden+Harvest+Indoor+Hydroponic+Garden",
+    "link": "https://www.amazon.com/s?k=AeroGarden+Harvest+Indoor+Hydroponic+Garden",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "6-pod countertop hydroponic basin with built-in water indicator",
+      "Full-spectrum 20W LED grow light on adjustable hood",
+      "Automatic lighting timer and nutrient reminder alerts"
+    ],
+    "advantages": [
+      "Soil-free indoor herb growing even in windowless apartments",
+      "Fast germination for basil, parsley, mint, and thyme"
+    ],
+    "limitations": [
+      "Grow light is bright at night unless timed for daytime hours",
+      "Requires periodic seed pod and liquid plant food refills"
+    ],
+    "relevant_article_topics": ["container-gardening", "beginner-gardening", "kitchen-essentials"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-felco-f2-pruning-shears",
+    "name": "Felco F-2 Classic Manual Hand Pruner",
+    "brand": "Felco",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Gardening Tools",
+    "tags": ["garden", "us"],
+    "product_url": "https://www.amazon.com/s?k=Felco+F-2+Classic+Pruning+Shears",
+    "link": "https://www.amazon.com/s?k=Felco+F-2+Classic+Pruning+Shears",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Forged aluminum handles with hardened steel bypass blades",
+      "Sap groove and wire-cutting notch",
+      "Replaceable blade, spring, and adjustment parts"
+    ],
+    "advantages": [
+      "Clean bypass cuts protect woody stems and perennials",
+      "Repairable lifetime tool rather than disposable hardware"
+    ],
+    "limitations": [
+      "Higher upfront cost than entry-level pruners",
+      "Standard size may feel large for very small hands"
+    ],
+    "relevant_article_topics": ["beginner-gardening", "patio-design"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-vego-raised-garden-bed",
+    "name": "Vego Garden Modular Metal Raised Garden Bed",
+    "brand": "Vego Garden",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Raised Beds & Planters",
+    "tags": ["garden", "us"],
+    "product_url": "https://www.amazon.com/s?k=Vego+Garden+Modular+Metal+Raised+Garden+Bed",
+    "link": "https://www.amazon.com/s?k=Vego+Garden+Modular+Metal+Raised+Garden+Bed",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Food-safe coated Aluzinc steel panels resist rust and rot",
+      "Modular bolts configure into multiple footprint shapes",
+      "17-inch or 32-inch height reduces bending while gardening"
+    ],
+    "advantages": [
+      "Longer lifespan than untreated cedar planks",
+      "Improves soil drainage and weed control for beginners"
+    ],
+    "limitations": [
+      "Requires significant volume of soil and compost to fill initially",
+      "Assembly takes 30–60 minutes with bolt fasteners"
+    ],
+    "relevant_article_topics": ["beginner-gardening", "container-gardening", "outdoor-entertaining"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-brightech-ambience-string-lights",
+    "name": "Brightech Ambience Pro Waterproof Patio String Lights",
+    "brand": "Brightech",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Outdoor Lighting",
+    "tags": ["garden", "decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Brightech+Ambience+Pro+Waterproof+Patio+String+Lights",
+    "link": "https://www.amazon.com/s?k=Brightech+Ambience+Pro+Waterproof+Patio+String+Lights",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Shatterproof warm Edison-style LED bulbs rated for outdoor weather",
+      "Heavy-duty rubberized commercial-grade cord",
+      "End-to-end connectable strands for patios and pergolas"
+    ],
+    "advantages": [
+      "Creates warm bistro ambiance for evening outdoor dining",
+      "Withstands wind and rain far better than glass-bulb strands"
+    ],
+    "limitations": [
+      "Requires outdoor-rated hooks or guide wire for clean tension",
+      "Needs nearby exterior GFCI outlet"
+    ],
+    "relevant_article_topics": ["patio-design", "outdoor-entertaining"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-lechuza-self-watering-planter",
+    "name": "Lechuza Classico Self-Watering Planter",
+    "brand": "Lechuza",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Planters & Containers",
+    "tags": ["garden", "decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Lechuza+Self+Watering+Planter",
+    "link": "https://www.amazon.com/s?k=Lechuza+Self+Watering+Planter",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Integrated sub-irrigation water reservoir with fill-level gauge",
+      "UV-resistant shatterproof resin body suitable indoors or outdoors",
+      "Removable drainage plug for exterior rain exposure"
+    ],
+    "advantages": [
+      "Prevents common beginner overwatering and root rot",
+      "Extends intervals between watering for busy households"
+    ],
+    "limitations": [
+      "Top watering is still recommended for the first few weeks until roots establish",
+      "More expensive than basic terracotta pots"
+    ],
+    "relevant_article_topics": ["container-gardening", "beginner-gardening", "patio-design"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "gd-solostove-mesa-tabletop",
+    "name": "Solo Stove Mesa Tabletop Fire Pit",
+    "brand": "Solo Stove",
+    "category": "Garden",
+    "category_slug": "garden",
+    "subcategory": "Outdoor Entertaining",
+    "tags": ["garden", "us"],
+    "product_url": "https://www.amazon.com/s?k=Solo+Stove+Mesa+Tabletop+Fire+Pit",
+    "link": "https://www.amazon.com/s?k=Solo+Stove+Mesa+Tabletop+Fire+Pit",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "360-degree airflow design reduces smoke during outdoor burns",
+      "Dual-fuel grate accepts wood pellets or small kindling",
+      "Includes folding stand to protect patio table surfaces"
+    ],
+    "advantages": [
+      "Brings fire-pit warmth to compact balconies and patio tables",
+      "Lightweight stainless steel housing cools cleanly after use"
+    ],
+    "limitations": [
+      "Strictly for open-air outdoor spaces—never enclosed porches",
+      "Small burn chamber requires frequent refueling for long gatherings"
+    ],
+    "relevant_article_topics": ["outdoor-entertaining", "patio-design"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-twelvesouth-curve",
+    "name": "Twelve South Curve Aluminum Laptop Stand",
+    "brand": "Twelve South",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Ergonomic Desk Accessories",
+    "tags": ["home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=Twelve+South+Curve+Laptop+Stand",
+    "link": "https://www.amazon.com/s?k=Twelve+South+Curve+Laptop+Stand",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Elevates laptop screen 6 inches to promote neutral neck posture",
+      "Matte sculpted aluminum with silicone anti-slip arms",
+      "Open-arch base frees space underneath for keyboard storage"
+    ],
+    "advantages": [
+      "Minimalist desk silhouette with zero moving hinges to loosen",
+      "Improves laptop airflow and thermal cooling"
+    ],
+    "limitations": [
+      "Fixed height rather than adjustable",
+      "Best paired with an external keyboard and mouse"
+    ],
+    "relevant_article_topics": ["home-office-setup", "productivity-space"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-steelcase-series1",
+    "name": "Steelcase Series 1 Ergonomic Office Chair",
+    "brand": "Steelcase",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Ergonomic Seating",
+    "tags": ["home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=Steelcase+Series+1+Ergonomic+Office+Chair",
+    "link": "https://www.amazon.com/s?k=Steelcase+Series+1+Ergonomic+Office+Chair",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Weight-activated LiveBack suspension adapts to posture shifts",
+      "4D adjustable armrests and seat depth adjustment",
+      "Compact frame tailored for home offices and bedrooms"
+    ],
+    "advantages": [
+      "Commercial-grade ergonomic support in a smaller footprint",
+      "Long-term durability compared to budget faux-leather chairs"
+    ],
+    "limitations": [
+      "Significant investment for occasional desk users",
+      "Firm seat cushion may feel structured at first"
+    ],
+    "relevant_article_topics": ["home-office-setup", "productivity-space"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-ergotron-lx-arm",
+    "name": "Ergotron LX Single Monitor Desk Mount Arm",
+    "brand": "Ergotron",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Monitor & Desk Ergonomics",
+    "tags": ["home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=Ergotron+LX+Monitor+Arm",
+    "link": "https://www.amazon.com/s?k=Ergotron+LX+Monitor+Arm",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Constant Force lift technology adjusts height and tilt smoothly",
+      "Integrated cable-routing channels along the arm",
+      "Desk clamp or grommet mount frees desktop surface"
+    ],
+    "advantages": [
+      "Reclaims usable desk depth on narrow home office desks",
+      "Holds heavy displays steadily without sagging"
+    ],
+    "limitations": [
+      "Needs solid wood or sturdy desk top rather than hollow honeycomb core",
+      "Higher cost than basic spring monitor arms"
+    ],
+    "relevant_article_topics": ["home-office-setup", "productivity-space", "tech-for-home"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-bluelounge-cablebox",
+    "name": "BlueLounge CableBox Cord Organizer",
+    "brand": "BlueLounge",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Cable Management",
+    "tags": ["home-office", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=BlueLounge+CableBox+Cord+Organizer",
+    "link": "https://www.amazon.com/s?k=BlueLounge+CableBox+Cord+Organizer",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Flame-retardant high-density plastic enclosure hides surge strips",
+      "Dual side outlets route power and charging cords neatly",
+      "Flat lid serves as small resting tray for routers or hubs"
+    ],
+    "advantages": [
+      "Instant visual decluttering behind desks and media consoles",
+      "No drilling required—ideal for renters"
+    ],
+    "limitations": [
+      "Bulky power bricks require checking internal dimensions",
+      "Sits on the floor or shelf rather than suspended under the desk"
+    ],
+    "relevant_article_topics": ["home-office-setup", "tech-for-home", "declutter-guide"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-kasa-smart-plug",
+    "name": "TP-Link Kasa Smart Plug Mini 4-Pack",
+    "brand": "TP-Link Kasa",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Smart Home Automation",
+    "tags": ["home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=TP-Link+Kasa+Smart+Plug+Mini",
+    "link": "https://www.amazon.com/s?k=TP-Link+Kasa+Smart+Plug+Mini",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Compact Wi-Fi outlet keeps adjacent wall socket unobstructed",
+      "App scheduling, away mode, and voice assistant compatibility",
+      "No separate smart hub required"
+    ],
+    "advantages": [
+      "Low-friction entry point into home lighting and desk automation",
+      "Helpful for automating floor lamps, fans, or coffee stations"
+    ],
+    "limitations": [
+      "Requires 2.4 GHz Wi-Fi network connection",
+      "Only controls on/off power, not lamp dimming"
+    ],
+    "relevant_article_topics": ["smart-home-basics", "tech-for-home", "home-office-setup"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "ho-office-benq-screenbar",
+    "name": "BenQ ScreenBar LED Monitor Task Light",
+    "brand": "BenQ",
+    "category": "Home Office",
+    "category_slug": "home-office",
+    "subcategory": "Task Lighting",
+    "tags": ["home-office", "us"],
+    "product_url": "https://www.amazon.com/s?k=BenQ+ScreenBar+Monitor+Light",
+    "link": "https://www.amazon.com/s?k=BenQ+ScreenBar+Monitor+Light",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Asymmetric optical beam illuminates the desk without screen glare",
+      "Counterweighted clip mounts directly atop flat monitors",
+      "Auto-dimming sensor with adjustable warm-to-cool color temperature"
+    ],
+    "advantages": [
+      "Frees desk surface by replacing traditional desk lamps",
+      "Reduces eye strain during evening work sessions"
+    ],
+    "limitations": [
+      "Powered via USB cable, occupying one port or adapter",
+      "Clip fit varies on ultra-curved or ultra-thin monitors"
+    ],
+    "relevant_article_topics": ["home-office-setup", "productivity-space", "tech-for-home"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-bissell-little-green",
+    "name": "BISSELL Little Green Portable Carpet and Upholstery Cleaner",
+    "brand": "BISSELL",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Pet Stain & Odor Care",
+    "tags": ["pets", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=BISSELL+Little+Green+Portable+Carpet+Cleaner",
+    "link": "https://www.amazon.com/s?k=BISSELL+Little+Green+Portable+Carpet+Cleaner",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Compact spray-and-suction spot cleaner for rugs, stairs, and sofas",
+      "Separate clean and dirty water tanks (48 oz capacity)",
+      "Includes tough stain brush and hydro-rinse self-cleaning tool"
+    ],
+    "advantages": [
+      "Ideal emergency cleaner for muddy paws and pet accidents on upholstery",
+      "Compact enough to store in a hallway coat closet"
+    ],
+    "limitations": [
+      "Corded operation and noticeable motor noise",
+      "Requires emptying and rinsing tanks immediately after every use"
+    ],
+    "relevant_article_topics": ["pet-home-tips", "pet-friendly-furniture"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-chomchom-hair-roller",
+    "name": "ChomChom Roller Reusable Pet Hair Remover",
+    "brand": "ChomChom",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Fur & Upholstery Maintenance",
+    "tags": ["pets", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=ChomChom+Roller+Pet+Hair+Remover",
+    "link": "https://www.amazon.com/s?k=ChomChom+Roller+Pet+Hair+Remover",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Electrostatic bristle roller traps dog and cat hair without adhesive tape",
+      "Built-in collection chamber empties with a push button",
+      "No replacement refills or batteries required"
+    ],
+    "advantages": [
+      "Fast cleanup on woven sofas, bedding, and area rugs",
+      "Zero ongoing consumable waste compared to sticky lint rollers"
+    ],
+    "limitations": [
+      "Requires short back-and-forth motion rather than one-way rolling",
+      "Less effective on smooth hard surfaces or very loose knit blankets"
+    ],
+    "relevant_article_topics": ["pet-home-tips", "pet-friendly-furniture", "pet-organization"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-furhaven-orthopedic-bed",
+    "name": "Furhaven Orthopedic Sofa Dog Bed with Removable Cover",
+    "brand": "Furhaven",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Pet Comfort & Living Room Zones",
+    "tags": ["pets", "decor", "us"],
+    "product_url": "https://www.amazon.com/s?k=Furhaven+Orthopedic+Dog+Bed+Washable+Cover",
+    "link": "https://www.amazon.com/s?k=Furhaven+Orthopedic+Dog+Bed+Washable+Cover",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Three-sided bolster design supports pet head and neck alignment",
+      "Egg-crate or memory foam core relieves joint pressure",
+      "Zippered outer cover is removable and machine washable"
+    ],
+    "advantages": [
+      "Neutral woven fabric options coordinate with living room furniture",
+      "Easy-to-clean removable cover simplifies weekly pet laundry"
+    ],
+    "limitations": [
+      "Inner foam core cannot be machine washed",
+      "Not chew-proof for destructive teething puppies"
+    ],
+    "relevant_article_topics": ["pet-friendly-furniture", "pet-home-tips", "living-room-decor"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-gamma2-vittles-vault",
+    "name": "Gamma2 Vittles Vault Airtight Pet Food Container",
+    "brand": "Gamma2",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Pet Pantry & Supply Storage",
+    "tags": ["pets", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=Gamma2+Vittles+Vault+Pet+Food+Container",
+    "link": "https://www.amazon.com/s?k=Gamma2+Vittles+Vault+Pet+Food+Container",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Threaded spin-lock lid with dual gaskets locks out moisture and pests",
+      "Heavy-duty food-grade BPA-free HDPE body",
+      "Stackable designs available for pantry or laundry room corners"
+    ],
+    "advantages": [
+      "Keeps kibble fresh longer and eliminates torn paper pet food bags",
+      "Resists tipping or chewing from determined pets"
+    ],
+    "limitations": [
+      "Large capacities are heavy to move when full",
+      "Needs periodic washing between bag refills to avoid oil buildup"
+    ],
+    "relevant_article_topics": ["pet-organization", "pantry-organization", "pet-home-tips"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-weathertech-pet-feeding-mat",
+    "name": "WeatherTech Pet Feeding System with Raised Mat",
+    "brand": "WeatherTech",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Feeding Stations",
+    "tags": ["pets", "kitchen", "home-organization", "us"],
+    "product_url": "https://www.amazon.com/s?k=WeatherTech+Pet+Feeding+System",
+    "link": "https://www.amazon.com/s?k=WeatherTech+Pet+Feeding+System",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Molded lipped mat catches water splashes and kibble spills",
+      "Integrated stainless steel bowls sit securely in raised stand",
+      "Dishwasher-safe components made without BPA"
+    ],
+    "advantages": [
+      "Protects hardwood and laminate kitchen floors from water damage",
+      "Keeps feeding corners neat and streamlined"
+    ],
+    "limitations": [
+      "Larger footprint than bare floor bowls",
+      "Higher cost than simple silicone mats"
+    ],
+    "relevant_article_topics": ["pet-organization", "kitchen-storage", "pet-home-tips"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
+  },
+  {
+    "product_id": "pt-petsafe-drinkwell-fountain",
+    "name": "PetSafe Drinkwell Stainless Steel Pet Fountain",
+    "brand": "PetSafe",
+    "category": "Pets",
+    "category_slug": "pets",
+    "subcategory": "Pet Hydration",
+    "tags": ["pets", "us"],
+    "product_url": "https://www.amazon.com/s?k=PetSafe+Drinkwell+Stainless+Steel+Pet+Fountain",
+    "link": "https://www.amazon.com/s?k=PetSafe+Drinkwell+Stainless+Steel+Pet+Fountain",
+    "merchant": "Amazon",
+    "verified_price": null,
+    "currency": "USD",
+    "product_image_url": null,
+    "main_features": [
+      "Hygienic stainless steel bowl resists scratches and biofilm",
+      "Circulating water stream with replaceable carbon and foam filters",
+      "Quiet submersible pump encourages daily hydration"
+    ],
+    "advantages": [
+      "Encourages cats and dogs to drink more fresh filtered water",
+      "Stainless basin is top-rack dishwasher safe"
+    ],
+    "limitations": [
+      "Requires regular pump disassembly and filter replacements",
+      "Needs nearby electrical outlet"
+    ],
+    "relevant_article_topics": ["pet-home-tips", "pet-organization"],
+    "verification_status": "pending_verification",
+    "verification_source": null,
+    "last_verification_date": null,
+    "affiliate_url": null
   }
 ]

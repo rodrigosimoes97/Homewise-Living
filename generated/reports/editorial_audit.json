@@ -1,0 +1,1737 @@
+{
+  "generated_at": "2026-12-09T19:43:00.930859+00:00",
+  "mode": "review_only",
+  "summary": {
+    "total_articles_audited": 25,
+    "average_editorial_score": 85.32,
+    "articles_requiring_update": 6,
+    "high_priority_updates": 4,
+    "unfulfilled_numerical_promises_count": 1,
+    "unfulfilled_numerical_promises_slugs": [
+      "the-44-best-cozy-gifts-that-any-homebody-will-love"
+    ]
+  },
+  "articles": [
+    {
+      "slug": "did-zendaya-and-tom-holland-buy-a-10-8-million-home",
+      "url": "/did-zendaya-and-tom-holland-buy-a-10-8-million-home",
+      "tag": "decor",
+      "date": "2026-11-20",
+      "title_tag": "Did Zendaya And Tom Holland Buy A $10.8 Million Home? | Homewise Living",
+      "h1": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
+      "catalog_title": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Truth Behind the Headlines and High-End Living"
+        },
+        {
+          "level": "h2",
+          "text": "Translating Luxury Aesthetics Into Accessible Everyday Spaces"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Creating Functional Storage with A-List Elegance"
+        }
+      ],
+      "word_count": 441,
+      "lexical_diversity": 0.751,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [
+        "Elevate your (1x)"
+      ],
+      "repetitive_phrases": [
+        "did zendaya and tom",
+        "zendaya and tom holland",
+        "and tom holland buy",
+        "tom holland buy a",
+        "holland buy a 10",
+        "buy a 10 8",
+        "a 10 8 million",
+        "10 8 million home"
+      ],
+      "editorial_quality_score": 62,
+      "needs_update": true,
+      "update_priority": "high",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título de notícia/celebridade desalinhado do posicionamento evergreen de casa e lifestyle."
+        },
+        {
+          "code": "THIN_CONTENT",
+          "severity": "high",
+          "detail": "Conteúdo curto (441 palavras; recomendado >= 600)."
+        },
+        {
+          "code": "REPETITIVE_PHRASES",
+          "severity": "low",
+          "detail": "Frases de 4 palavras repetidas >=3 vezes: did zendaya and tom, zendaya and tom holland, and tom holland buy, tom holland buy a."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'Did Zendaya And Tom Holland Buy A $10.8 Million Home?' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras).",
+        "Revisar parágrafos para eliminar expressões repetitivas."
+      ]
+    },
+    {
+      "slug": "the-44-best-cozy-gifts-that-any-homebody-will-love",
+      "url": "/the-44-best-cozy-gifts-that-any-homebody-will-love",
+      "tag": "decor",
+      "date": "2026-12-07",
+      "title_tag": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide | Homewise Living",
+      "h1": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
+      "catalog_title": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. High-Touch Textiles and Layered Comfort"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "2. Ambient Illumination and Sensory Rituals"
+        },
+        {
+          "level": "h2",
+          "text": "3. Elevating Daily Culinary and Tea Rituals"
+        },
+        {
+          "level": "h2",
+          "text": "4. Mindful Nooks and Spatial Zoning"
+        },
+        {
+          "level": "h3",
+          "text": "Quick Spatial Styling Hack"
+        }
+      ],
+      "word_count": 620,
+      "lexical_diversity": 0.733,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 44,
+        "delivered_count": 4,
+        "fulfilled": false,
+        "shortfall": 40,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 4,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 65,
+      "needs_update": true,
+      "update_priority": "high",
+      "issues": [
+        {
+          "code": "UNFULFILLED_NUMERICAL_PROMISE",
+          "severity": "high",
+          "detail": "Título promete 44 itens, mas o corpo entrega apenas 4 recomendações distintas."
+        }
+      ],
+      "recommendations": [
+        "Expandir o artigo para incluir todos os 44 itens distintos prometidos ou ajustar o título para refletir os 4 itens reais."
+      ]
+    },
+    {
+      "slug": "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+      "url": "/i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+      "tag": "home-organization",
+      "date": "2026-11-25",
+      "title_tag": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed | Homewise Living",
+      "h1": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
+      "catalog_title": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Architecture of Hidden Storage"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Maximizing Every Square Inch"
+        }
+      ],
+      "word_count": 430,
+      "lexical_diversity": 0.78,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 2,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 2,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 2,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 70,
+      "needs_update": true,
+      "update_priority": "high",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "THIN_CONTENT",
+          "severity": "high",
+          "detail": "Conteúdo curto (430 palavras; recomendado >= 600)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras)."
+      ]
+    },
+    {
+      "slug": "struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
+      "url": "/struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
+      "tag": "kitchen",
+      "date": "2026-11-23",
+      "title_tag": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack | Homewise Living",
+      "h1": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
+      "catalog_title": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Why Modern Organic Living Begins in the Kitchen"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Organizing Your Kitchen and Utility Space"
+        },
+        {
+          "level": "h2",
+          "text": "Step-by-Step DIY Rinse Aid Formula"
+        }
+      ],
+      "word_count": 546,
+      "lexical_diversity": 0.682,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 2
+        }
+      },
+      "ai_cliches_found": [
+        "elevate your (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 72,
+      "needs_update": true,
+      "update_priority": "medium",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título inicia com padrão genérico ('Struggling with')."
+        },
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (546 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
+      "url": "/this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
+      "tag": "decor",
+      "date": "2026-11-29",
+      "title_tag": "This Wool Rug From West Elm Is Colorful And Easy To Clean | Homewise Living",
+      "h1": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
+      "catalog_title": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Why This Wool Rug From West Elm Is Colorful And Easy To Clean"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Styling Colorful Wool Rugs in Modern Organic Spaces"
+        }
+      ],
+      "word_count": 407,
+      "lexical_diversity": 0.714,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 2,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 2,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 2,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [
+        "this wool rug from",
+        "wool rug from west",
+        "rug from west elm",
+        "from west elm is",
+        "west elm is colorful",
+        "elm is colorful and",
+        "is colorful and easy",
+        "colorful and easy to",
+        "and easy to clean"
+      ],
+      "editorial_quality_score": 72,
+      "needs_update": true,
+      "update_priority": "high",
+      "issues": [
+        {
+          "code": "THIN_CONTENT",
+          "severity": "high",
+          "detail": "Conteúdo curto (407 palavras; recomendado >= 600)."
+        },
+        {
+          "code": "REPETITIVE_PHRASES",
+          "severity": "low",
+          "detail": "Frases de 4 palavras repetidas >=3 vezes: this wool rug from, wool rug from west, rug from west elm, from west elm is."
+        }
+      ],
+      "recommendations": [
+        "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras).",
+        "Revisar parágrafos para eliminar expressões repetitivas."
+      ]
+    },
+    {
+      "slug": "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+      "url": "/these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+      "tag": "home-organization",
+      "date": "2026-12-05",
+      "title_tag": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment | Homewise Living",
+      "h1": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
+      "catalog_title": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Architecture of Small Space Storage"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Establishing Functional Zones"
+        },
+        {
+          "level": "h2",
+          "text": "Materiality and Modern Organic Style"
+        }
+      ],
+      "word_count": 469,
+      "lexical_diversity": 0.763,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)",
+        "elevate your (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 74,
+      "needs_update": true,
+      "update_priority": "medium",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (469 palavras < 600)."
+        },
+        {
+          "code": "GENERIC_AI_LANGUAGE",
+          "severity": "medium",
+          "detail": "Expressões genéricas típicas de IA detectadas: seamlessly (1x), elevate your (1x)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'."
+      ]
+    },
+    {
+      "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
+      "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
+      "tag": "home-organization",
+      "date": "2026-12-04",
+      "title_tag": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms | Homewise Living",
+      "h1": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
+      "catalog_title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Install a Hotel-Style Stainless Train Rack"
+        },
+        {
+          "level": "h2",
+          "text": "2. Layer Floating Natural Teak or White Oak Shelves"
+        },
+        {
+          "level": "h2",
+          "text": "3. Hang a Over-the-Door Multi-Tier Hook Rail"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "4. Utilize Vertical Woven Seagrass Floor Baskets"
+        },
+        {
+          "level": "h2",
+          "text": "5. Mount Recessed Wall Nooks Between Studs"
+        },
+        {
+          "level": "h2",
+          "text": "6. Mount Tiered Wine Racks as Rolled Towel Holders"
+        },
+        {
+          "level": "h2",
+          "text": "7. Lean a Minimalist Wooden Blanket Ladder"
+        },
+        {
+          "level": "h2",
+          "text": "8. Mount Double Robe Hooks Directly Outside the Shower"
+        },
+        {
+          "level": "h2",
+          "text": "9. Place Under-Sink Pull-Out Wire Baskets"
+        },
+        {
+          "level": "h2",
+          "text": "10. Mount Swing-Arm Towel Bars Behind the Vanity"
+        },
+        {
+          "level": "h2",
+          "text": "11. Hang Hanging Wire Wire Storage Bins"
+        },
+        {
+          "level": "h2",
+          "text": "12. Install a Glass Wall Shelf Over the Faucet"
+        },
+        {
+          "level": "h2",
+          "text": "13. Use Layered Canvas Canvas Tote Bags on Hooks"
+        },
+        {
+          "level": "h2",
+          "text": "14. Repurpose a Vintage Wooden Crate on Its Side"
+        },
+        {
+          "level": "h2",
+          "text": "15. Install Under-Shelf Hanging Wire Racks"
+        }
+      ],
+      "word_count": 920,
+      "lexical_diversity": 0.579,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 15,
+        "delivered_count": 15,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 15,
+          "numbered_headings_count": 15,
+          "substantive_headings_count": 15,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)",
+        "elevate your (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 82,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título inicia com prefixo artificial ('Stop Overcomplicating')."
+        },
+        {
+          "code": "GENERIC_AI_LANGUAGE",
+          "severity": "medium",
+          "detail": "Expressões genéricas típicas de IA detectadas: seamlessly (1x), elevate your (1x)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'."
+      ]
+    },
+    {
+      "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+      "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+      "tag": "kitchen",
+      "date": "2026-11-28",
+      "title_tag": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else | Homewise Living",
+      "h1": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+      "catalog_title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Reframe the Palette with High-Contrast Surfaces"
+        },
+        {
+          "level": "h2",
+          "text": "2. Upgrade Hardware and Countertop Essentials"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "3. Layer Warm and Reflective Lighting"
+        },
+        {
+          "level": "h2",
+          "text": "4. Incorporate Warm Organic Textures and Styling"
+        }
+      ],
+      "word_count": 501,
+      "lexical_diversity": 0.667,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 4,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 82,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (501 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
+      "url": "/she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
+      "tag": "home-organization",
+      "date": "2026-11-22",
+      "title_tag": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt | Homewise Living",
+      "h1": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
+      "catalog_title": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. The Floating Architectural Shelf"
+        },
+        {
+          "level": "h2",
+          "text": "2. The Deep-Sill Window Niche"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "3. Recessed Wall Cavities & Nooks"
+        },
+        {
+          "level": "h2",
+          "text": "4. Mounted Picture Ledges & Hook Systems"
+        },
+        {
+          "level": "h2",
+          "text": "5. Floating Drop-Down Desks"
+        }
+      ],
+      "word_count": 484,
+      "lexical_diversity": 0.658,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 5,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 5,
+          "numbered_headings_count": 5,
+          "substantive_headings_count": 5,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 82,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (484 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+      "url": "/she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+      "tag": "decor",
+      "date": "2026-11-16",
+      "title_tag": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy | Homewise Living",
+      "h1": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
+      "catalog_title": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Upgrade the Lighting Architecture"
+        },
+        {
+          "level": "h2",
+          "text": "2. Tactile Material Zoning & Styling"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "3. Smart Storage & Hidden Utility"
+        },
+        {
+          "level": "h2",
+          "text": "4. Greenery and Scent Curation"
+        }
+      ],
+      "word_count": 473,
+      "lexical_diversity": 0.764,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 4,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 82,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        },
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (473 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+      "url": "/7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+      "tag": "decor",
+      "date": "2026-11-17",
+      "title_tag": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover | Homewise Living",
+      "h1": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+      "catalog_title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Harmonize the Palette with Warm Organic Neutrals"
+        },
+        {
+          "level": "h2",
+          "text": "2. Upgrade Metals to Matte Black or Unlacquered Brass"
+        },
+        {
+          "level": "h2",
+          "text": "3. Solve the Retro Storage Deficit"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "4. Incorporate Tactile Natural Textures"
+        },
+        {
+          "level": "h2",
+          "text": "5. Rebalance Lighting Color Temperatures"
+        },
+        {
+          "level": "h2",
+          "text": "6. Introduce Sculptural Greenery"
+        },
+        {
+          "level": "h2",
+          "text": "7. Maintain Clean Geometric Lines"
+        }
+      ],
+      "word_count": 861,
+      "lexical_diversity": 0.69,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 7,
+        "delivered_count": 7,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 7,
+          "numbered_headings_count": 7,
+          "substantive_headings_count": 7,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 90,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título '7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover' para um formato evergreen, claro e orientado ao leitor dos EUA."
+      ]
+    },
+    {
+      "slug": "my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "url": "/my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "tag": "decor",
+      "date": "2026-11-19",
+      "title_tag": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack | Homewise Living",
+      "h1": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "catalog_title": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The $15 Drapery Transformation: Weights & Hooks"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Train Your Drapes for Architectural Folds"
+        },
+        {
+          "level": "h2",
+          "text": "Selecting Budget Fabrics That Fake the Custom Look"
+        }
+      ],
+      "word_count": 676,
+      "lexical_diversity": 0.635,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 90,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack' para um formato evergreen, claro e orientado ao leitor dos EUA."
+      ]
+    },
+    {
+      "slug": "our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
+      "url": "/our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
+      "tag": "decor",
+      "date": "2026-11-14",
+      "title_tag": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter | Homewise Living",
+      "h1": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
+      "catalog_title": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Strategic Spatial Zoning and Material Selection"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Integrating Functional Organization and Warm Textures"
+        },
+        {
+          "level": "h2",
+          "text": "Layering and Maintenance Techniques for Winter Warmth"
+        }
+      ],
+      "word_count": 614,
+      "lexical_diversity": 0.723,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "elevate your (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 90,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título promocional sazonal efêmero que perde relevância fora da data."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter' para um formato evergreen, claro e orientado ao leitor dos EUA."
+      ]
+    },
+    {
+      "slug": "5-items-designers-say-add-instant-polish-living-room",
+      "url": "/5-items-designers-say-add-instant-polish-living-room",
+      "tag": "decor",
+      "date": "2026-11-21",
+      "title_tag": "5 Items Designers Say Add Instant Polish to Any Living Room | Homewise Living",
+      "h1": "5 Items Designers Say Add Instant Polish to Any Living Room",
+      "catalog_title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Tactile Textiles and Layered Throw Covers"
+        },
+        {
+          "level": "h2",
+          "text": "2. Sculptural Table Lighting"
+        },
+        {
+          "level": "h2",
+          "text": "3. Oversized Statement Vessels and Greenery"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "4. Structured Coffee Table Trays"
+        },
+        {
+          "level": "h2",
+          "text": "5. Substantial Framed Art with Wide Mats"
+        }
+      ],
+      "word_count": 480,
+      "lexical_diversity": 0.765,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 5,
+        "delivered_count": 5,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 5,
+          "numbered_headings_count": 5,
+          "substantive_headings_count": 5,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (480 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+      "url": "/5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+      "tag": "home-organization",
+      "date": "2026-12-03",
+      "title_tag": "5 Pro Tricks To Make Your Laundry Room 100X More Functional | Homewise Living",
+      "h1": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
+      "catalog_title": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Establish Work Zones for Sorting and Folding"
+        },
+        {
+          "level": "h2",
+          "text": "2. Maximize Vertical Storage Up to the Ceiling"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "3. Decant and Streamline Laundry Supplies"
+        },
+        {
+          "level": "h2",
+          "text": "4. Incorporate Task Lighting and Ergonomic Hardware"
+        },
+        {
+          "level": "h2",
+          "text": "5. Add Warmth with Natural Textures and Greenery"
+        }
+      ],
+      "word_count": 556,
+      "lexical_diversity": 0.734,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 5,
+        "delivered_count": 5,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 5,
+          "numbered_headings_count": 5,
+          "substantive_headings_count": 5,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (556 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+      "url": "/a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+      "tag": "decor",
+      "date": "2026-12-02",
+      "title_tag": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment | Homewise Living",
+      "h1": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+      "catalog_title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Understanding the Aesthetic Triad: Cottagecore, Antiques, and Dopamine Decor"
+        },
+        {
+          "level": "h2",
+          "text": "Spatial Zoning for Vintage-Rich Rental Spaces"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Elevate Soft Furnishings Without Modification"
+        },
+        {
+          "level": "h2",
+          "text": "Balancing Lighting and Antique Finishes"
+        }
+      ],
+      "word_count": 556,
+      "lexical_diversity": 0.675,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [
+        "cottagecore antiques and dopamine",
+        "antiques and dopamine decor"
+      ],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (556 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
+      "url": "/anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
+      "tag": "decor",
+      "date": "2026-11-27",
+      "title_tag": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again | Homewise Living",
+      "h1": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
+      "catalog_title": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Anchor Your Holiday Design in Natural Elements"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "2. Layer Warm Ambient Lighting"
+        },
+        {
+          "level": "h2",
+          "text": "3. Curate a Tactile and Intentional Tree"
+        },
+        {
+          "level": "h2",
+          "text": "4. Extend Holiday Magic to Small Corners"
+        }
+      ],
+      "word_count": 593,
+      "lexical_diversity": 0.667,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 4,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (593 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "match-this-one-detail-to-make-open-concept-homes-flow-better",
+      "url": "/match-this-one-detail-to-make-open-concept-homes-flow-better",
+      "tag": "home-organization",
+      "date": "2026-11-26",
+      "title_tag": "Match This One Detail To Make Open-Concept Homes Flow Better | Homewise Living",
+      "h1": "Match This One Detail To Make Open-Concept Homes Flow Better",
+      "catalog_title": "Match This One Detail To Make Open-Concept Homes Flow Better",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Why Frame Consistency Unifies Open Floor Plans"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Selecting Materials for Modern Organic Flow"
+        },
+        {
+          "level": "h2",
+          "text": "Creating Zoned Sightlines Step-by-Step"
+        }
+      ],
+      "word_count": 596,
+      "lexical_diversity": 0.633,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 4
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (596 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+      "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
+      "tag": "decor",
+      "date": "2026-11-18",
+      "title_tag": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom | Homewise Living",
+      "h1": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "catalog_title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Architecture of an Immersive Bathroom Mural"
+        },
+        {
+          "level": "h2",
+          "text": "Preparing Rental Walls for Long-Lasting Adhesion"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Layering Textures and Accessories for a Cohesive Look"
+        }
+      ],
+      "word_count": 588,
+      "lexical_diversity": 0.744,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (588 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "space-saving-beginner-gardening-ideas",
+      "url": "/space-saving-beginner-gardening-ideas",
+      "tag": "garden",
+      "date": "2026-12-08",
+      "title_tag": "5 Space-Saving Beginner Gardening Ideas for Small Spaces | Homewise Living",
+      "h1": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+      "catalog_title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "1. Maximize Vertical Footprints with Railing and Wall Planters"
+        },
+        {
+          "level": "h2",
+          "text": "2. Select High-Yield, Easy-to-Grow Plant Varieties"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "3. Use Self-Watering Systems to Regulate Moisture"
+        },
+        {
+          "level": "h2",
+          "text": "4. Group Plants by Microclimate and Sun Exposure"
+        },
+        {
+          "level": "h2",
+          "text": "5. Implement Soil Quality and Drainage Best Practices"
+        }
+      ],
+      "word_count": 559,
+      "lexical_diversity": 0.769,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": true,
+        "promised_count": 5,
+        "delivered_count": 5,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 5,
+          "numbered_headings_count": 5,
+          "substantive_headings_count": 5,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (559 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
+      "url": "/this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
+      "tag": "kitchen",
+      "date": "2026-11-24",
+      "title_tag": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground | Homewise Living",
+      "h1": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
+      "catalog_title": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "Blending Studio Aesthetics with Functional Everyday Living"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Zoning Workspaces and Creative Havens"
+        },
+        {
+          "level": "h2",
+          "text": "Styling Textures: Wood, Clay, and Steel"
+        }
+      ],
+      "word_count": 494,
+      "lexical_diversity": 0.649,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (494 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "why-this-dark-blue-modular-sectional-fits-any-home",
+      "url": "/why-this-dark-blue-modular-sectional-fits-any-home",
+      "tag": "decor",
+      "date": "2026-11-30",
+      "title_tag": "Why This Dark Blue Modular Sectional Fits Any Home | Homewise Living",
+      "h1": "Why This Dark Blue Modular Sectional Fits Any Home",
+      "catalog_title": "Why This Dark Blue Modular Sectional Fits Any Home",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Functional Logic of Modular Seating"
+        },
+        {
+          "level": "h2",
+          "text": "Balancing Deep Navy Tones with Modern Organic Accents"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Family-Friendly Durability Meets Thoughtful Styling"
+        }
+      ],
+      "word_count": 467,
+      "lexical_diversity": 0.768,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [
+        "seamlessly (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (467 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+      "url": "/why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+      "tag": "decor",
+      "date": "2026-11-15",
+      "title_tag": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It | Homewise Living",
+      "h1": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
+      "catalog_title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Elements of Victorian Festive Style"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Balancing Vintage Opulence with Modern Minimalism"
+        },
+        {
+          "level": "h2",
+          "text": "Curating a Victorian-Inspired Color & Texture Palette"
+        },
+        {
+          "level": "h2",
+          "text": "Step-by-Step Table Styling Breakdown"
+        }
+      ],
+      "word_count": 486,
+      "lexical_diversity": 0.694,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 4,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 4,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 4,
+          "ordered_list_items_count": 4,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (486 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+      ]
+    },
+    {
+      "slug": "controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
+      "url": "/controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
+      "tag": "decor",
+      "date": "2026-12-06",
+      "title_tag": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat | Homewise Living",
+      "h1": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
+      "catalog_title": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Power of Architectural Contrast in Guest Spaces"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Layering Textures for Modern Organic Comfort"
+        },
+        {
+          "level": "h2",
+          "text": "Integrating Functional Lighting and Smart Storage"
+        }
+      ],
+      "word_count": 609,
+      "lexical_diversity": 0.699,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 100,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [],
+      "recommendations": []
+    },
+    {
+      "slug": "one-question-designers-ask-before-buying-new-furniture",
+      "url": "/one-question-designers-ask-before-buying-new-furniture",
+      "tag": "home-organization",
+      "date": "2026-11-13",
+      "title_tag": "This Is The One Question Designers Ask Before Buying New Furniture | Homewise Living",
+      "h1": "This Is The One Question Designers Ask Before Buying New Furniture",
+      "catalog_title": "This Is The One Question Designers Ask Before Buying New Furniture",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Core Question: How Does This Piece Earn Its Square Footage?"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Evaluating Spatial Flow and Proportion"
+        },
+        {
+          "level": "h2",
+          "text": "Integrating Aesthetics with Daily Utility"
+        }
+      ],
+      "word_count": 711,
+      "lexical_diversity": 0.681,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 3
+        }
+      },
+      "ai_cliches_found": [
+        "elevate your (1x)"
+      ],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 100,
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [],
+      "recommendations": []
+    }
+  ]
+}

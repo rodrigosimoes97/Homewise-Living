@@ -1,0 +1,32 @@
+{
+  "status": "unavailable",
+  "reason": "credentials_not_configured",
+  "site_url": "https://homewise-living.pages.dev/",
+  "date_range": {
+    "start_date": "2026-11-10",
+    "end_date": "2026-12-07"
+  },
+  "generated_at": "2026-12-09T19:50:47.367064+00:00",
+  "pages": [],
+  "queries": [],
+  "countries": [],
+  "devices": [],
+  "insights": {
+    "high_impression_low_ctr_articles": [],
+    "ranking_improvement_opportunities": [],
+    "visibility_losing_articles": [],
+    "commercial_intent_pages": [],
+    "traffic_generating_keywords": []
+  },
+  "summary": {
+    "total_pages": 0,
+    "total_queries": 0,
+    "total_clicks": 0,
+    "total_impressions": 0,
+    "high_impression_low_ctr_count": 0,
+    "ranking_opportunities_count": 0,
+    "visibility_losing_count": 0,
+    "commercial_intent_pages_count": 0,
+    "traffic_keywords_count": 0
+  }
+}
