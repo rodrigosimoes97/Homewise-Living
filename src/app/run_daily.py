@@ -11,7 +11,14 @@ from pathlib import Path
 from typing import Any
 
 from .config import load_settings
-from .content import generate_article, normalize_tag, validate_article_quality
+from .content import (
+    generate_article,
+    normalize_tag,
+    rewrite_article_targeted,
+    validate_article_quality,
+)
+from .editorial_audit import record_pipeline_audit_decision
+from .editorial_brief import build_editorial_brief, validate_editorial_brief
 from .gemini_client import GeminiClient
 from .images import create_pinterest_image, fetch_gallery_images, fetch_hero_image
 from .pinterest_api import create_pin
@@ -19,6 +26,10 @@ from .pinterest_drafts import write_draft_pack, PINTEREST_BEST_HOURS_US
 from .site import publish_post
 from .state import load_state, save_state
 from .titles import _local_title_hint
+from .title_content_audit import (
+    audit_title_content_consistency,
+    validate_factual_and_safety,
+)
 from .topics import pick_topic, Topic, PRIORITY_TAGS
 from .duplicate_checker import DuplicateChecker
 from .trend_research import (
@@ -27,12 +38,13 @@ from .trend_research import (
     get_trending_topics,
     is_intent_satisfied_by_existing,
 )
-from .internal_links import get_related_internal_links
+from .internal_links import detect_keyword_cannibalization, get_related_internal_links
 from .product_catalog import pick_verified_offer
 from .pinterest_performance import PinterestPerformanceTracker
 from .pinterest_seo import generate_pinterest_seo, generate_triple_pins
 
 LOG = logging.getLogger(__name__)
+MAX_REWRITE_ATTEMPTS = 2
 
 
 def _setup_logging(repo_root: Path) -> None:
@@ -68,6 +80,142 @@ def _log_to_file(repo_root: Path, filename: str, message: str) -> None:
 def _validate_quality(post: dict[str, Any], topic_name: str) -> tuple[bool, str]:
     """Executa a validação editorial e científica avançada do artigo."""
     return validate_article_quality(post, topic_name)
+
+
+def generate_and_validate_article_slot(
+    client: GeminiClient,
+    topic: Topic,
+    title_hint: str,
+    mode: str,
+    offer: dict[str, Any] | None,
+    editorial_brief: dict[str, Any],
+    checker: Any,
+    audit_report_path: Path | None = None,
+    use_semantic_audit: bool = True,
+) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str]:
+    """
+    Executa geração guiada pelo Editorial Brief, auditoria título-conteúdo,
+    validação factual/segurança, validação SEO/JSON e no máximo 2 reescritas direcionadas.
+    Retorna (post_aprovado_ou_None, ultimo_audit_result, motivo_rejeicao).
+    """
+    candidate = generate_article(
+        client,
+        topic,
+        title_hint,
+        mode,
+        offer,
+        editorial_brief=editorial_brief,
+        validate_strict=False,
+    )
+    candidate["tag"] = normalize_tag(candidate.get("tag", "")) or normalize_tag(topic.tag) or "home-organization"
+
+    audit_client = client if use_semantic_audit else None
+    rewrite_attempts = 0
+    last_audit: dict[str, Any] | None = None
+
+    while True:
+        is_valid, quality_msg = _validate_quality(candidate, topic.name)
+        factual = validate_factual_and_safety(candidate, mode=mode, verified_offer=offer)
+        audit = audit_title_content_consistency(
+            post=candidate,
+            brief=editorial_brief,
+            client=audit_client,
+            mode=mode,
+            verified_offer=offer,
+        )
+        last_audit = audit
+
+        dup_status, dup_score = checker.check_similarity(
+            candidate["title"], candidate["meta_description"], candidate["html"]
+        )
+        if dup_status == "BLOCK":
+            reason = f"Artigo descartado por similaridade excessiva com post anterior (sobreposição: {dup_score:.1f}%)"
+            if audit_report_path is not None:
+                record_pipeline_audit_decision(
+                    report_path=audit_report_path,
+                    slug=str(candidate.get("slug") or ""),
+                    title=str(candidate.get("title") or ""),
+                    primary_keyword=str(editorial_brief.get("primary_keyword") or ""),
+                    search_intent=str(editorial_brief.get("search_intent") or "informational"),
+                    audit_result=audit,
+                    published=False,
+                    rewrite_attempts=rewrite_attempts,
+                    rejection_reason=reason,
+                )
+            return None, audit, reason
+
+        needs_rewrite = (
+            not is_valid
+            or not factual["passed"]
+            or audit["decision"] in {"TARGETED_REWRITE", "REJECTED"}
+            or bool(audit["critical_failures"])
+            or dup_status == "REWRITE"
+        )
+
+        if not needs_rewrite:
+            checker.add_to_index(
+                candidate["title"], candidate["slug"], candidate["meta_description"], candidate["html"]
+            )
+            if audit_report_path is not None:
+                record_pipeline_audit_decision(
+                    report_path=audit_report_path,
+                    slug=str(candidate.get("slug") or ""),
+                    title=str(candidate.get("title") or ""),
+                    primary_keyword=str(editorial_brief.get("primary_keyword") or ""),
+                    search_intent=str(editorial_brief.get("search_intent") or "informational"),
+                    audit_result=audit,
+                    published=True,
+                    rewrite_attempts=rewrite_attempts,
+                )
+            return candidate, audit, ""
+
+        if rewrite_attempts >= MAX_REWRITE_ATTEMPTS:
+            reasons: list[str] = []
+            if not is_valid:
+                reasons.append(quality_msg)
+            if not factual["passed"]:
+                reasons.extend(factual["critical_issues"])
+            reasons.extend(audit.get("critical_failures") or [])
+            if not reasons:
+                reasons.append(
+                    f"Consistency score {audit['consistency_score']}/100 ({audit['decision']}) após {rewrite_attempts} reescritas"
+                )
+            rejection_reason = "; ".join(dict.fromkeys(reasons))
+            if audit_report_path is not None:
+                record_pipeline_audit_decision(
+                    report_path=audit_report_path,
+                    slug=str(candidate.get("slug") or ""),
+                    title=str(candidate.get("title") or ""),
+                    primary_keyword=str(editorial_brief.get("primary_keyword") or ""),
+                    search_intent=str(editorial_brief.get("search_intent") or "informational"),
+                    audit_result=audit,
+                    published=False,
+                    rewrite_attempts=rewrite_attempts,
+                    rejection_reason=rejection_reason,
+                )
+            return None, audit, rejection_reason
+
+        rewrite_attempts += 1
+        LOG.info(
+            "[TargetedRewrite %d/%d] Revisando '%s' (score=%s, decision=%s, critical=%d)",
+            rewrite_attempts,
+            MAX_REWRITE_ATTEMPTS,
+            candidate.get("title", ""),
+            audit.get("consistency_score"),
+            audit.get("decision"),
+            len(audit.get("critical_failures") or []),
+        )
+        candidate = rewrite_article_targeted(
+            client=client,
+            draft_post=candidate,
+            topic=topic,
+            mode=mode,
+            offer=offer,
+            editorial_brief=editorial_brief,
+            audit_result=audit,
+            validate_strict=False,
+        )
+        candidate["tag"] = normalize_tag(candidate.get("tag", "")) or normalize_tag(topic.tag) or "home-organization"
 
 
 def _local_fallback_topic(
@@ -339,33 +487,81 @@ def main() -> None:
             LOG.info("[%s] Nenhum produto verificado disponível para '%s'; alternando para modo 'info'.", slot_label, topic.tag)
             mode = "info"
         title_hint = _local_title_hint(topic)
+        audit_report_path = settings.repo_root / "generated" / "reports" / "editorial_audit.json"
 
         try:
+            # 1. Gera Editorial Brief antes de escrever o artigo
+            editorial_brief = build_editorial_brief(
+                topic=topic,
+                title_hint=title_hint,
+                mode=mode,
+                offer=offer,
+                repo_root=settings.repo_root,
+                existing_posts=existing_posts,
+                client=client,
+            )
+
+            # 2. Decide ação editorial (CREATE / UPDATE / SKIP) e verifica canibalização
+            action_info = editorial_brief.get("editorial_action") or {"action": "CREATE", "reason": ""}
+            cannibalization = detect_keyword_cannibalization(
+                title=editorial_brief.get("title", title_hint),
+                primary_keyword=editorial_brief.get("primary_keyword", topic.name),
+                search_intent=editorial_brief.get("search_intent", "informational"),
+                tag=topic.tag,
+                existing_posts=existing_posts,
+            )
+            if action_info.get("action") in {"SKIP", "UPDATE"} or cannibalization["has_cannibalization"]:
+                skip_reason = (
+                    action_info.get("reason")
+                    or f"Possível canibalização de palavra-chave com '{cannibalization['conflicting_articles'][0]['slug']}'"
+                )
+                LOG.info("[%s] Ação editorial=%s (%s)", slot_label, action_info.get("action", "SKIP"), skip_reason)
+                daily_topics.add(topic.slug)
+                failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": skip_reason})
+                continue
+
+            # 3. Valida título e outline do Editorial Brief antes da geração completa
+            brief_valid, brief_issues = validate_editorial_brief(editorial_brief)
+            if not brief_valid:
+                # Fallback determinístico seguro sem métricas fabricadas
+                editorial_brief = build_editorial_brief(
+                    topic=topic,
+                    title_hint=title_hint,
+                    mode=mode,
+                    offer=offer,
+                    repo_root=settings.repo_root,
+                    existing_posts=existing_posts,
+                    client=None,
+                )
+                brief_valid, brief_issues = validate_editorial_brief(editorial_brief)
+                if not brief_valid:
+                    reason = f"Editorial Brief inválido: {'; '.join(brief_issues)}"
+                    LOG.warning("[%s] %s", slot_label, reason)
+                    failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": reason})
+                    continue
+
             post: dict[str, Any] | None = None
             try:
-                candidate = generate_article(client, topic, title_hint, mode, offer)
-                candidate["tag"] = normalize_tag(candidate.get("tag", "")) or normalize_tag(topic.tag) or "home-organization"
-
-                is_valid, quality_msg = _validate_quality(candidate, topic.name)
-                if not is_valid:
-                    LOG.warning("[%s] Qualidade insuficiente: %s", slot_label, quality_msg)
-                    failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": quality_msg})
-                else:
-                    status, score = checker.check_similarity(
-                        candidate["title"], candidate["meta_description"], candidate["html"]
-                    )
-                    if status == "BLOCK":
-                        reason = f"Artigo descartado por similaridade excessiva com post anterior (sobreposição: {score:.1f}%)"
+                post, audit_res, rejection_reason = generate_and_validate_article_slot(
+                    client=client,
+                    topic=topic,
+                    title_hint=title_hint,
+                    mode=mode,
+                    offer=offer,
+                    editorial_brief=editorial_brief,
+                    checker=checker,
+                    audit_report_path=audit_report_path,
+                    use_semantic_audit=True,
+                )
+                if not post:
+                    if "similaridade excessiva" in rejection_reason.lower():
                         _log_to_file(
                             settings.repo_root,
                             "duplicate_blocked.log",
-                            f"BLOCKED: {candidate['title']} (score: {score})",
+                            f"BLOCKED: {editorial_brief.get('title', topic.name)} ({rejection_reason})",
                         )
-                        LOG.warning("[%s] %s", slot_label, reason)
-                        failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": reason})
-                    else:
-                        post = candidate
-                        checker.add_to_index(post["title"], post["slug"], post["meta_description"], post["html"])
+                    LOG.warning("[%s] Artigo rejeitado na auditoria editorial: %s", slot_label, rejection_reason)
+                    failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": rejection_reason})
 
             except ValueError as exc:
                 reason = f"Erro no retorno estruturado do Gemini: {exc}"
@@ -384,12 +580,21 @@ def main() -> None:
                 LOG.warning("[%s] Tentativa descartada sem publicação.", slot_label)
                 continue
 
-            # ── Internal linking ──────────────────────────────────────────────
-            related_for_links = get_related_internal_links(post["html"], existing_posts, post["slug"])
+            # ── Internal linking contextual ───────────────────────────────────
+            related_for_links = get_related_internal_links(
+                post_content=post["html"],
+                all_posts=existing_posts,
+                current_slug=post["slug"],
+                limit=3,
+                current_tag=post["tag"],
+                current_title=post["title"],
+                primary_keyword=str(editorial_brief.get("primary_keyword") or ""),
+                search_intent=str(editorial_brief.get("search_intent") or ""),
+            )
             if related_for_links:
                 links_html = "<h3>Recommended Reading</h3><ul>"
                 for rel in related_for_links:
-                    links_html += f"<li><a href='{rel['url']}'>{rel['title']}</a></li>"
+                    links_html += f"<li><a href='/{str(rel['url']).lstrip('/')}'>{rel['title']}</a></li>"
                 links_html += "</ul>"
                 post["html"] += links_html
 
@@ -404,6 +609,7 @@ def main() -> None:
                 topic=topic,
                 article_data=post,
                 performance_tracker=tracker,
+                editorial_brief=editorial_brief,
             )
 
             # Hero pública: .jpeg

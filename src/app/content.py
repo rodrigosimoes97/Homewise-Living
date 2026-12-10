@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import urllib.parse
 from typing import Any
 
+from .editorial_brief import build_editorial_brief
 from .gemini_client import GeminiClient
 from .topics import Topic
 
@@ -21,7 +23,7 @@ ALLOWED_TAGS = {
 # Prompt único: gera título + artigo completo em 1 chamada Gemini
 # ──────────────────────────────────────────────────────────────────────────────
 CONTENT_PROMPT = """\
-Write a high-quality, inspiring, and deeply practical home and lifestyle article for a discerning US audience.
+Write a high-quality, inspiring, and deeply practical home and lifestyle article for a discerning US audience that strictly follows the Editorial Brief below.
 Return a strict JSON object only (no markdown, no code fences) with EXACTLY these keys:
 title, slug, meta_description, html, image_query, gallery_queries, pin_title, pin_description, pin_keywords, alt_text, tag, faq, pin_educational, pin_problem_solution, pin_seo_search
 
@@ -31,31 +33,73 @@ CRITICAL JSON RULES (read carefully before generating):
 - The entire response must be a single valid JSON object.
 - Do NOT wrap in ```json or any markdown.
 
-EDITORIAL & LIFESTYLE INTEGRITY RULES:
-- Write in warm, authoritative, highly useful, and engaging US lifestyle and home journalism English.
-- Target US homeowners, apartment dwellers, and organizers seeking realistic, sustainable, aesthetic, and functional home solutions.
-- Emphasize the "Modern Organic Living" philosophy: clean aesthetics, functional storage, cozy textures, natural materials, and smart everyday habits.
-- ACTIONABLE & HIGHLY USEFUL CONTENT:
-  - Do NOT provide vague or generic platitudes like "keep things clean" or "organize your room".
-  - Explain the spatial, functional, and organizational logic in clear, accessible terms.
-  - Provide specific, daily or weekend actionable steps: dimensions, spatial zoning, decluttering workflows, lighting techniques, plant care tips, or material choices.
-- DO NOT invent fictitious personal anecdotes, fake first-person stories, or unverified claims.
-  Do NOT use fabricated "I," "me," "my personal struggle" personas. Write with an inspiring,
-  objective, and empathetic voice focusing on the reader ("you").
-- Minimum 600 words in the html body across multiple comprehensive sections. Ensure generous, thorough, in-depth coverage of the topic without cutting off. Avoid superficial AI filler.
-
-SEO & CONTENT STRUCTURE:
-- Include {topic_name} naturally in: title, first paragraph, headings, and meta_description.
-- Provide a clear, actionable angle: {angle}.
-- NUMERICAL PROMISE INTEGRITY: If your title includes a specific count (e.g. "7 Ways", "10 Ideas", "12 Tips"), the HTML body MUST contain ALL of those distinct numbered items as separate sections or list items. Otherwise, avoid putting a large count in the title.
-
-Input:
+EDITORIAL BRIEF (MUST GUIDE THE ENTIRE ARTICLE):
 - topic_name: {topic_name}
+- primary_keyword: {primary_keyword}
+- secondary_keywords: {secondary_keywords}
+- search_intent: {search_intent}
+- article_type: {article_type}
+- target_audience: {target_audience}
+- reader_problem: {reader_problem}
+- promised_outcome: {promised_outcome}
+- planned_title: {planned_title}
+- title_promise: {title_promise}
+- must_cover: {must_cover}
+- must_avoid: {must_avoid}
+- related_questions: {related_questions}
+- article_outline: {article_outline}
+- suggested_word_range: {suggested_word_range}
 - angle: {angle}
-- title_hint: {title_hint}
 - mode: {mode}
 - offer_name: {offer_name}
 - offer_link: {offer_link}
+
+MANDATORY EDITORIAL RULES:
+1. PRIMARY OBJECTIVE:
+   - The article MUST deliver 100% of what its title promises.
+   - Maintain strict alignment between primary_keyword, search_intent, title, introduction, H2/H3 headings, body, practical recommendations, FAQ, conclusion, meta_description, and Pinterest metadata.
+   - Never write generic lifestyle filler that could belong to an unrelated topic.
+   - Write in warm, authoritative, practical US English ("Modern Organic Living" philosophy: clean aesthetics, functional storage, cozy textures, natural materials, and smart everyday habits).
+   - Focus on the reader ("you"). Do NOT invent fictitious personal anecdotes or fake first-person stories ("I", "my personal struggle").
+
+2. INTRODUCTION:
+   - Address the main search intent immediately in the opening paragraph.
+   - Mention the primary topic and primary_keyword naturally.
+   - Establish the reader's problem and state clearly what the article helps the reader accomplish.
+   - Avoid generic fluff openings.
+
+3. HEADINGS:
+   - Every H2 and H3 must directly support the main topic and accurately describe its section.
+   - Avoid generic headings like "Introduction", "Tips", "Overview", or "Conclusion".
+   - Avoid unnecessary or off-topic sections.
+
+4. CONTENT DEPTH, SPECIFICITY & LENGTH:
+   - Follow the suggested_word_range guideline ({suggested_word_range}), prioritizing completeness and practical usefulness over padding (minimum technical floor: 600 words).
+   - For every recommendation, explain WHY it works AND HOW to implement it.
+   - Include realistic materials, dimensions/clearances, and tools when appropriate.
+   - Explain practical limitations, trade-offs, and alternatives for different budgets and space constraints (e.g., small spaces, renters vs homeowners).
+   - Use short paragraphs, clear H2/H3 hierarchy, and lists when they improve readability.
+   - Avoid keyword stuffing, repetitive paragraphs, and repeating the same advice in multiple sections.
+
+5. NUMERICAL PROMISES:
+   - If the title includes a specific count (e.g., "7 Ideas", "5 Steps", "10 Ways"), you MUST deliver ALL of those distinct, genuinely useful items as clearly numbered H2/H3 sections or list items.
+
+6. CONCLUSION:
+   - Reinforce the original objective from the title and summarize practical next steps without introducing unrelated subjects.
+
+7. FAQ:
+   - For "faq": array of 3-5 objects [{{"question":"...","answer":"..."}}].
+   - Questions must complement the primary search intent (informed by related_questions) without repeating entire body sections verbatim.
+
+8. FACTUAL ACCURACY & HOUSEHOLD SAFETY:
+   - NEVER invent expert quotations, named professionals, research studies, statistics, percentages, product specs, prices, review counts, ratings, or fake external article URLs.
+   - NEVER present an invented quote as an expert statement; use an original editorial insight inside <blockquote>...</blockquote>.
+   - NEVER recommend unsafe household practices (such as storing cleaning chemicals in food/beverage containers, mixing bleach with ammonia/vinegar, or claiming toxic plants are pet-safe).
+   - Consider children, pets, ventilation, manufacturer instructions, electrical safety, and material compatibility where relevant, and qualify uncertain claims.
+
+9. AFFILIATE CONTENT INTEGRITY:
+   - If mode=offer: recommend ONLY the verified product '{offer_name}' ({offer_link}), explain the reader benefit BEFORE introducing the product, keep editorial value primary, never invent specs or prices, and include the exact sentence "Disclosure: This page may contain affiliate links."
+   - If mode=info: do NOT include any affiliate links, product sales pitches, or disclosure sentences.
 
 Allowed tag values (pick one, lowercase-hyphenated):
 {allowed_tags}
@@ -63,7 +107,7 @@ Allowed tag values (pick one, lowercase-hyphenated):
 Required HTML elements inside "html" field:
 1. Dilemma & Solution Box: <div class='myth-fact'><div class='myth-header'>Common Dilemma</div><div class='myth-body'>...</div><div class='fact-header'>Practical Solution</div><div class='fact-body'>...</div></div>
 2. Actionable Step / Quick Win: <div class='quick-win'><h3>Practical Daily Action</h3><p>...</p></div>
-3. Expert Insight Quote: <blockquote>...</blockquote>
+3. Original Editorial Insight Quote (NO invented person/study): <blockquote>...</blockquote>
 4. Exactly 5 internal link placeholders:
    href="#recent-1" (anchor: related home guide)
    href="#recent-2" (anchor: practical organizing strategy)
@@ -71,26 +115,54 @@ Required HTML elements inside "html" field:
    href="#recent-4" (anchor: room styling breakdown)
    href="#recent-5" (anchor: explore more [tag] articles)
 5. Mandatory Resources Section at the end of the body:
-   <section class='scientific-sources'><h2>Helpful Resources & Guides</h2><ul><li><a href='https://www.thespruce.com/...' target='_blank' rel='noopener noreferrer'>Design & Living Guide — The Spruce</a></li><li><a href='https://www.architecturaldigest.com/...' target='_blank' rel='noopener noreferrer'>Interior Inspiration — Architectural Digest</a></li><li><a href='https://www.bhg.com/...' target='_blank' rel='noopener noreferrer'>Home & Garden Advice — Better Homes & Gardens</a></li></ul></section>
-   (Include 2-4 references to reputable home, gardening, and living authorities such as The Spruce, Architectural Digest, Better Homes & Gardens, Bob Vila, HGTV, or Good Housekeeping, each with a clickable <a href='...'> link).
-6. If mode=offer: ethical recommendation + exact sentence "Disclosure: This page may contain affiliate links."
-7. If mode=info: do NOT include affiliate links.
+   <section class='scientific-sources'><h2>Helpful Resources & Guides</h2><ul><li><a href='https://www.thespruce.com/search?q=...' target='_blank' rel='noopener noreferrer'>The Spruce — Practical Home Guide</a></li><li><a href='https://www.architecturaldigest.com/search?q=...' target='_blank' rel='noopener noreferrer'>Architectural Digest — Interior Design Inspiration</a></li><li><a href='https://www.bhg.com/search?q=...' target='_blank' rel='noopener noreferrer'>Better Homes & Gardens — Living & Organization</a></li></ul></section>
+   (Include 2-4 references to reputable authorities such as The Spruce, Architectural Digest, Better Homes & Gardens, Bob Vila, HGTV, or Good Housekeeping using specific topic/search URLs — NEVER generic bare homepage URLs).
 
-For "faq": array of 3-5 objects [{{"question":"...","answer":"..."}}]. Helpful, concise answers.
-For "title": clear, high-CTR, accurate SEO title (40–70 chars) based on title_hint. Avoid first-person ("I", "my"), celebrity gossip, and awkward prefixes like "Stop Overcomplicating".
-For "slug": URL-friendly version of the title (lowercase, hyphens, max 80 chars, no extension).
-For "meta_description": 140–160 chars, compelling, keyword-rich and actionable.
-For "image_query": 3–5 word natural Pexels search query for the main hero photo (e.g. "modern cozy kitchen storage", "minimalist living room interior").
-For "gallery_queries": array of 3 distinct 3–5 word Pexels search queries showing complementary room angles, styling details, or materials related to the article (e.g. ["minimalist wooden shelving detail", "warm linen sofa texture", "bright organized entryway bench"]).
-For "pin_title": 40–70 chars, benefit-driven and save-worthy for US Pinterest searchers (prefer clear numbers, checklists, room names, or "How to" outcomes).
-For "pin_description": 150–250 chars. Engaging, natural US English highlighting aesthetic and practical benefits, weaving in 2-3 high-intent search phrases with a clear save CTA (e.g. "Save this checklist for your weekend refresh!", "Save this pin for easy small-space ideas!").
-For "pin_keywords": 4–6 clean US Pinterest search phrases (2–4 words each, comma-separated, e.g. "small bathroom storage, towel rack ideas, home organization tips"). Avoid filler verbs like "overcomplicating" or "struggling".
-For "alt_text": accurate, descriptive image alt text (10–20 words).
+Metadata & Pinterest SEO rules (all Pinterest titles/descriptions must strictly match the article's real topic and delivered items — NEVER promise items absent from the article):
+- "title": clear, high-CTR, accurate SEO title (40–70 chars) aligned with planned_title. Avoid first-person ("I", "my"), celebrity gossip, and prefixes like "Stop Overcomplicating".
+- "slug": URL-friendly version of the title (lowercase, hyphens, max 80 chars, no extension).
+- "meta_description": 140–160 chars, compelling, aligned with primary_keyword and search_intent.
+- "image_query": 3–5 word natural Pexels search query for the main hero photo.
+- "gallery_queries": array of 3 distinct 3–5 word Pexels search queries showing complementary room angles, styling details, or materials related to the article.
+- "pin_title": 40–70 chars, benefit-driven for US Pinterest searchers.
+- "pin_description": 150–250 chars, natural US English with clear save CTA.
+- "pin_keywords": 4–6 clean US Pinterest search phrases (2–4 words each, comma-separated).
+- "alt_text": accurate, descriptive image alt text (10–20 words).
+- "pin_educational": {{"pin_title": "40-70 chars step-by-step/how-to learning angle", "pin_description": "140-260 chars practical learning steps", "pin_keywords": "4-6 search phrases"}}
+- "pin_problem_solution": {{"pin_title": "40-70 chars specific reader problem & realistic fix", "pin_description": "140-260 chars addressing pain point and solution", "pin_keywords": "4-6 search phrases"}}
+- "pin_seo_search": {{"pin_title": "40-70 chars natural Pinterest search phrases & topic relevance", "pin_description": "140-260 chars rich in search queries with save CTA", "pin_keywords": "4-6 search phrases"}}
+"""
 
-Pinterest Angle Variations (Provide 3 distinct angles for Pinterest pins):
-- "pin_educational": {{"pin_title": "40-70 chars focused on guide/how-to/step-by-step", "pin_description": "140-260 chars explaining practical benefits and clear action", "pin_keywords": "4-6 search phrases"}}
-- "pin_problem_solution": {{"pin_title": "40-70 chars focused on clutter/layout fix/clever hack", "pin_description": "140-260 chars addressing pain point and practical fix", "pin_keywords": "4-6 search phrases"}}
-- "pin_seo_search": {{"pin_title": "40-70 chars capturing high-volume Pinterest search intent/ideas/list", "pin_description": "140-260 chars rich in search queries with strong save CTA", "pin_keywords": "4-6 search phrases"}}
+TARGETED_REWRITE_PROMPT = """\
+You are revising an existing Homewise Living article draft to fix specific editorial and title-to-content consistency audit issues.
+Return a strict JSON object only (no markdown, no code fences) with EXACTLY these 15 keys:
+title, slug, meta_description, html, image_query, gallery_queries, pin_title, pin_description, pin_keywords, alt_text, tag, faq, pin_educational, pin_problem_solution, pin_seo_search
+
+CRITICAL ISSUES TO FIX (do not ignore any of these):
+{issues_list}
+
+SUGGESTED CORRECTIONS:
+{corrections_list}
+
+EDITORIAL BRIEF TO RESPECT:
+- topic_name: {topic_name}
+- primary_keyword: {primary_keyword}
+- search_intent: {search_intent}
+- title: {title}
+- must_cover: {must_cover}
+- mode: {mode}
+- offer_name: {offer_name}
+- offer_link: {offer_link}
+
+RULES:
+- Preserve all required HTML blocks (.myth-fact, .quick-win, original insight <blockquote>, exactly 5 placeholders #recent-1..#recent-5, <section class='scientific-sources'>).
+- Keep the exact count of numbered items promised in the title.
+- Keep mode={mode} affiliate rules strictly enforced.
+- Ensure pin_educational, pin_problem_solution, and pin_seo_search accurately match the revised article.
+- NO literal newlines inside JSON string values (use \\n); escape double quotes with \\".
+
+DRAFT JSON TO REVISE:
+{draft_json}
 """
 
 
@@ -102,29 +174,13 @@ def normalize_tag(raw: str) -> str:
     return cleaned if cleaned in ALLOWED_TAGS else ""
 
 
-def generate_article(
-    client: GeminiClient,
+def _postprocess_article_payload(
+    payload: dict[str, Any],
     topic: Topic,
-    title_hint: str,
     mode: str,
-    offer: dict[str, Any] | None,
+    editorial_brief: dict[str, Any] | None = None,
+    validate_strict: bool = True,
 ) -> dict[str, Any]:
-    """
-    Gera artigo completo (incluindo título final) em uma única chamada Gemini.
-    """
-    payload = client.generate_json(
-        CONTENT_PROMPT.format(
-            topic_name=topic.name,
-            angle=topic.angle,
-            title_hint=title_hint,
-            mode=mode,
-            offer_name=(offer or {}).get("name", ""),
-            offer_link=(offer or {}).get("link", ""),
-            allowed_tags=", ".join(sorted(ALLOWED_TAGS)),
-        ),
-        max_output_tokens=4096,
-    )
-
     required = [
         "title",
         "slug",
@@ -159,7 +215,6 @@ def generate_article(
         ]
     payload["gallery_queries"] = gallery_queries[:4]
 
-    # pin_title e pin_description
     pin_title = str(payload.get("pin_title", "")).strip()
     if not (40 <= len(pin_title) <= 70):
         pin_title = _build_pin_title(payload["title"], cleaned_slug, payload.get("meta_description", ""), final_tag)
@@ -205,11 +260,129 @@ def generate_article(
 
     payload["html"] = ensure_scientific_links(payload["html"], topic.name, final_tag)
 
-    is_valid, reason = validate_article_quality(payload, topic.name)
-    if not is_valid:
-        raise ValueError(f"Artigo gerado rejeitado no controle editorial: {reason}")
+    if editorial_brief and editorial_brief.get("primary_keyword"):
+        payload["primary_keyword"] = editorial_brief["primary_keyword"]
+        payload["search_intent"] = editorial_brief.get("search_intent", "informational")
+
+    if validate_strict:
+        is_valid, reason = validate_article_quality(payload, topic.name)
+        if not is_valid:
+            raise ValueError(f"Artigo gerado rejeitado no controle editorial: {reason}")
 
     return payload
+
+
+def generate_article(
+    client: GeminiClient,
+    topic: Topic,
+    title_hint: str,
+    mode: str,
+    offer: dict[str, Any] | None,
+    editorial_brief: dict[str, Any] | None = None,
+    validate_strict: bool = True,
+) -> dict[str, Any]:
+    """
+    Gera artigo completo (incluindo título final) guiado pelo Editorial Brief.
+    Preserva assinatura retrocompatível quando editorial_brief não é passado.
+    """
+    brief = editorial_brief or build_editorial_brief(
+        topic=topic,
+        title_hint=title_hint,
+        mode=mode,
+        offer=offer,
+        client=None,
+    )
+    word_range = brief.get("suggested_word_range") or {}
+    word_range_str = f"{word_range.get('min', 700)}-{word_range.get('max', 1400)} words (target ~{word_range.get('target', 1000)})"
+    target_tokens = 6144 if int(word_range.get("max", 1400)) >= 1500 else 4800
+
+    payload = client.generate_json(
+        CONTENT_PROMPT.format(
+            topic_name=brief.get("topic_name", topic.name),
+            primary_keyword=brief.get("primary_keyword", topic.name.lower()),
+            secondary_keywords=", ".join(brief.get("secondary_keywords") or []),
+            search_intent=brief.get("search_intent", "informational"),
+            article_type=brief.get("article_type", "ideas_and_inspiration"),
+            target_audience=brief.get("target_audience", "US homeowners and renters"),
+            reader_problem=brief.get("reader_problem", ""),
+            promised_outcome=brief.get("promised_outcome", ""),
+            planned_title=brief.get("title", title_hint),
+            title_promise=json.dumps(brief.get("title_promise") or {}, ensure_ascii=False),
+            must_cover="; ".join(brief.get("must_cover") or []),
+            must_avoid="; ".join(brief.get("must_avoid") or []),
+            related_questions="; ".join(brief.get("related_questions") or []),
+            article_outline=json.dumps(brief.get("article_outline") or [], ensure_ascii=False),
+            suggested_word_range=word_range_str,
+            angle=topic.angle,
+            mode=mode,
+            offer_name=(offer or {}).get("name", ""),
+            offer_link=(offer or {}).get("link", ""),
+            allowed_tags=", ".join(sorted(ALLOWED_TAGS)),
+        ),
+        max_output_tokens=target_tokens,
+    )
+
+    return _postprocess_article_payload(
+        payload,
+        topic=topic,
+        mode=mode,
+        editorial_brief=brief,
+        validate_strict=validate_strict,
+    )
+
+
+def rewrite_article_targeted(
+    client: GeminiClient,
+    draft_post: dict[str, Any],
+    topic: Topic,
+    mode: str,
+    offer: dict[str, Any] | None,
+    editorial_brief: dict[str, Any],
+    audit_result: dict[str, Any],
+    validate_strict: bool = True,
+) -> dict[str, Any]:
+    """
+    Executa reescrita direcionada para corrigir falhas detectadas pela auditoria de consistência
+    título-conteúdo, segurança factual ou duplicidade.
+    """
+    issues_lines = list(audit_result.get("critical_failures") or []) + [
+        f"[{i.get('severity', 'medium')}] {i.get('detail', '')}"
+        for i in (audit_result.get("issues") or [])
+        if i.get("detail")
+    ]
+    corrections_lines = list(audit_result.get("suggested_corrections") or [])
+    compact_draft = {
+        k: draft_post.get(k)
+        for k in (
+            "title", "slug", "meta_description", "html", "image_query",
+            "gallery_queries", "pin_title", "pin_description", "pin_keywords",
+            "alt_text", "tag", "faq", "pin_educational", "pin_problem_solution", "pin_seo_search",
+        )
+    }
+
+    payload = client.generate_json(
+        TARGETED_REWRITE_PROMPT.format(
+            issues_list="\n".join(f"- {x}" for x in issues_lines[:12]) or "- Improve title-to-content alignment",
+            corrections_list="\n".join(f"- {x}" for x in corrections_lines[:12]) or "- Align headings, intro, and items with title promise",
+            topic_name=editorial_brief.get("topic_name", topic.name),
+            primary_keyword=editorial_brief.get("primary_keyword", topic.name.lower()),
+            search_intent=editorial_brief.get("search_intent", "informational"),
+            title=editorial_brief.get("title", draft_post.get("title", "")),
+            must_cover="; ".join(editorial_brief.get("must_cover") or []),
+            mode=mode,
+            offer_name=(offer or {}).get("name", ""),
+            offer_link=(offer or {}).get("link", ""),
+            draft_json=json.dumps(compact_draft, ensure_ascii=False)[:14000],
+        ),
+        max_output_tokens=6144,
+    )
+    return _postprocess_article_payload(
+        payload,
+        topic=topic,
+        mode=mode,
+        editorial_brief=editorial_brief,
+        validate_strict=validate_strict,
+    )
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -258,6 +431,21 @@ AUTHORITY_RESOURCE_PATTERN = re.compile(
 SCIENTIFIC_URL_PATTERN = AUTHORITY_RESOURCE_PATTERN  # Alias para compatibilidade
 
 
+def _upgrade_bare_homepage_links(html: str, encoded_topic: str) -> str:
+    """Substitui links genéricos de homepage (sem caminho/query) por URLs específicas de pesquisa no portal."""
+    def _replace_href(match: re.Match[str]) -> str:
+        quote = match.group(1)
+        url = match.group(2).rstrip("/")
+        return f"href={quote}{url}/search?q={encoded_topic}{quote}"
+
+    return re.sub(
+        r'href=([\'"])(https?://(?:www\.)?(?:thespruce\.com|architecturaldigest\.com|bhg\.com|bobvila\.com|hgtv\.com|goodhousekeeping\.com|apartmenttherapy\.com|realsimple\.com|dwell\.com|elledecor\.com|housebeautiful\.com)/?)\1',
+        _replace_href,
+        html,
+        flags=re.IGNORECASE,
+    )
+
+
 def ensure_scientific_links(html: str, topic_name: str, tag: str) -> str:
     """
     Garante que o artigo contenha links clicáveis diretos (<a href="...">)
@@ -270,13 +458,14 @@ def ensure_scientific_links(html: str, topic_name: str, tag: str) -> str:
     if not html:
         return html
 
-    existing_links = AUTHORITY_RESOURCE_PATTERN.findall(html)
-    if len(existing_links) >= 2:
-        return html
-
     clean_tag = (tag or "home-organization").replace("-", " ")
     topic_clean = re.sub(r"[^\w\s]", "", topic_name).strip()
     encoded_topic = urllib.parse.quote_plus(topic_clean or clean_tag)
+    html = _upgrade_bare_homepage_links(html, encoded_topic)
+
+    existing_links = AUTHORITY_RESOURCE_PATTERN.findall(html)
+    if len(existing_links) >= 2:
+        return html
 
     default_links = [
         f'<a href="https://www.thespruce.com/search?q={encoded_topic}" target="_blank" rel="noopener noreferrer">The Spruce — Practical Living & Home Guide for {topic_name}</a>',
@@ -403,6 +592,12 @@ def validate_article_quality(post: dict[str, Any], topic_name: str) -> tuple[boo
             f"Promessa numérica no título não cumprida: título promete {num_check['promised_count']} itens, "
             f"mas apenas {num_check['delivered_count']} foram entregues no conteúdo",
         )
+
+    # 11. Segurança doméstica (ex.: químicos em embalagens de alimentos, plantas tóxicas como pet-safe)
+    from .title_content_audit import _UNSAFE_HOUSEHOLD_PATTERNS
+    for pat, msg in _UNSAFE_HOUSEHOLD_PATTERNS:
+        if pat.search(clean_text):
+            return False, msg
 
     return True, ""
 

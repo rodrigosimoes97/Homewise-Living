@@ -474,19 +474,68 @@ def audit_article_html(
         })
         recommendations.append("Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'.")
 
+    from .title_content_audit import audit_title_content_consistency
+
+    faq_items_extracted = [
+        {"question": h.get_text(" ", strip=True), "answer": "Answered in FAQ section."}
+        for h in clean_soup.find_all(["h2", "h3"])
+        if "?" in h.get_text(" ", strip=True)
+    ]
+    primary_keyword = str((post_meta or {}).get("primary_keyword") or "").strip()
+    if not primary_keyword:
+        primary_keyword = re.sub(r"^\d+\s+", "", effective_title).strip().lower()
+        primary_keyword = " ".join(primary_keyword.split()[:5])
+
+    raw_intent = str((post_meta or {}).get("search_intent") or "").strip().lower()
+    if not raw_intent:
+        if any(w in effective_title.lower() for w in ("best ", "compare", "vs ", "buying guide", "gifts")):
+            raw_intent = "commercial_investigation"
+        else:
+            raw_intent = "informational"
+
+    consistency = audit_title_content_consistency(
+        post={
+            "slug": slug,
+            "title": effective_title,
+            "html": body_raw,
+            "faq": faq_items_extracted,
+            "primary_keyword": primary_keyword,
+        },
+        brief={
+            "topic_name": str((post_meta or {}).get("tag") or "").replace("-", " "),
+            "primary_keyword": primary_keyword,
+            "search_intent": raw_intent,
+            "title": effective_title,
+            "suggested_word_range": {"min": 600, "technical_fallback_min": 600},
+        },
+        client=None,
+    )
+
     final_score = max(0, min(100, score))
     has_high_issue = any(item["severity"] == "high" for item in issues)
-    needs_update = final_score < 75 or has_high_issue
-    priority = "high" if (final_score < 60 or has_high_issue) else ("medium" if needs_update else "low")
+    needs_update = final_score < 75 or has_high_issue or consistency["decision"] in {"TARGETED_REWRITE", "REJECTED"}
+    priority = (
+        "high"
+        if (final_score < 60 or has_high_issue or bool(consistency["critical_failures"]))
+        else ("medium" if needs_update else "low")
+    )
+
+    combined_recommendations = list(
+        dict.fromkeys(recommendations + consistency.get("suggested_corrections", []))
+    )
 
     return {
         "slug": slug,
+        "article_slug": slug,
         "url": f"/{slug}",
         "tag": str((post_meta or {}).get("tag") or "").strip(),
         "date": str((post_meta or {}).get("date") or "").strip(),
+        "article_title": effective_title,
         "title_tag": title_tag,
         "h1": h1_text,
         "catalog_title": meta_title,
+        "primary_keyword": primary_keyword,
+        "search_intent": raw_intent,
         "headings": headings,
         "word_count": word_count,
         "lexical_diversity": lexical_diversity,
@@ -496,11 +545,80 @@ def audit_article_html(
         "ai_cliches_found": ai_hits,
         "repetitive_phrases": repeated_phrases,
         "editorial_quality_score": final_score,
+        "consistency_score": consistency["consistency_score"],
+        "scoring_dimensions": {
+            "title_promise_fulfillment": consistency["title_promise_fulfillment"],
+            "search_intent_alignment": consistency["search_intent_alignment"],
+            "topical_relevance": consistency["topical_relevance"],
+            "content_completeness": consistency["content_completeness"],
+            "practical_usefulness": consistency["practical_usefulness"],
+        },
+        "critical_failures": consistency["critical_failures"],
+        "warnings": consistency["warnings"],
+        "suggested_corrections": consistency["suggested_corrections"],
+        "final_decision": consistency["decision"],
         "needs_update": needs_update,
         "update_priority": priority,
         "issues": issues,
-        "recommendations": list(dict.fromkeys(recommendations)),
+        "recommendations": combined_recommendations,
     }
+
+
+def record_pipeline_audit_decision(
+    report_path: Path,
+    slug: str,
+    title: str,
+    primary_keyword: str,
+    search_intent: str,
+    audit_result: dict[str, Any],
+    published: bool,
+    rewrite_attempts: int = 0,
+    rejection_reason: str = "",
+) -> dict[str, Any]:
+    """
+    Registra o resultado da auditoria de consistência de um artigo recém-gerado
+    (publicado ou rejeitado) em generated/reports/editorial_audit.json sem alterar artigos antigos.
+    """
+    existing: dict[str, Any] = {}
+    if report_path.exists():
+        try:
+            loaded = json.loads(report_path.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                existing = loaded
+        except json.JSONDecodeError:
+            existing = {}
+
+    entry = {
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "article_slug": slug,
+        "article_title": title,
+        "primary_keyword": primary_keyword,
+        "search_intent": search_intent,
+        "consistency_score": audit_result.get("consistency_score", 0),
+        "scoring_dimensions": {
+            "title_promise_fulfillment": audit_result.get("title_promise_fulfillment", 0),
+            "search_intent_alignment": audit_result.get("search_intent_alignment", 0),
+            "topical_relevance": audit_result.get("topical_relevance", 0),
+            "content_completeness": audit_result.get("content_completeness", 0),
+            "practical_usefulness": audit_result.get("practical_usefulness", 0),
+        },
+        "critical_failures": list(audit_result.get("critical_failures") or []),
+        "warnings": list(audit_result.get("warnings") or []),
+        "suggested_corrections": list(audit_result.get("suggested_corrections") or []),
+        "final_decision": audit_result.get("decision", "REJECTED"),
+        "published": published,
+        "rewrite_attempts": rewrite_attempts,
+        "rejection_reason": rejection_reason,
+    }
+
+    recent = list(existing.get("pipeline_recent_audits") or [])
+    recent.insert(0, entry)
+    existing["pipeline_recent_audits"] = recent[:100]
+    existing["last_pipeline_audit_at"] = entry["timestamp"]
+
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    report_path.write_text(json.dumps(existing, indent=2, ensure_ascii=False), encoding="utf-8")
+    return entry
 
 
 def run_editorial_audit(
@@ -535,25 +653,52 @@ def run_editorial_audit(
     results.sort(key=lambda r: (not r["needs_update"], r["editorial_quality_score"], r["slug"]))
 
     scores = [r["editorial_quality_score"] for r in results]
+    consistency_scores = [r["consistency_score"] for r in results]
     articles_needing_update = [r for r in results if r["needs_update"]]
     unfulfilled_promises = [
         r["slug"] for r in results
         if r["numerical_promise"]["has_numerical_promise"] and not r["numerical_promise"]["fulfilled"]
     ]
+    decision_counts: dict[str, int] = {}
+    issue_counter: Counter[str] = Counter()
+    for r in results:
+        dec = str(r.get("final_decision") or "REJECTED")
+        decision_counts[dec] = decision_counts.get(dec, 0) + 1
+        for iss in r.get("issues", []):
+            if iss.get("code"):
+                issue_counter[str(iss["code"])] += 1
 
-    report = {
+    preserved_pipeline_audits: list[dict[str, Any]] = []
+    if report_path is not None and report_path.exists():
+        try:
+            prev = json.loads(report_path.read_text(encoding="utf-8"))
+            if isinstance(prev, dict) and isinstance(prev.get("pipeline_recent_audits"), list):
+                preserved_pipeline_audits = prev["pipeline_recent_audits"]
+        except json.JSONDecodeError:
+            pass
+
+    report: dict[str, Any] = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "mode": "review_only",
         "summary": {
             "total_articles_audited": len(results),
             "average_editorial_score": round(sum(scores) / len(scores), 2) if scores else 0.0,
+            "average_consistency_score": round(sum(consistency_scores) / len(consistency_scores), 2) if consistency_scores else 0.0,
             "articles_requiring_update": len(articles_needing_update),
             "high_priority_updates": sum(1 for r in articles_needing_update if r["update_priority"] == "high"),
             "unfulfilled_numerical_promises_count": len(unfulfilled_promises),
             "unfulfilled_numerical_promises_slugs": unfulfilled_promises,
+            "critical_failures_count": sum(1 for r in results if r.get("critical_failures")),
+            "decisions_breakdown": decision_counts,
+            "recurring_quality_problems": [
+                {"issue_code": code, "occurrences": count}
+                for code, count in issue_counter.most_common(10)
+            ],
         },
         "articles": results,
     }
+    if preserved_pipeline_audits:
+        report["pipeline_recent_audits"] = preserved_pipeline_audits
 
     if report_path is not None:
         report_path.parent.mkdir(parents=True, exist_ok=True)

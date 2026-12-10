@@ -371,6 +371,18 @@ def _identify_content_gaps(
     return gaps
 
 
+def classify_macro_intent(topic_or_keyword: str, tag: str = "") -> str:
+    """Classifica a intenção macro de busca: informational, commercial_investigation, transactional ou navigational."""
+    low = f"{topic_or_keyword} {tag}".lower()
+    if re.search(r"\b(buy|order|price|coupon|discount|shop|for sale)\b", low):
+        return "transactional"
+    if re.search(r"\b(best|vs|compare|comparison|review|reviews|buying guide|worth it|picks)\b", low):
+        return "commercial_investigation"
+    if re.search(r"\b(login|official site|brand portal|homepage)\b", low):
+        return "navigational"
+    return "informational"
+
+
 def build_keyword_opportunity(
     topic_name: str,
     tag: str,
@@ -381,6 +393,7 @@ def build_keyword_opportunity(
 ) -> dict[str, Any]:
     """Constrói uma entrada estruturada de oportunidade de palavra-chave sem inventar métricas."""
     search_intent = classify_search_intent(f"{topic_name} {angle}".strip(), tag=tag)
+    macro_intent = classify_macro_intent(f"{topic_name} {angle}".strip(), tag=tag)
     kw_bundle = _derive_keywords_and_questions(topic_name, tag, search_intent, context=context)
     matches = find_matching_published_articles(
         kw_bundle["primary_keyword"],
@@ -402,12 +415,13 @@ def build_keyword_opportunity(
         "secondary_keywords": kw_bundle["secondary_keywords"],
         "long_tail_opportunities": kw_bundle["long_tail_opportunities"],
         "search_intent": search_intent,
+        "macro_search_intent": macro_intent,
         "related_questions": kw_bundle["related_questions"],
         "seasonal_relevance": seasonal,
         "existing_published_articles": matches,
         "intent_already_satisfied": intent_satisfied,
         "potential_content_gaps": gaps,
-        "recommended_action": "skip_duplicate_intent" if intent_satisfied else "create_or_expand_pillar",
+        "recommended_action": "SKIP" if intent_satisfied else "CREATE",
     }
 
 
@@ -484,14 +498,49 @@ def build_keyword_opportunities_database(
             opportunities.append(entry)
             seen_slugs.add(entry["topic_slug"])
 
+    # Integra sinais reais do Google Search Console (se configurado e com status == 'ok')
+    gsc_used = False
+    gsc_path = repo_root / "generated" / "google_search_performance.json"
+    if gsc_path.exists():
+        try:
+            gsc_data = json.loads(gsc_path.read_text(encoding="utf-8"))
+            if isinstance(gsc_data, dict) and gsc_data.get("status") == "ok":
+                gsc_used = True
+                gsc_insights = gsc_data.get("insights") or {}
+                for row in (gsc_insights.get("ranking_improvement_opportunities") or [])[:15]:
+                    query_str = _clean_topic_phrase(str(row.get("query") or ""))
+                    if not query_str or not _is_relevant(query_str):
+                        continue
+                    tag = infer_tag_for_topic(query_str)
+                    entry = build_keyword_opportunity(
+                        topic_name=query_str.title(),
+                        tag=tag,
+                        source="google_search_console",
+                        existing_posts=existing_posts,
+                        context=f"GSC position={row.get('position')} impressions={row.get('impressions')}",
+                    )
+                    if entry["intent_already_satisfied"]:
+                        entry["recommended_action"] = "UPDATE"
+                    if entry["topic_slug"] not in seen_slugs:
+                        opportunities.append(entry)
+                        seen_slugs.add(entry["topic_slug"])
+        except Exception as exc:
+            LOG.debug("[KeywordResearch] Falha ao ler sinais GSC: %s", exc)
+
     by_intent: dict[str, int] = {}
     for opp in opportunities:
         intent = opp["search_intent"]
         by_intent[intent] = by_intent.get(intent, 0) + 1
 
+    sources_used = ["editorial_catalog"]
+    if use_live_sources:
+        sources_used.extend(["google_trends", "rss", "reddit"])
+    if gsc_used:
+        sources_used.append("google_search_console")
+
     db = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "sources_used": ["editorial_catalog"] + (["google_trends", "rss", "reddit"] if use_live_sources else []),
+        "sources_used": sources_used,
         "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
         "summary": {
             "total_opportunities": len(opportunities),

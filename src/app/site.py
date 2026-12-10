@@ -127,7 +127,16 @@ def publish_post(
     posts = _load_posts(docs_dir / "posts.json")
 
     tag = post.get("tag", "home-organization")
-    related = _pick_related(posts, tag, post.get("slug", ""), limit=8)
+    related = _pick_related(
+        posts,
+        str(tag),
+        str(post.get("slug", "")),
+        limit=8,
+        current_title=str(post.get("title", "")),
+        post_content=str(post.get("html", "")),
+        primary_keyword=str(post.get("primary_keyword", "")),
+        search_intent=str(post.get("search_intent", "")),
+    )
     same_tag_more = _pick_more_in_tag(posts, tag, post.get("slug", ""), 2)
     next_post = _pick_next_post(posts, tag, post.get("slug", ""))
     article_html, toc_items = _inject_h2_ids_and_collect_toc(
@@ -235,12 +244,13 @@ def _inject_internal_links(html: str, related: list[dict[str, str]], tag: str) -
     t0 = _slug_of(related[0]) if len(related) > 0 else ""
     t1 = _slug_of(related[1]) if len(related) > 1 else ""
     t2 = _slug_of(related[2]) if len(related) > 2 else ""
+    t3 = _slug_of(related[3]) if len(related) > 3 else ""
 
     targets = {
         "#recent-1": f"/{t0}" if t0 else "/",
         "#recent-2": f"/{t1}" if t1 else "/",
         "#recent-3": f"/{t2}" if t2 else "/",
-        "#recent-4": f"/{t0}" if t0 else "/",
+        "#recent-4": f"/{t3}" if t3 else (f"/{t0}" if t0 else "/"),
         "#recent-5": f"/tag/{tag}",
     }
     for placeholder, target in targets.items():
@@ -250,8 +260,41 @@ def _inject_internal_links(html: str, related: list[dict[str, str]], tag: str) -
 
 
 def _pick_related(
-    posts: list[dict[str, str]], tag: str, current_slug: str, limit: int = 3
+    posts: list[dict[str, str]],
+    tag: str,
+    current_slug: str,
+    limit: int = 3,
+    current_title: str = "",
+    post_content: str = "",
+    primary_keyword: str = "",
+    search_intent: str = "",
 ) -> list[dict[str, str]]:
+    if current_title or post_content or primary_keyword:
+        from .internal_links import get_related_internal_links
+
+        contextual = get_related_internal_links(
+            post_content=post_content,
+            all_posts=posts,
+            current_slug=current_slug,
+            limit=limit,
+            current_tag=tag,
+            current_title=current_title,
+            primary_keyword=primary_keyword,
+            search_intent=search_intent,
+        )
+        seen = {p.get("slug") for p in contextual if p.get("slug")}
+        if len(contextual) >= limit:
+            return contextual[:limit]
+        same_tag_rest = [
+            p for p in posts
+            if p.get("slug") != current_slug and p.get("slug") not in seen and p.get("tag") == tag
+        ]
+        other_rest = [
+            p for p in posts
+            if p.get("slug") != current_slug and p.get("slug") not in seen and p.get("tag") != tag
+        ]
+        return (contextual + same_tag_rest + other_rest)[:limit]
+
     same_tag = [p for p in posts if p.get("slug") != current_slug and p.get("tag") == tag]
     if len(same_tag) >= limit:
         return same_tag[:limit]

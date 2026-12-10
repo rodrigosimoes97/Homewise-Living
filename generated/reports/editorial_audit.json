@@ -1,25 +1,63 @@
 {
-  "generated_at": "2026-12-09T19:43:00.930859+00:00",
+  "generated_at": "2026-12-10T19:34:30.949629+00:00",
   "mode": "review_only",
   "summary": {
-    "total_articles_audited": 25,
-    "average_editorial_score": 85.32,
-    "articles_requiring_update": 6,
-    "high_priority_updates": 4,
+    "total_articles_audited": 26,
+    "average_editorial_score": 85.58,
+    "average_consistency_score": 72.96,
+    "articles_requiring_update": 22,
+    "high_priority_updates": 21,
     "unfulfilled_numerical_promises_count": 1,
     "unfulfilled_numerical_promises_slugs": [
       "the-44-best-cozy-gifts-that-any-homebody-will-love"
+    ],
+    "critical_failures_count": 19,
+    "decisions_breakdown": {
+      "REJECTED": 20,
+      "TARGETED_REWRITE": 2,
+      "APPROVED_WITH_WARNINGS": 3,
+      "APPROVED": 1
+    },
+    "recurring_quality_problems": [
+      {
+        "issue_code": "SHALLOW_DEPTH",
+        "occurrences": 16
+      },
+      {
+        "issue_code": "TITLE_POSITIONING_ISSUE",
+        "occurrences": 12
+      },
+      {
+        "issue_code": "THIN_CONTENT",
+        "occurrences": 3
+      },
+      {
+        "issue_code": "REPETITIVE_PHRASES",
+        "occurrences": 2
+      },
+      {
+        "issue_code": "GENERIC_AI_LANGUAGE",
+        "occurrences": 2
+      },
+      {
+        "issue_code": "UNFULFILLED_NUMERICAL_PROMISE",
+        "occurrences": 1
+      }
     ]
   },
   "articles": [
     {
       "slug": "did-zendaya-and-tom-holland-buy-a-10-8-million-home",
+      "article_slug": "did-zendaya-and-tom-holland-buy-a-10-8-million-home",
       "url": "/did-zendaya-and-tom-holland-buy-a-10-8-million-home",
       "tag": "decor",
       "date": "2026-11-20",
+      "article_title": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
       "title_tag": "Did Zendaya And Tom Holland Buy A $10.8 Million Home? | Homewise Living",
       "h1": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
       "catalog_title": "Did Zendaya And Tom Holland Buy A $10.8 Million Home?",
+      "primary_keyword": "did zendaya and tom holland",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -70,6 +108,36 @@
         "10 8 million home"
       ],
       "editorial_quality_score": 62,
+      "consistency_score": 69,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 16,
+        "topical_relevance": 16,
+        "content_completeness": 7,
+        "practical_usefulness": 8
+      },
+      "critical_failures": [],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "1 heading(s) have weak topical connection to the title.",
+        "Article length (441 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Repeated 4-word phrases detected: did zendaya and tom, zendaya and tom holland, and tom holland buy.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Eliminate repetitive advice across sections.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "REJECTED",
       "needs_update": true,
       "update_priority": "high",
       "issues": [
@@ -92,17 +160,28 @@
       "recommendations": [
         "Reescrever o título 'Did Zendaya And Tom Holland Buy A $10.8 Million Home?' para um formato evergreen, claro e orientado ao leitor dos EUA.",
         "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras).",
-        "Revisar parágrafos para eliminar expressões repetitivas."
+        "Revisar parágrafos para eliminar expressões repetitivas.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Eliminate repetitive advice across sections.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
       ]
     },
     {
       "slug": "the-44-best-cozy-gifts-that-any-homebody-will-love",
+      "article_slug": "the-44-best-cozy-gifts-that-any-homebody-will-love",
       "url": "/the-44-best-cozy-gifts-that-any-homebody-will-love",
       "tag": "decor",
       "date": "2026-12-07",
+      "article_title": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
       "title_tag": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide | Homewise Living",
       "h1": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
       "catalog_title": "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
+      "primary_keyword": "the 44 best cozy gifts",
+      "search_intent": "commercial_investigation",
       "headings": [
         {
           "level": "h2",
@@ -152,6 +231,31 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 65,
+      "consistency_score": 56,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 0,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [
+        "Title promises 44 items, but article delivers only 4."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Add 40 distinct, useful items or align the title count to 4.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "REJECTED",
       "needs_update": true,
       "update_priority": "high",
       "issues": [
@@ -162,17 +266,26 @@
         }
       ],
       "recommendations": [
-        "Expandir o artigo para incluir todos os 44 itens distintos prometidos ou ajustar o título para refletir os 4 itens reais."
+        "Expandir o artigo para incluir todos os 44 itens distintos prometidos ou ajustar o título para refletir os 4 itens reais.",
+        "Add 40 distinct, useful items or align the title count to 4.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
       ]
     },
     {
       "slug": "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
+      "article_slug": "i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
       "url": "/i-replaced-my-ugly-under-bed-bins-with-this-chic-storage-bed",
       "tag": "home-organization",
       "date": "2026-11-25",
+      "article_title": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
       "title_tag": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed | Homewise Living",
       "h1": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
       "catalog_title": "I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed",
+      "primary_keyword": "i replaced my ugly under-bed",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -208,6 +321,29 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 70,
+      "consistency_score": 78,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 5
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (430 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
       "needs_update": true,
       "update_priority": "high",
       "issues": [
@@ -224,17 +360,25 @@
       ],
       "recommendations": [
         "Reescrever o título 'I Replaced My Ugly Under-Bed Bins With This Chic Storage Bed' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras)."
+        "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras).",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
+      "article_slug": "struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
       "url": "/struggling-with-the-easy-diy-rinse-aid-i-put-in-every-dishwasher-cycle",
       "tag": "kitchen",
       "date": "2026-11-23",
+      "article_title": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
       "title_tag": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack | Homewise Living",
       "h1": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
       "catalog_title": "Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack",
+      "primary_keyword": "struggling with the easy diy",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -276,8 +420,35 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 72,
+      "consistency_score": 73,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 0
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (546 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article lacks concrete dimensions, materials, or tool specifications.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Add specific materials, dimensions, clearances, and tool details.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
       "needs_update": true,
-      "update_priority": "medium",
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -297,17 +468,27 @@
       ],
       "recommendations": [
         "Reescrever o título 'Struggling with The Easy Diy Rinse Aid I Put In Every Dishwasher Cycle? Try This Simple Hack' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Add specific materials, dimensions, clearances, and tool details.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
+      "article_slug": "this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
       "url": "/this-wool-rug-from-west-elm-is-colorful-and-easy-to-clean",
       "tag": "decor",
       "date": "2026-11-29",
+      "article_title": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
       "title_tag": "This Wool Rug From West Elm Is Colorful And Easy To Clean | Homewise Living",
       "h1": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
       "catalog_title": "This Wool Rug From West Elm Is Colorful And Easy To Clean",
+      "primary_keyword": "this wool rug from west",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -353,6 +534,34 @@
         "and easy to clean"
       ],
       "editorial_quality_score": 72,
+      "consistency_score": 78,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 5
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (407 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Repeated 4-word phrases detected: this wool rug from, wool rug from west, rug from west elm.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Eliminate repetitive advice across sections.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "TARGETED_REWRITE",
       "needs_update": true,
       "update_priority": "high",
       "issues": [
@@ -369,17 +578,27 @@
       ],
       "recommendations": [
         "Aprofundar as seções com instruções práticas, medidas, materiais e critérios de escolha (mínimo 600 palavras).",
-        "Revisar parágrafos para eliminar expressões repetitivas."
+        "Revisar parágrafos para eliminar expressões repetitivas.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Eliminate repetitive advice across sections.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
       ]
     },
     {
       "slug": "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
+      "article_slug": "these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
       "url": "/these-10-dollar-stylish-storage-boxes-are-a-lifesaver-in-my-small-apartment",
       "tag": "home-organization",
       "date": "2026-12-05",
+      "article_title": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
       "title_tag": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment | Homewise Living",
       "h1": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
       "catalog_title": "These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment",
+      "primary_keyword": "these $10 stylish storage boxes",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -422,8 +641,35 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 74,
+      "consistency_score": 73,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 0
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (469 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Detected 2 generic AI filler phrases."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Replace generic phrasing with direct, natural US editorial instructions.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
       "needs_update": true,
-      "update_priority": "medium",
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -444,17 +690,27 @@
       "recommendations": [
         "Reescrever o título 'These $10 Stylish Storage Boxes Are A Lifesaver In My Small Apartment' para um formato evergreen, claro e orientado ao leitor dos EUA.",
         "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
-        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'."
+        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Replace generic phrasing with direct, natural US editorial instructions.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
+      "article_slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
       "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
       "tag": "home-organization",
       "date": "2026-12-04",
+      "article_title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
       "title_tag": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms | Homewise Living",
       "h1": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
       "catalog_title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
+      "primary_keyword": "stop overcomplicating 15 smart towel",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -545,8 +801,29 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 82,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 74,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 4,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [
+        "Article does not adequately answer the primary search query 'stop overcomplicating 15 smart towel'."
+      ],
+      "warnings": [
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Detected 2 generic AI filler phrases."
+      ],
+      "suggested_corrections": [
+        "Center the main sections and FAQ on answering 'stop overcomplicating 15 smart towel'.",
+        "Include 3-5 complementary FAQ questions.",
+        "Replace generic phrasing with direct, natural US editorial instructions."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -561,17 +838,24 @@
       ],
       "recommendations": [
         "Reescrever o título 'Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'."
+        "Editar o texto para tom editorial humano, removendo clichês como 'elevate your' ou 'seamlessly'.",
+        "Center the main sections and FAQ on answering 'stop overcomplicating 15 smart towel'.",
+        "Include 3-5 complementary FAQ questions.",
+        "Replace generic phrasing with direct, natural US editorial instructions."
       ]
     },
     {
       "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
+      "article_slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
       "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
       "tag": "kitchen",
       "date": "2026-11-28",
+      "article_title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
       "title_tag": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else | Homewise Living",
       "h1": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
       "catalog_title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
+      "primary_keyword": "instead of replacing my dark",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -615,8 +899,33 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 82,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 71,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 20,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Article length (501 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -631,17 +940,26 @@
       ],
       "recommendations": [
         "Reescrever o título 'Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
+      "article_slug": "she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
       "url": "/she-didnt-have-room-for-a-nightstand-this-overlooked-feature-was-a-great-alt",
       "tag": "home-organization",
       "date": "2026-11-22",
+      "article_title": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
       "title_tag": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt | Homewise Living",
       "h1": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
       "catalog_title": "She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt",
+      "primary_keyword": "she didn’t have room for",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -689,8 +1007,33 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 82,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 64,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 4,
+        "content_completeness": 7,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [
+        "2 of 5 H2 sections appear unrelated to the title and target topic."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (484 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -705,17 +1048,26 @@
       ],
       "recommendations": [
         "Reescrever o título 'She Didn’T Have Room For A Nightstand — This Overlooked Feature Was A Great Alt' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
       ]
     },
     {
       "slug": "she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
+      "article_slug": "she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
       "url": "/she-gave-her-new-build-bathroom-private-boutique-hotel-energy",
       "tag": "decor",
       "date": "2026-11-16",
+      "article_title": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
       "title_tag": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy | Homewise Living",
       "h1": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
       "catalog_title": "She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy",
+      "primary_keyword": "she gave her new-build bathroom",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -759,8 +1111,39 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 82,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 67,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 20,
+        "topical_relevance": 16,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "1 heading(s) have weak topical connection to the title.",
+        "Article length (473 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -775,17 +1158,28 @@
       ],
       "recommendations": [
         "Reescrever o título 'She Gave Her New-Build Bathroom “Private Boutique Hotel” Energy' para um formato evergreen, claro e orientado ao leitor dos EUA.",
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
       ]
     },
     {
       "slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
+      "article_slug": "7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
       "url": "/7-ways-she-kept-the-original-purple-toilet-and-sink-1962-bathroom-makeover",
       "tag": "decor",
       "date": "2026-11-17",
+      "article_title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
       "title_tag": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover | Homewise Living",
       "h1": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
       "catalog_title": "7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover",
+      "primary_keyword": "ways she kept the original",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -841,68 +1235,33 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 90,
-      "needs_update": false,
-      "update_priority": "low",
-      "issues": [
-        {
-          "code": "TITLE_POSITIONING_ISSUE",
-          "severity": "medium",
-          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
-        }
-      ],
-      "recommendations": [
-        "Reescrever o título '7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover' para um formato evergreen, claro e orientado ao leitor dos EUA."
-      ]
-    },
-    {
-      "slug": "my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
-      "url": "/my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
-      "tag": "decor",
-      "date": "2026-11-19",
-      "title_tag": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack | Homewise Living",
-      "h1": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
-      "catalog_title": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
-      "headings": [
-        {
-          "level": "h2",
-          "text": "The $15 Drapery Transformation: Weights & Hooks"
-        },
-        {
-          "level": "h3",
-          "text": "Practical Daily Action"
-        },
-        {
-          "level": "h2",
-          "text": "Train Your Drapes for Architectural Folds"
-        },
-        {
-          "level": "h2",
-          "text": "Selecting Budget Fabrics That Fake the Custom Look"
-        }
-      ],
-      "word_count": 676,
-      "lexical_diversity": 0.635,
-      "faq_count": 3,
-      "missing_sections": [],
-      "numerical_promise": {
-        "has_numerical_promise": false,
-        "promised_count": null,
-        "delivered_count": 3,
-        "fulfilled": true,
-        "shortfall": 0,
-        "counts": {
-          "distinct_item_count": 3,
-          "numbered_headings_count": 0,
-          "substantive_headings_count": 3,
-          "ordered_list_items_count": 0,
-          "bullet_items_count": 0
-        }
+      "consistency_score": 68,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 16,
+        "topical_relevance": 12,
+        "content_completeness": 13,
+        "practical_usefulness": 5
       },
-      "ai_cliches_found": [],
-      "repetitive_phrases": [],
-      "editorial_quality_score": 90,
-      "needs_update": false,
-      "update_priority": "low",
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "2 heading(s) have weak topical connection to the title.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -911,17 +1270,26 @@
         }
       ],
       "recommendations": [
-        "Reescrever o título 'My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack' para um formato evergreen, claro e orientado ao leitor dos EUA."
+        "Reescrever o título '7 Ways She Kept The Original Purple Toilet And Sink In This 1962 Bathroom Makeover' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
+      "article_slug": "our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
       "url": "/our-favorite-cyber-monday-rug-sales-for-cozy-floors-this-winter",
       "tag": "decor",
       "date": "2026-11-14",
+      "article_title": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
       "title_tag": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter | Homewise Living",
       "h1": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
       "catalog_title": "Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter",
+      "primary_keyword": "our favorite cyber monday rug",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -963,8 +1331,31 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 90,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 81,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "TITLE_POSITIONING_ISSUE",
@@ -973,17 +1364,25 @@
         }
       ],
       "recommendations": [
-        "Reescrever o título 'Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter' para um formato evergreen, claro e orientado ao leitor dos EUA."
+        "Reescrever o título 'Our Favorite Cyber Monday Rug Sales For Cozy Floors This Winter' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "5-items-designers-say-add-instant-polish-living-room",
+      "article_slug": "5-items-designers-say-add-instant-polish-living-room",
       "url": "/5-items-designers-say-add-instant-polish-living-room",
       "tag": "decor",
       "date": "2026-11-21",
+      "article_title": "5 Items Designers Say Add Instant Polish to Any Living Room",
       "title_tag": "5 Items Designers Say Add Instant Polish to Any Living Room | Homewise Living",
       "h1": "5 Items Designers Say Add Instant Polish to Any Living Room",
       "catalog_title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+      "primary_keyword": "items designers say add instant",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1033,8 +1432,35 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 67,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (480 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1043,17 +1469,27 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
+      "article_slug": "5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
       "url": "/5-pro-tricks-to-make-your-laundry-room-100x-more-functional",
       "tag": "home-organization",
       "date": "2026-12-03",
+      "article_title": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
       "title_tag": "5 Pro Tricks To Make Your Laundry Room 100X More Functional | Homewise Living",
       "h1": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
       "catalog_title": "5 Pro Tricks To Make Your Laundry Room 100X More Functional",
+      "primary_keyword": "pro tricks to make your",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1103,8 +1539,31 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 78,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 20,
+        "topical_relevance": 16,
+        "content_completeness": 7,
+        "practical_usefulness": 5
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Article length (556 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1113,17 +1572,25 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
+      "article_slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
       "url": "/a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
       "tag": "decor",
       "date": "2026-12-02",
+      "article_title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
       "title_tag": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment | Homewise Living",
       "h1": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
       "catalog_title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
+      "primary_keyword": "a renter mixed cottagecore, antiques,",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1170,8 +1637,35 @@
         "antiques and dopamine decor"
       ],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 79,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 20,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Article length (556 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1180,17 +1674,26 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
       ]
     },
     {
       "slug": "anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
+      "article_slug": "anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
       "url": "/anthropologie-and-terrain-just-made-christmas-decorating-feel-magical-again",
       "tag": "decor",
       "date": "2026-11-27",
+      "article_title": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
       "title_tag": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again | Homewise Living",
       "h1": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
       "catalog_title": "Anthropologie And Terrain Just Made Christmas Decorating Magical Again",
+      "primary_keyword": "anthropologie and terrain just made",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1234,8 +1737,35 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 56,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 16,
+        "topical_relevance": 4,
+        "content_completeness": 7,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [
+        "2 of 4 H2 sections appear unrelated to the title and target topic."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (593 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1244,17 +1774,27 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
       ]
     },
     {
       "slug": "match-this-one-detail-to-make-open-concept-homes-flow-better",
+      "article_slug": "match-this-one-detail-to-make-open-concept-homes-flow-better",
       "url": "/match-this-one-detail-to-make-open-concept-homes-flow-better",
       "tag": "home-organization",
       "date": "2026-11-26",
+      "article_title": "Match This One Detail To Make Open-Concept Homes Flow Better",
       "title_tag": "Match This One Detail To Make Open-Concept Homes Flow Better | Homewise Living",
       "h1": "Match This One Detail To Make Open-Concept Homes Flow Better",
       "catalog_title": "Match This One Detail To Make Open-Concept Homes Flow Better",
+      "primary_keyword": "match this one detail to",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1296,8 +1836,33 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 75,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (596 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1306,25 +1871,34 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
-      "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
-      "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
-      "tag": "decor",
-      "date": "2026-11-18",
-      "title_tag": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom | Homewise Living",
-      "h1": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
-      "catalog_title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "slug": "simple-home-office-setup-small-spaces",
+      "article_slug": "simple-home-office-setup-small-spaces",
+      "url": "/simple-home-office-setup-small-spaces",
+      "tag": "home-office",
+      "date": "2026-12-09",
+      "article_title": "Simple Home Office Setup Ideas for Small Spaces",
+      "title_tag": "Simple Home Office Setup Ideas for Small Spaces | Homewise Living",
+      "h1": "Simple Home Office Setup Ideas for Small Spaces",
+      "catalog_title": "Simple Home Office Setup Ideas for Small Spaces",
+      "primary_keyword": "simple home office setup ideas",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
-          "text": "The Architecture of an Immersive Bathroom Mural"
+          "text": "1. Optimize the Ergonomic Triangle"
         },
         {
           "level": "h2",
-          "text": "Preparing Rental Walls for Long-Lasting Adhesion"
+          "text": "2. Embrace Vertical Storage and Modern Organic Warmth"
         },
         {
           "level": "h3",
@@ -1332,11 +1906,11 @@
         },
         {
           "level": "h2",
-          "text": "Layering Textures and Accessories for a Cohesive Look"
+          "text": "3. Smart Lighting and Task Zoning"
         }
       ],
-      "word_count": 588,
-      "lexical_diversity": 0.744,
+      "word_count": 585,
+      "lexical_diversity": 0.748,
       "faq_count": 3,
       "missing_sections": [],
       "numerical_promise": {
@@ -1347,7 +1921,7 @@
         "shortfall": 0,
         "counts": {
           "distinct_item_count": 3,
-          "numbered_headings_count": 0,
+          "numbered_headings_count": 3,
           "substantive_headings_count": 3,
           "ordered_list_items_count": 0,
           "bullet_items_count": 0
@@ -1356,27 +1930,58 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 63,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 20,
+        "topical_relevance": 4,
+        "content_completeness": 7,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [
+        "2 of 3 H2 sections appear unrelated to the title and target topic."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Article length (585 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
           "severity": "low",
-          "detail": "Artigo abaixo da meta ideal de profundidade (588 palavras < 600)."
+          "detail": "Artigo abaixo da meta ideal de profundidade (585 palavras < 600)."
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions."
       ]
     },
     {
       "slug": "space-saving-beginner-gardening-ideas",
+      "article_slug": "space-saving-beginner-gardening-ideas",
       "url": "/space-saving-beginner-gardening-ideas",
       "tag": "garden",
       "date": "2026-12-08",
+      "article_title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
       "title_tag": "5 Space-Saving Beginner Gardening Ideas for Small Spaces | Homewise Living",
       "h1": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
       "catalog_title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
+      "primary_keyword": "space-saving beginner gardening ideas for",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1426,8 +2031,35 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 56,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 20,
+        "topical_relevance": 4,
+        "content_completeness": 7,
+        "practical_usefulness": 3
+      },
+      "critical_failures": [
+        "2 of 5 H2 sections appear unrelated to the title and target topic."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Article length (559 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article lacks concrete dimensions, materials, or tool specifications.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Add specific materials, dimensions, clearances, and tool details.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1436,17 +2068,27 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Add specific materials, dimensions, clearances, and tool details.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
       ]
     },
     {
       "slug": "this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
+      "article_slug": "this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
       "url": "/this-couples-lisbon-home-is-part-apartment-part-ceramic-art-playground",
       "tag": "kitchen",
       "date": "2026-11-24",
+      "article_title": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
       "title_tag": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground | Homewise Living",
       "h1": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
       "catalog_title": "This Couples Lisbon Home Is Part Apartment, Part Ceramic Art Playground",
+      "primary_keyword": "this couples lisbon home is",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1488,8 +2130,35 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 67,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (494 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1498,17 +2167,27 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "why-this-dark-blue-modular-sectional-fits-any-home",
+      "article_slug": "why-this-dark-blue-modular-sectional-fits-any-home",
       "url": "/why-this-dark-blue-modular-sectional-fits-any-home",
       "tag": "decor",
       "date": "2026-11-30",
+      "article_title": "Why This Dark Blue Modular Sectional Fits Any Home",
       "title_tag": "Why This Dark Blue Modular Sectional Fits Any Home | Homewise Living",
       "h1": "Why This Dark Blue Modular Sectional Fits Any Home",
       "catalog_title": "Why This Dark Blue Modular Sectional Fits Any Home",
+      "primary_keyword": "why this dark blue modular",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1550,8 +2229,33 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 75,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 2
+      },
+      "critical_failures": [
+        "Affiliate link or disclosure found in mode=info article."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (467 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
+      ],
+      "final_decision": "REJECTED",
+      "needs_update": true,
+      "update_priority": "high",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1560,17 +2264,26 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Remove unsafe or policy-violating claim immediately."
       ]
     },
     {
       "slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
+      "article_slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
       "url": "/why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
       "tag": "decor",
       "date": "2026-11-15",
+      "article_title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
       "title_tag": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It | Homewise Living",
       "h1": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
       "catalog_title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
+      "primary_keyword": "why “victoriana” holiday decor is",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1614,8 +2327,34 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 92,
-      "needs_update": false,
-      "update_priority": "low",
+      "consistency_score": 76,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 22,
+        "search_intent_alignment": 20,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Article length (486 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "TARGETED_REWRITE",
+      "needs_update": true,
+      "update_priority": "medium",
       "issues": [
         {
           "code": "SHALLOW_DEPTH",
@@ -1624,17 +2363,199 @@
         }
       ],
       "recommendations": [
-        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras."
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ]
+    },
+    {
+      "slug": "my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "article_slug": "my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "url": "/my-cheap-curtains-look-super-luxe-thanks-to-this-15-diy-hack",
+      "tag": "decor",
+      "date": "2026-11-19",
+      "article_title": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "title_tag": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack | Homewise Living",
+      "h1": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "catalog_title": "My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack",
+      "primary_keyword": "my cheap curtains look super",
+      "search_intent": "informational",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The $15 Drapery Transformation: Weights & Hooks"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Train Your Drapes for Architectural Folds"
+        },
+        {
+          "level": "h2",
+          "text": "Selecting Budget Fabrics That Fake the Custom Look"
+        }
+      ],
+      "word_count": 676,
+      "lexical_diversity": 0.635,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 90,
+      "consistency_score": 89,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions."
+      ],
+      "final_decision": "APPROVED_WITH_WARNINGS",
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "TITLE_POSITIONING_ISSUE",
+          "severity": "medium",
+          "detail": "Título usa narrativa pessoal em 1ª/3ª pessoa em vez de foco prático no leitor."
+        }
+      ],
+      "recommendations": [
+        "Reescrever o título 'My Cheap Curtains Look Super Luxe Thanks To This $15 DIY Hack' para um formato evergreen, claro e orientado ao leitor dos EUA.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions."
+      ]
+    },
+    {
+      "slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+      "article_slug": "otherworldly-renter-friendly-mural-bathroom-makeover",
+      "url": "/otherworldly-renter-friendly-mural-bathroom-makeover",
+      "tag": "decor",
+      "date": "2026-11-18",
+      "article_title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "title_tag": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom | Homewise Living",
+      "h1": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "catalog_title": "An “Otherworldly” Renter-Friendly Mural Covers The Walls Of This Plain Bathroom",
+      "primary_keyword": "an “otherworldly” renter-friendly mural covers",
+      "search_intent": "informational",
+      "headings": [
+        {
+          "level": "h2",
+          "text": "The Architecture of an Immersive Bathroom Mural"
+        },
+        {
+          "level": "h2",
+          "text": "Preparing Rental Walls for Long-Lasting Adhesion"
+        },
+        {
+          "level": "h3",
+          "text": "Practical Daily Action"
+        },
+        {
+          "level": "h2",
+          "text": "Layering Textures and Accessories for a Cohesive Look"
+        }
+      ],
+      "word_count": 588,
+      "lexical_diversity": 0.744,
+      "faq_count": 3,
+      "missing_sections": [],
+      "numerical_promise": {
+        "has_numerical_promise": false,
+        "promised_count": null,
+        "delivered_count": 3,
+        "fulfilled": true,
+        "shortfall": 0,
+        "counts": {
+          "distinct_item_count": 3,
+          "numbered_headings_count": 0,
+          "substantive_headings_count": 3,
+          "ordered_list_items_count": 0,
+          "bullet_items_count": 0
+        }
+      },
+      "ai_cliches_found": [],
+      "repetitive_phrases": [],
+      "editorial_quality_score": 92,
+      "consistency_score": 87,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 20,
+        "topical_relevance": 20,
+        "content_completeness": 7,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (588 words) is below the 600-word technical fallback.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Generic homepage link detected in Helpful Resources (https://www.thespruce.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.architecturaldigest.com/); use specific guide or search query URL.",
+        "Generic homepage link detected in Helpful Resources (https://www.bhg.com/); use specific guide or search query URL."
+      ],
+      "suggested_corrections": [
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
+      ],
+      "final_decision": "APPROVED_WITH_WARNINGS",
+      "needs_update": false,
+      "update_priority": "low",
+      "issues": [
+        {
+          "code": "SHALLOW_DEPTH",
+          "severity": "low",
+          "detail": "Artigo abaixo da meta ideal de profundidade (588 palavras < 600)."
+        }
+      ],
+      "recommendations": [
+        "Expandir exemplos práticos e detalhes de implementação para superar 600 palavras.",
+        "Add concrete implementation details and limitations/alternatives to reach >= 600 words.",
+        "Include 3-5 complementary FAQ questions.",
+        "Verify or generalize claim into an editorial insight without invented credentials/stats."
       ]
     },
     {
       "slug": "controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
+      "article_slug": "controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
       "url": "/controversial-feature-turned-boring-beige-guest-room-into-glam-retreat",
       "tag": "decor",
       "date": "2026-12-06",
+      "article_title": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
       "title_tag": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat | Homewise Living",
       "h1": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
       "catalog_title": "This Controversial Feature Turned A Boring Beige Guest Room Into A Glam Retreat",
+      "primary_keyword": "this controversial feature turned a",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1674,19 +2595,47 @@
       "ai_cliches_found": [],
       "repetitive_phrases": [],
       "editorial_quality_score": 100,
+      "consistency_score": 86,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 16,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "FAQ has 0 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "APPROVED_WITH_WARNINGS",
       "needs_update": false,
       "update_priority": "low",
       "issues": [],
-      "recommendations": []
+      "recommendations": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ]
     },
     {
       "slug": "one-question-designers-ask-before-buying-new-furniture",
+      "article_slug": "one-question-designers-ask-before-buying-new-furniture",
       "url": "/one-question-designers-ask-before-buying-new-furniture",
       "tag": "home-organization",
       "date": "2026-11-13",
+      "article_title": "This Is The One Question Designers Ask Before Buying New Furniture",
       "title_tag": "This Is The One Question Designers Ask Before Buying New Furniture | Homewise Living",
       "h1": "This Is The One Question Designers Ask Before Buying New Furniture",
       "catalog_title": "This Is The One Question Designers Ask Before Buying New Furniture",
+      "primary_keyword": "this is the one question",
+      "search_intent": "informational",
       "headings": [
         {
           "level": "h2",
@@ -1728,10 +2677,34 @@
       ],
       "repetitive_phrases": [],
       "editorial_quality_score": 100,
+      "consistency_score": 91,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 21,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "FAQ has 1 item(s); 3-5 useful questions recommended.",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ],
+      "final_decision": "APPROVED",
       "needs_update": false,
       "update_priority": "low",
       "issues": [],
-      "recommendations": []
+      "recommendations": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Include 3-5 complementary FAQ questions.",
+        "Explain why each approach works plus limitations and budget/space alternatives."
+      ]
     }
   ]
 }

@@ -492,10 +492,42 @@ def generate_pinterest_seo(
     return seo_result
 
 
+def _pin_title_matches_article_promises(
+    pin_title: str,
+    article_title: str,
+    article_html: str,
+    primary_kw: str,
+) -> bool:
+    """Garante que o título do Pin não prometa mais itens do que o artigo entrega e reflita o tema."""
+    from .editorial_audit import extract_promised_item_count, validate_numerical_promise
+
+    pin_num = extract_promised_item_count(pin_title)
+    if pin_num is not None:
+        article_num = extract_promised_item_count(article_title)
+        if article_num is not None and pin_num > article_num:
+            return False
+        if article_html:
+            delivered = int(validate_numerical_promise(article_title, article_html).get("delivered_count") or 0)
+            if delivered > 0 and pin_num > delivered:
+                return False
+
+    subject_tokens = {
+        w.lower()
+        for w in re.findall(r"\b[a-z]{4,}\b", f"{article_title} {primary_kw}".lower())
+        if w.lower() not in STOPWORDS
+    }
+    if subject_tokens:
+        pin_low = pin_title.lower()
+        if not any(tok in pin_low or (tok.endswith("s") and tok[:-1] in pin_low) for tok in subject_tokens):
+            return False
+    return True
+
+
 def generate_triple_pins(
     topic: "Topic | str",
     article_data: dict[str, Any],
     performance_tracker: PinterestPerformanceTracker | None = None,
+    editorial_brief: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
     from .topics import Topic as _Topic
     topic_name = topic.name if isinstance(topic, _Topic) else str(topic)
@@ -504,7 +536,8 @@ def generate_triple_pins(
     title = article_data.get("title", "")
     html = article_data.get("html", "")
     meta_desc = article_data.get("meta_description", "")
-    primary_kw = extract_core_topic_phrase(topic_name, title)
+    brief_pk = str((editorial_brief or {}).get("primary_keyword") or "").strip().lower()
+    primary_kw = brief_pk or extract_core_topic_phrase(topic_name, title)
     board = US_PINTEREST_BOARDS.get(tag, "Home Organization & Storage Solutions")
 
     gemini_edu = article_data.get("pin_educational") if isinstance(article_data.get("pin_educational"), dict) else {}
@@ -522,7 +555,11 @@ def generate_triple_pins(
         article_keywords=gemini_edu.get("pin_keywords", article_data.get("pin_keywords", "")),
     )
     raw_edu_title = _normalize_whitespace(gemini_edu.get("pin_title", ""))
-    if 40 <= len(raw_edu_title) <= 70 and not _is_generic_fallback_title(raw_edu_title):
+    if (
+        40 <= len(raw_edu_title) <= 70
+        and not _is_generic_fallback_title(raw_edu_title)
+        and _pin_title_matches_article_promises(raw_edu_title, title, html, primary_kw)
+    ):
         edu_title = raw_edu_title
     else:
         edu_title = build_pinterest_title(
@@ -570,11 +607,15 @@ def generate_triple_pins(
         article_keywords=gemini_prob.get("pin_keywords", article_data.get("pin_keywords", "")),
     )
     raw_prob_title = _normalize_whitespace(gemini_prob.get("pin_title", ""))
-    if 40 <= len(raw_prob_title) <= 70 and not _is_generic_fallback_title(raw_prob_title):
+    if (
+        40 <= len(raw_prob_title) <= 70
+        and not _is_generic_fallback_title(raw_prob_title)
+        and _pin_title_matches_article_promises(raw_prob_title, title, html, primary_kw)
+    ):
         prob_title = raw_prob_title
     else:
         prob_title = build_pinterest_title(
-            title=f"Common {tag.replace('-', ' ').title()} Mistakes and How to Avoid Them",
+            title=f"Common {primary_kw.title()} Mistakes and How to Fix Them" if primary_kw else f"Common {tag.replace('-', ' ').title()} Mistakes and How to Avoid Them",
             topic_name=topic_name,
             tag=tag,
             intent=prob_intent,
@@ -618,11 +659,15 @@ def generate_triple_pins(
         article_keywords=gemini_seo.get("pin_keywords", article_data.get("pin_keywords", "")),
     )
     raw_seo_title = _normalize_whitespace(gemini_seo.get("pin_title", ""))
-    if 40 <= len(raw_seo_title) <= 70 and not _is_generic_fallback_title(raw_seo_title):
+    if (
+        40 <= len(raw_seo_title) <= 70
+        and not _is_generic_fallback_title(raw_seo_title)
+        and _pin_title_matches_article_promises(raw_seo_title, title, html, primary_kw)
+    ):
         seo_title = raw_seo_title
     else:
         seo_title = build_pinterest_title(
-            title=f"Top {tag.replace('-', ' ').title()} Ideas for Everyday Living",
+            title=f"Practical {primary_kw.title()} Ideas for Everyday Homes" if primary_kw else f"Top {tag.replace('-', ' ').title()} Ideas for Everyday Living",
             topic_name=topic_name,
             tag=tag,
             intent=seo_intent,
