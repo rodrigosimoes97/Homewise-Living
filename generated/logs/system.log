@@ -1389,3 +1389,32 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-09 22:31:48,039 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (78 itens)
 2026-12-09 22:31:48,050 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Small Home Office Setup Ideas You Will Love' (intent=list)
 2026-12-09 22:31:48,050 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Simple Home Office Setup Ideas for Small Spaces' | 3 Pins gerados
+2026-12-11 00:04:29,445 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-11 00:04:29,469 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-11 00:04:29,683 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-11 00:04:29,702 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-11 00:04:29,750 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-11 00:04:29,755 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-11 00:04:30,471 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (30 oportunidades)
+2026-12-11 00:04:30,472 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-11 00:04:30,472 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-11 00:04:30,473 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic balanceado (garden): This Designer Thinks Your Backyard Could Use a Little More Color
+2026-12-11 00:04:30,474 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'garden'; alternando para modo 'info'.
+2026-12-11 00:04:30,476 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-11 00:04:38,716 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3481
+2026-12-11 00:04:38,718 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-11 00:05:04,270 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=12259
+2026-12-11 00:05:04,409 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-11 00:05:14,689 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=479
+2026-12-11 00:05:14,828 INFO src.app.duplicate_checker - Indexed post: 7-designer-approved-ways-to-add-color-to-your-backyard (Total: 27)
+2026-12-11 00:05:18,419 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (78 itens)
+2026-12-11 00:05:18,430 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-11_pins.csv com 8 keywords
+2026-12-11 00:05:18,438 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (79 itens)
+2026-12-11 00:05:18,449 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Use Color to Elevate Your Backyard Design' (intent=guide)
+2026-12-11 00:05:18,450 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-11_pins.csv com 8 keywords
+2026-12-11 00:05:18,458 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (80 itens)
+2026-12-11 00:05:18,471 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Tired of a Plain Green Backyard? Try These 7 Color Ideas' (intent=mistakes)
+2026-12-11 00:05:18,472 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-11_pins.csv com 8 keywords
+2026-12-11 00:05:18,481 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (81 itens)
+2026-12-11 00:05:18,492 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '7 Designer-Approved Backyard Color Ideas for Your Patio' (intent=list)
+2026-12-11 00:05:18,492 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '7 Designer-Approved Ways to Add Color to Your Backyard' | 3 Pins gerados

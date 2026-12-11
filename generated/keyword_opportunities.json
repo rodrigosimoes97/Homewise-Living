@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:45:28.572663+00:00",
+  "generated_at": "2026-12-11T00:04:30.469596+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,16 +8,16 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 24,
-    "open_opportunities": 23,
-    "already_satisfied_count": 1,
+    "total_opportunities": 30,
+    "open_opportunities": 28,
+    "already_satisfied_count": 2,
     "by_intent": {
-      "guide": 6,
+      "guide": 7,
       "checklist": 2,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 1,
-      "list": 2,
+      "comparison": 2,
+      "list": 6,
       "how_to": 2
     }
   },
@@ -42,6 +42,7 @@
         "modern organic declutter guide"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach declutter guide in a small home?",
         "How much time or budget does declutter guide typically take?",
@@ -59,7 +60,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'declutter guide' — oportunidade inédita de guia pilar (guide)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "declutter-guide"
     },
     {
@@ -82,6 +83,7 @@
         "modern organic closet organization"
       ],
       "search_intent": "checklist",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach closet organization in a small home?",
         "How much time or budget does closet organization typically take?",
@@ -99,7 +101,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'closet organization' — oportunidade inédita de guia pilar (checklist)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "closet-organization"
     },
     {
@@ -123,6 +125,7 @@
         "modern organic garage organization"
       ],
       "search_intent": "mistakes",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach garage organization in a small home?",
         "How much time or budget does garage organization typically take?",
@@ -140,7 +143,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'garage organization' — oportunidade inédita de guia pilar (mistakes)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "garage-organization"
     },
     {
@@ -163,6 +166,7 @@
         "modern organic pantry organization"
       ],
       "search_intent": "checklist",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach pantry organization in a small home?",
         "How much time or budget does pantry organization typically take?",
@@ -180,7 +184,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'pantry organization' — oportunidade inédita de guia pilar (checklist)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "pantry-organization"
     },
     {
@@ -203,6 +207,7 @@
         "modern organic kitchen essentials"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach kitchen essentials in a small home?",
         "How much time or budget does kitchen essentials typically take?",
@@ -234,7 +239,7 @@
       "potential_content_gaps": [
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "kitchen-essentials"
     },
     {
@@ -258,6 +263,7 @@
         "modern organic meal prep tools"
       ],
       "search_intent": "comparison",
+      "macro_search_intent": "commercial_investigation",
       "related_questions": [
         "What is the best way to approach meal prep tools in a small home?",
         "How much time or budget does meal prep tools typically take?",
@@ -275,7 +281,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'meal prep tools' — oportunidade inédita de guia pilar (comparison)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "meal-prep-tools"
     },
     {
@@ -298,6 +304,7 @@
         "modern organic kitchen storage"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach kitchen storage in a small home?",
         "How much time or budget does kitchen storage typically take?",
@@ -368,7 +375,7 @@
       "potential_content_gaps": [
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "kitchen-storage"
     },
     {
@@ -391,6 +398,7 @@
         "modern organic kitchen upgrades"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach kitchen upgrades in a small home?",
         "How much time or budget does kitchen upgrades typically take?",
@@ -422,7 +430,7 @@
       "potential_content_gaps": [
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "kitchen-upgrades"
     },
     {
@@ -445,6 +453,7 @@
         "modern organic living room decor"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach living room decor in a small home?",
         "How much time or budget does living room decor typically take?",
@@ -478,7 +487,7 @@
         "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'living room decor'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "living-room-decor"
     },
     {
@@ -501,6 +510,7 @@
         "modern organic bedroom makeover"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach bedroom makeover in a small home?",
         "How much time or budget does bedroom makeover typically take?",
@@ -546,7 +556,7 @@
         "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'bedroom makeover'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "bedroom-makeover"
     },
     {
@@ -569,6 +579,7 @@
         "modern organic bathroom refresh"
       ],
       "search_intent": "list",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach bathroom refresh in a small home?",
         "How much time or budget does bathroom refresh typically take?",
@@ -626,7 +637,7 @@
       "potential_content_gaps": [
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "bathroom-refresh"
     },
     {
@@ -649,6 +660,7 @@
         "modern organic wall decor ideas"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach wall decor ideas in a small home?",
         "How much time or budget does wall decor ideas typically take?",
@@ -694,7 +706,7 @@
         "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'wall decor ideas'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "wall-decor-ideas"
     },
     {
@@ -717,6 +729,7 @@
         "modern organic beginner gardening"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach beginner gardening in a small home?",
         "How much time or budget does beginner gardening typically take?",
@@ -749,7 +762,7 @@
       "potential_content_gaps": [
         "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'beginner gardening'."
       ],
-      "recommended_action": "skip_duplicate_intent",
+      "recommended_action": "SKIP",
       "catalog_slug": "beginner-gardening"
     },
     {
@@ -772,6 +785,7 @@
         "modern organic patio design"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach patio design in a small home?",
         "How much time or budget does patio design typically take?",
@@ -789,7 +803,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'patio design' — oportunidade inédita de guia pilar (guide)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "patio-design"
     },
     {
@@ -812,6 +826,7 @@
         "modern organic container gardening"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach container gardening in a small home?",
         "How much time or budget does container gardening typically take?",
@@ -844,7 +859,7 @@
         "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'container gardening'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "container-gardening"
     },
     {
@@ -867,6 +882,7 @@
         "modern organic outdoor entertaining"
       ],
       "search_intent": "guide",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach outdoor entertaining in a small home?",
         "How much time or budget does outdoor entertaining typically take?",
@@ -884,7 +900,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'outdoor entertaining' — oportunidade inédita de guia pilar (guide)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "outdoor-entertaining"
     },
     {
@@ -907,6 +923,7 @@
         "modern organic home office setup"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach home office setup in a small home?",
         "How much time or budget does home office setup typically take?",
@@ -919,12 +936,25 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'home office setup' — oportunidade inédita de guia pilar (tips)."
+      "existing_published_articles": [
+        {
+          "slug": "simple-home-office-setup-small-spaces",
+          "title": "Simple Home Office Setup Ideas for Small Spaces",
+          "url": "/simple-home-office-setup-small-spaces",
+          "tag": "home-office",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "office",
+            "setup"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [],
+      "recommended_action": "SKIP",
       "catalog_slug": "home-office-setup"
     },
     {
@@ -947,6 +977,7 @@
         "modern organic smart home basics"
       ],
       "search_intent": "how_to",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach smart home basics in a small home?",
         "How much time or budget does smart home basics typically take?",
@@ -964,7 +995,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'smart home basics' — oportunidade inédita de guia pilar (how_to)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "smart-home-basics"
     },
     {
@@ -987,6 +1018,7 @@
         "modern organic productivity space"
       ],
       "search_intent": "how_to",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach productivity space in a small home?",
         "How much time or budget does productivity space typically take?",
@@ -1019,7 +1051,7 @@
         "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "productivity-space"
     },
     {
@@ -1042,6 +1074,7 @@
         "modern organic tech for home"
       ],
       "search_intent": "list",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach tech for home in a small home?",
         "How much time or budget does tech for home typically take?",
@@ -1059,7 +1092,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'tech for home' — oportunidade inédita de guia pilar (list)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "tech-for-home"
     },
     {
@@ -1082,6 +1115,7 @@
         "modern organic pet-friendly furniture"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach pet-friendly furniture in a small home?",
         "How much time or budget does pet-friendly furniture typically take?",
@@ -1099,7 +1133,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'pet-friendly furniture' — oportunidade inédita de guia pilar (tips)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "pet-friendly-furniture"
     },
     {
@@ -1122,6 +1156,7 @@
         "modern organic pet organization"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach pet organization in a small home?",
         "How much time or budget does pet organization typically take?",
@@ -1139,7 +1174,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'pet organization' — oportunidade inédita de guia pilar (tips)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "pet-organization"
     },
     {
@@ -1162,6 +1197,7 @@
         "modern organic pet-safe plants"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach pet-safe plants in a small home?",
         "How much time or budget does pet-safe plants typically take?",
@@ -1179,7 +1215,7 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'pet-safe plants' — oportunidade inédita de guia pilar (tips)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "pet-safe-plants"
     },
     {
@@ -1202,6 +1238,7 @@
         "modern organic pet home tips"
       ],
       "search_intent": "tips",
+      "macro_search_intent": "informational",
       "related_questions": [
         "What is the best way to approach pet home tips in a small home?",
         "How much time or budget does pet home tips typically take?",
@@ -1219,8 +1256,249 @@
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'pet home tips' — oportunidade inédita de guia pilar (tips)."
       ],
-      "recommended_action": "create_or_expand_pillar",
+      "recommended_action": "CREATE",
       "catalog_slug": "pet-home-tips"
+    },
+    {
+      "topic_slug": "the-1-vintage-item-designers-will-be-thrifting-in-2027",
+      "topic_name": "The #1 Vintage Item Designers Will Be Thrifting in 2027",
+      "tag": "home-organization",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "the #1 vintage item designers will be thrifting in 2027",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "the #1 vintage item designers will be thrifting in 2027 for small spaces",
+        "practical the #1 vintage item designers will be thrifting in 2027 on a budget",
+        "step by step the #1 vintage item designers will be thrifting in 2027 checklist",
+        "modern organic the #1 vintage item designers will be thrifting in 2027"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach the #1 vintage item designers will be thrifting in 2027 in a small home?",
+        "How much time or budget does the #1 vintage item designers will be thrifting in 2027 typically take?",
+        "Which materials or storage solutions work best for the #1 vintage item designers will be thrifting in 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'the #1 vintage item designers will be thrifting in 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "this-buzzy-bathroom-trend-isn-t-just-accessible",
+      "topic_name": "This Buzzy Bathroom Trend Isn’t Just Accessible",
+      "tag": "decor",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "this buzzy bathroom trend isn’t just accessible",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "this buzzy bathroom trend isn’t just accessible for small spaces",
+        "practical this buzzy bathroom trend isn’t just accessible on a budget",
+        "step by step this buzzy bathroom trend isn’t just accessible checklist",
+        "modern organic this buzzy bathroom trend isn’t just accessible"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach this buzzy bathroom trend isn’t just accessible in a small home?",
+        "How much time or budget does this buzzy bathroom trend isn’t just accessible typically take?",
+        "Which materials or storage solutions work best for this buzzy bathroom trend isn’t just accessible?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'this buzzy bathroom trend isn’t just accessible' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "14-best-bookshelves-of-all-kinds-tested-by-ad-editors",
+      "topic_name": "14 Best Bookshelves of All Kinds, Tested by AD Editors",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "14 best bookshelves of all kinds, tested by ad editors",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "14 best bookshelves of all kinds, tested by ad editors for small spaces",
+        "practical 14 best bookshelves of all kinds, tested by ad editors on a budget",
+        "step by step 14 best bookshelves of all kinds, tested by ad editors checklist",
+        "modern organic 14 best bookshelves of all kinds, tested by ad editors"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach 14 best bookshelves of all kinds, tested by ad editors in a small home?",
+        "How much time or budget does 14 best bookshelves of all kinds, tested by ad editors typically take?",
+        "Which materials or storage solutions work best for 14 best bookshelves of all kinds, tested by ad editors?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '14 best bookshelves of all kinds, tested by ad editors' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "18-top-contemporary-ceramic-artists-whose-work-makes-a-room",
+      "topic_name": "18 Top Contemporary Ceramic Artists Whose Work Makes a Room",
+      "tag": "decor",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "18 top contemporary ceramic artists whose work makes a room",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "best 18 top contemporary ceramic artists whose work makes a room tools and materials",
+        "18 top contemporary ceramic artists whose work makes a room for small spaces",
+        "practical 18 top contemporary ceramic artists whose work makes a room on a budget",
+        "step by step 18 top contemporary ceramic artists whose work makes a room checklist",
+        "modern organic 18 top contemporary ceramic artists whose work makes a room"
+      ],
+      "search_intent": "comparison",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 18 top contemporary ceramic artists whose work makes a room in a small home?",
+        "How much time or budget does 18 top contemporary ceramic artists whose work makes a room typically take?",
+        "Which materials or storage solutions work best for 18 top contemporary ceramic artists whose work makes a room?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '18 top contemporary ceramic artists whose work makes a room' — oportunidade inédita de guia pilar (comparison)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "this-designer-thinks-your-backyard-could-use-a-little-more-color",
+      "topic_name": "This Designer Thinks Your Backyard Could Use a Little More Color",
+      "tag": "garden",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "this designer thinks your backyard could use a little more color",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "this designer thinks your backyard could use a little more color for small spaces",
+        "practical this designer thinks your backyard could use a little more color on a budget",
+        "step by step this designer thinks your backyard could use a little more color checklist",
+        "modern organic this designer thinks your backyard could use a little more color"
+      ],
+      "search_intent": "guide",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach this designer thinks your backyard could use a little more color in a small home?",
+        "How much time or budget does this designer thinks your backyard could use a little more color typically take?",
+        "Which materials or storage solutions work best for this designer thinks your backyard could use a little more color?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "summer_outdoor"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'this designer thinks your backyard could use a little more color' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "15-essentials-every-home-emergency-kit-needs-before-the-next-storm",
+      "topic_name": "15 Essentials Every Home Emergency Kit Needs Before the Next Storm",
+      "tag": "home-organization",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "15 essentials every home emergency kit needs before the next storm",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "15 essentials every home emergency kit needs before the next storm for small spaces",
+        "practical 15 essentials every home emergency kit needs before the next storm on a budget",
+        "step by step 15 essentials every home emergency kit needs before the next storm checklist",
+        "modern organic 15 essentials every home emergency kit needs before the next storm"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 15 essentials every home emergency kit needs before the next storm in a small home?",
+        "How much time or budget does 15 essentials every home emergency kit needs before the next storm typically take?",
+        "Which materials or storage solutions work best for 15 essentials every home emergency kit needs before the next storm?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '15 essentials every home emergency kit needs before the next storm' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
     }
   ]
 }

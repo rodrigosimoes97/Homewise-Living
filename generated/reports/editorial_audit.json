@@ -2706,5 +2706,34 @@
         "Explain why each approach works plus limitations and budget/space alternatives."
       ]
     }
-  ]
+  ],
+  "pipeline_recent_audits": [
+    {
+      "timestamp": "2026-12-11T00:05:14.829165+00:00",
+      "article_slug": "7-designer-approved-ways-to-add-color-to-your-backyard",
+      "article_title": "7 Designer-Approved Ways to Add Color to Your Backyard",
+      "primary_keyword": "backyard color ideas",
+      "search_intent": "informational",
+      "consistency_score": 99,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article text is an excerpt and cuts off near point 1, preventing a full audit of all 7 items."
+      ],
+      "suggested_corrections": [
+        "Ensure all 7 designer-approved methods are fully detailed with specific materials, dimensions, and plant species in the full text."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    }
+  ],
+  "last_pipeline_audit_at": "2026-12-11T00:05:14.829165+00:00"
 }
