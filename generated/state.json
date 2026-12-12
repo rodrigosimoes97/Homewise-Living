@@ -1,5 +1,5 @@
 {
-  "runs": 29,
+  "runs": 30,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -28,7 +28,8 @@
     "the-44-best-cozy-gifts-that-any-homebody-will-love",
     "beginner-gardening",
     "home-office-setup",
-    "this-designer-thinks-your-backyard-could-use-a-lit"
+    "this-designer-thinks-your-backyard-could-use-a-lit",
+    "pet-friendly-furniture"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -57,9 +58,10 @@
     "the-44-best-cozy-gifts-that-any-homebody-will-love",
     "space-saving-beginner-gardening-ideas",
     "simple-home-office-setup-small-spaces",
-    "7-designer-approved-ways-to-add-color-to-your-backyard"
+    "7-designer-approved-ways-to-add-color-to-your-backyard",
+    "how-to-style-pet-friendly-furniture-on-any-budget"
   ],
-  "last_run": "2026-12-11",
+  "last_run": "2026-12-12",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -87,7 +89,8 @@
     "decor",
     "garden",
     "home-office",
-    "garden"
+    "garden",
+    "pets"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -116,20 +119,23 @@
     "The 44 Best Cozy Gifts That Any Homebody Will Love: A Guide",
     "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
     "Simple Home Office Setup Ideas for Small Spaces",
-    "7 Designer-Approved Ways to Add Color to Your Backyard"
+    "7 Designer-Approved Ways to Add Color to Your Backyard",
+    "How to Style Pet-Friendly Furniture on Any Budget"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 14,
     "kitchen": 3,
     "garden": 2,
-    "home-office": 1
+    "home-office": 1,
+    "pets": 1
   },
   "topic_rotation": {
     "home-organization": 16,
     "decor": 7,
     "kitchen": 1,
     "garden": 2,
-    "home-office": 1
+    "home-office": 1,
+    "pets": 1
   }
 }

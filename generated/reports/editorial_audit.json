@@ -2709,6 +2709,32 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-12T00:29:01.944360+00:00",
+      "article_slug": "how-to-style-pet-friendly-furniture-on-any-budget",
+      "article_title": "How to Style Pet-Friendly Furniture on Any Budget",
+      "primary_keyword": "pet friendly furniture",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article excerpt cuts off at the end during the slipcover discussion."
+      ],
+      "suggested_corrections": [
+        "Ensure the full article text is provided to confirm all sections complete their thoughts seamlessly."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-11T00:05:14.829165+00:00",
       "article_slug": "7-designer-approved-ways-to-add-color-to-your-backyard",
       "article_title": "7 Designer-Approved Ways to Add Color to Your Backyard",
@@ -2735,5 +2761,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-11T00:05:14.829165+00:00"
+  "last_pipeline_audit_at": "2026-12-12T00:29:01.944360+00:00"
 }

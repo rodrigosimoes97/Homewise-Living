@@ -1418,3 +1418,31 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-11 00:05:18,481 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (81 itens)
 2026-12-11 00:05:18,492 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '7 Designer-Approved Backyard Color Ideas for Your Patio' (intent=list)
 2026-12-11 00:05:18,492 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '7 Designer-Approved Ways to Add Color to Your Backyard' | 3 Pins gerados
+2026-12-12 00:28:40,849 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-12 00:28:40,921 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-12 00:28:41,123 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-12 00:28:41,196 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-12 00:28:41,289 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-12 00:28:41,294 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-12 00:28:42,478 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (26 oportunidades)
+2026-12-12 00:28:42,479 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-12 00:28:42,479 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-12 00:28:42,480 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Friendly Furniture (tag: pets)
+2026-12-12 00:28:42,481 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 00:28:46,409 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2823
+2026-12-12 00:28:46,411 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 00:29:00,026 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=9637
+2026-12-12 00:29:00,124 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 00:29:01,810 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=424
+2026-12-12 00:29:01,943 INFO src.app.duplicate_checker - Indexed post: how-to-style-pet-friendly-furniture-on-any-budget (Total: 28)
+2026-12-12 00:29:08,478 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (81 itens)
+2026-12-12 00:29:08,500 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 00:29:08,510 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (82 itens)
+2026-12-12 00:29:08,534 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Step-by-Step Guide: Styling Pet-Friendly Furniture' (intent=guide)
+2026-12-12 00:29:08,542 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 00:29:08,552 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (83 itens)
+2026-12-12 00:29:08,572 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Tired of Pet Wear on Upholstery? Smart Furniture Ideas' (intent=mistakes)
+2026-12-12 00:29:08,580 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 00:29:08,588 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (84 itens)
+2026-12-12 00:29:08,620 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Pet-Friendly Furniture & Styling Guide for Modern Homes' (intent=list)
+2026-12-12 00:29:08,620 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'How to Style Pet-Friendly Furniture on Any Budget' | 3 Pins gerados
