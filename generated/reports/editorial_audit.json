@@ -2709,6 +2709,73 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-12T23:15:55.303868+00:00",
+      "article_slug": "modern-organic-smart-home-basics",
+      "article_title": "Modern Organic Smart Home Basics You Can Try This Weekend",
+      "primary_keyword": "smart home basics",
+      "search_intent": "informational",
+      "consistency_score": 89,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 24,
+        "search_intent_alignment": 24,
+        "topical_relevance": 19,
+        "content_completeness": 13,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [],
+      "warnings": [
+        "H2/H3 headings do not reference the core topic promised by the title.",
+        "Article excerpt cuts off prematurely at the end of the Essential Smart Lighting section.",
+        "Introduction is cut off mid-sentence in the provided text."
+      ],
+      "suggested_corrections": [
+        "Update H2 headings so each section clearly reflects the article's promised subject.",
+        "Ensure the full article text is provided to evaluate the complete weekend step-by-step implementation.",
+        "Fix truncated sentences in the introduction and tail end of the excerpt."
+      ],
+      "final_decision": "APPROVED_WITH_WARNINGS",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-12T23:12:10.704985+00:00",
+      "article_slug": "smart-home-basics-calmer-clutter-free-space",
+      "article_title": "Smart Home Basics for a Calmer, Clutter-Free Space",
+      "primary_keyword": "smart home basics",
+      "search_intent": "informational",
+      "consistency_score": 59,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 6,
+        "topical_relevance": 4,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [
+        "Title promises common mistakes/pitfalls, but the content does not clearly identify what to avoid.",
+        "2 of 5 H2 sections appear unrelated to the title and target topic."
+      ],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Article length (612 words) is slightly below the editorial guideline (700 words).",
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "The article excerpt cuts off at the end of the final paragraph."
+      ],
+      "suggested_corrections": [
+        "Clearly call out specific mistakes and practical fixes in dedicated sections.",
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Remove off-topic headings and ensure every H2 directly supports the primary topic.",
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Ensure the final section on functional zones is fully completed with proper concluding thoughts."
+      ],
+      "final_decision": "REJECTED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Title promises common mistakes/pitfalls, but the content does not clearly identify what to avoid.; 2 of 5 H2 sections appear unrelated to the title and target topic."
+    },
+    {
       "timestamp": "2026-12-12T00:29:01.944360+00:00",
       "article_slug": "how-to-style-pet-friendly-furniture-on-any-budget",
       "article_title": "How to Style Pet-Friendly Furniture on Any Budget",
@@ -2761,5 +2828,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-12T00:29:01.944360+00:00"
+  "last_pipeline_audit_at": "2026-12-12T23:15:55.303868+00:00"
 }

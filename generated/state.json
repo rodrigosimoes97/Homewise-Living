@@ -1,5 +1,5 @@
 {
-  "runs": 30,
+  "runs": 31,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -29,7 +29,8 @@
     "beginner-gardening",
     "home-office-setup",
     "this-designer-thinks-your-backyard-could-use-a-lit",
-    "pet-friendly-furniture"
+    "pet-friendly-furniture",
+    "smart-home-basics"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -59,7 +60,8 @@
     "space-saving-beginner-gardening-ideas",
     "simple-home-office-setup-small-spaces",
     "7-designer-approved-ways-to-add-color-to-your-backyard",
-    "how-to-style-pet-friendly-furniture-on-any-budget"
+    "how-to-style-pet-friendly-furniture-on-any-budget",
+    "modern-organic-smart-home-basics"
   ],
   "last_run": "2026-12-12",
   "recent_tags": [
@@ -90,7 +92,8 @@
     "garden",
     "home-office",
     "garden",
-    "pets"
+    "pets",
+    "home-office"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -120,14 +123,15 @@
     "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
     "Simple Home Office Setup Ideas for Small Spaces",
     "7 Designer-Approved Ways to Add Color to Your Backyard",
-    "How to Style Pet-Friendly Furniture on Any Budget"
+    "How to Style Pet-Friendly Furniture on Any Budget",
+    "Modern Organic Smart Home Basics You Can Try This Weekend"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 14,
     "kitchen": 3,
     "garden": 2,
-    "home-office": 1,
+    "home-office": 2,
     "pets": 1
   },
   "topic_rotation": {
@@ -135,7 +139,7 @@
     "decor": 7,
     "kitchen": 1,
     "garden": 2,
-    "home-office": 1,
+    "home-office": 2,
     "pets": 1
   }
 }

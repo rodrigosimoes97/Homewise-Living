@@ -1446,3 +1446,68 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-12 00:29:08,588 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (84 itens)
 2026-12-12 00:29:08,620 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Pet-Friendly Furniture & Styling Guide for Modern Homes' (intent=list)
 2026-12-12 00:29:08,620 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'How to Style Pet-Friendly Furniture on Any Budget' | 3 Pins gerados
+2026-12-12 23:04:34,911 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-12 23:04:34,936 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-12 23:04:35,157 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-12 23:04:35,183 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-12 23:04:35,236 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-12 23:04:35,242 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-12 23:04:35,243 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-12 23:04:35,243 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-12 23:04:35,246 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Smart Home Basics (tag: home-office)
+2026-12-12 23:04:35,246 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'home-office'; alternando para modo 'info'.
+2026-12-12 23:04:35,248 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:05:16,128 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3056
+2026-12-12 23:05:16,131 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:05:16,854 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-12 23:05:21,855 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:06:11,851 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=9621
+2026-12-12 23:06:11,988 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:07:12,087 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-12 23:07:12,087 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:08:12,157 WARNING src.app.gemini_client - [Gemini] key#2 timeout
+2026-12-12 23:08:12,158 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-12 23:08:33,501 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 OK finishReason=STOP len_chars=545
+2026-12-12 23:08:33,584 INFO __main__ - [TargetedRewrite 1/2] Revisando 'Smart Home Basics for a Calmer, Clutter-Free Space' (score=69, decision=REJECTED, critical=1)
+2026-12-12 23:08:33,584 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:09:13,421 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=9364
+2026-12-12 23:09:13,459 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:09:44,859 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=445
+2026-12-12 23:09:44,922 INFO __main__ - [TargetedRewrite 2/2] Revisando 'Smart Home Basics for a Calmer, Clutter-Free Space: Pitfalls to Avoid' (score=82, decision=REJECTED, critical=1)
+2026-12-12 23:09:44,923 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:10:33,363 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=8614
+2026-12-12 23:10:33,399 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:11:33,468 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-12 23:11:33,468 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:12:10,640 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=411
+2026-12-12 23:12:10,707 WARNING __main__ - [Tentativa 1 (Post 1/1)] Artigo rejeitado na auditoria editorial: Title promises common mistakes/pitfalls, but the content does not clearly identify what to avoid.; 2 of 5 H2 sections appear unrelated to the title and target topic.
+2026-12-12 23:12:10,708 WARNING __main__ - [Tentativa 1 (Post 1/1)] Tentativa descartada sem publicação.
+2026-12-12 23:12:10,708 INFO __main__ - ─── Tentativa 2 (Post 1/1) ───
+2026-12-12 23:12:10,709 INFO __main__ - [Tentativa 2 (Post 1/1)] Tópico selecionado para equilíbrio de board: Smart Home Basics (tag: home-office)
+2026-12-12 23:12:10,710 INFO __main__ - [Tentativa 2 (Post 1/1)] Nenhum produto verificado disponível para 'home-office'; alternando para modo 'info'.
+2026-12-12 23:12:10,711 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:13:10,775 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-12 23:13:10,775 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:13:38,220 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=3392
+2026-12-12 23:13:38,222 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:13:50,953 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-12 23:13:55,953 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:14:56,036 WARNING src.app.gemini_client - [Gemini] key#2 timeout
+2026-12-12 23:14:56,037 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-12 23:15:41,156 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 OK finishReason=STOP len_chars=11309
+2026-12-12 23:15:41,201 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-12 23:15:44,376 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-12 23:15:49,376 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-12 23:15:55,174 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=588
+2026-12-12 23:15:55,302 INFO src.app.duplicate_checker - Indexed post: modern-organic-smart-home-basics (Total: 29)
+2026-12-12 23:15:59,398 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (84 itens)
+2026-12-12 23:15:59,409 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 23:15:59,418 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (85 itens)
+2026-12-12 23:15:59,431 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Beginner Guide to Aesthetic Smart Home Setup' (intent=guide)
+2026-12-12 23:15:59,432 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 23:15:59,441 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (86 itens)
+2026-12-12 23:15:59,453 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Hide Smart Tech in Warm Organic Spaces' (intent=mistakes)
+2026-12-12 23:15:59,454 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-12_pins.csv com 8 keywords
+2026-12-12 23:15:59,463 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (87 itens)
+2026-12-12 23:15:59,475 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Modern Organic Smart Home Basics for Beginners' (intent=list)
+2026-12-12 23:15:59,475 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: 'Modern Organic Smart Home Basics You Can Try This Weekend' | 3 Pins gerados
