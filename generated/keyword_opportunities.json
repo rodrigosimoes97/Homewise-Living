@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:28:42.477570+00:00",
+  "generated_at": "2026-12-13T22:50:22.061525+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -9,8 +9,8 @@
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
     "total_opportunities": 26,
-    "open_opportunities": 24,
-    "already_satisfied_count": 2,
+    "open_opportunities": 21,
+    "already_satisfied_count": 5,
     "by_intent": {
       "guide": 6,
       "checklist": 3,
@@ -990,12 +990,24 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'smart home basics' — oportunidade inédita de guia pilar (how_to)."
+      "existing_published_articles": [
+        {
+          "slug": "modern-organic-smart-home-basics",
+          "title": "Modern Organic Smart Home Basics You Can Try This Weekend",
+          "url": "/modern-organic-smart-home-basics",
+          "tag": "home-office",
+          "detected_intent": "how_to",
+          "same_intent": true,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "basics"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [],
+      "recommended_action": "SKIP",
       "catalog_slug": "smart-home-basics"
     },
     {
@@ -1128,12 +1140,28 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'pet-friendly furniture' — oportunidade inédita de guia pilar (tips)."
+      "existing_published_articles": [
+        {
+          "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
+          "title": "How to Style Pet-Friendly Furniture on Any Budget",
+          "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "friendly",
+            "furniture",
+            "pet"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet-friendly furniture'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "pet-friendly-furniture"
     },
     {
@@ -1169,10 +1197,25 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
+      "existing_published_articles": [
+        {
+          "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
+          "title": "How to Style Pet-Friendly Furniture on Any Budget",
+          "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "pet"
+          ],
+          "satisfies_intent": false
+        }
+      ],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'pet organization' — oportunidade inédita de guia pilar (tips)."
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet organization'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
       "recommended_action": "CREATE",
       "catalog_slug": "pet-organization"
@@ -1251,20 +1294,34 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'pet home tips' — oportunidade inédita de guia pilar (tips)."
+      "existing_published_articles": [
+        {
+          "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
+          "title": "How to Style Pet-Friendly Furniture on Any Budget",
+          "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "pet"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet home tips'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "two-iconic-italian-companies-join-together-to-create-one-sleek-new-des",
-      "topic_name": "Two Iconic Italian Companies Join Together to Create One Sleek New Design",
+      "topic_slug": "don-t-invite-guests-over-until-you-ve-checked-these-hidden-home-hazard",
+      "topic_name": "Don’t Invite Guests Over Until You’ve Checked These Hidden Home Hazards",
       "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "two iconic italian companies join together to create one sleek new design",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "don’t invite guests over until you’ve checked these hidden home hazards",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1273,17 +1330,17 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "two iconic italian companies join together to create one sleek new design for small spaces",
-        "practical two iconic italian companies join together to create one sleek new design on a budget",
-        "step by step two iconic italian companies join together to create one sleek new design checklist",
-        "modern organic two iconic italian companies join together to create one sleek new design"
+        "don’t invite guests over until you’ve checked these hidden home hazards for small spaces",
+        "practical don’t invite guests over until you’ve checked these hidden home hazards on a budget",
+        "step by step don’t invite guests over until you’ve checked these hidden home hazards checklist",
+        "modern organic don’t invite guests over until you’ve checked these hidden home hazards"
       ],
       "search_intent": "checklist",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach two iconic italian companies join together to create one sleek new design in a small home?",
-        "How much time or budget does two iconic italian companies join together to create one sleek new design typically take?",
-        "Which materials or storage solutions work best for two iconic italian companies join together to create one sleek new design?"
+        "What is the best way to approach don’t invite guests over until you’ve checked these hidden home hazards in a small home?",
+        "How much time or budget does don’t invite guests over until you’ve checked these hidden home hazards typically take?",
+        "Which materials or storage solutions work best for don’t invite guests over until you’ve checked these hidden home hazards?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1292,25 +1349,10 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [
-        {
-          "slug": "one-question-designers-ask-before-buying-new-furniture",
-          "title": "This Is The One Question Designers Ask Before Buying New Furniture",
-          "url": "/one-question-designers-ask-before-buying-new-furniture",
-          "tag": "home-organization",
-          "detected_intent": "checklist",
-          "same_intent": true,
-          "keyword_coverage": 0.18,
-          "matched_terms": [
-            "new",
-            "one"
-          ],
-          "satisfies_intent": false
-        }
-      ],
+      "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+        "Nenhum artigo publicado cobre 'don’t invite guests over until you’ve checked these hidden home hazards' — oportunidade inédita de guia pilar (checklist)."
       ],
       "recommended_action": "CREATE"
     },

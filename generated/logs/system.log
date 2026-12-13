@@ -1511,3 +1511,52 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-12 23:15:59,463 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (87 itens)
 2026-12-12 23:15:59,475 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Modern Organic Smart Home Basics for Beginners' (intent=list)
 2026-12-12 23:15:59,475 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: 'Modern Organic Smart Home Basics You Can Try This Weekend' | 3 Pins gerados
+2026-12-13 22:50:20,529 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-13 22:50:20,549 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-13 22:50:20,734 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-13 22:50:20,759 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-13 22:50:20,805 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-13 22:50:20,810 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-13 22:50:22,063 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (26 oportunidades)
+2026-12-13 22:50:22,063 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-13 22:50:22,063 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-13 22:50:22,065 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Organization (tag: pets)
+2026-12-13 22:50:22,065 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-13 22:50:22,067 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:50:25,867 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2630
+2026-12-13 22:50:25,870 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:50:57,625 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=11251
+2026-12-13 22:50:57,733 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:50:59,344 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=450
+2026-12-13 22:50:59,400 INFO __main__ - [TargetedRewrite 1/2] Revisando '5 Smart Pet Organization Ideas for a Clutter-Free Home' (score=98, decision=APPROVED, critical=0)
+2026-12-13 22:50:59,400 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:10,448 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=11028
+2026-12-13 22:51:10,482 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:12,404 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=685
+2026-12-13 22:51:12,442 INFO __main__ - [TargetedRewrite 2/2] Revisando '5 Smart Pet Organization Ideas for a Clutter-Free Home' (score=98, decision=APPROVED, critical=0)
+2026-12-13 22:51:12,442 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:25,791 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=11395
+2026-12-13 22:51:25,827 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:27,007 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=410
+2026-12-13 22:51:27,056 WARNING __main__ - [Tentativa 1 (Post 1/1)] Artigo rejeitado na auditoria editorial: Consistency score 98/100 (APPROVED) após 2 reescritas
+2026-12-13 22:51:27,056 WARNING __main__ - [Tentativa 1 (Post 1/1)] Tentativa descartada sem publicação.
+2026-12-13 22:51:27,056 INFO __main__ - ─── Tentativa 2 (Post 1/1) ───
+2026-12-13 22:51:27,057 INFO __main__ - [Tentativa 2 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Organization (tag: pets)
+2026-12-13 22:51:27,058 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:32,715 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3363
+2026-12-13 22:51:32,717 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:46,574 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=10501
+2026-12-13 22:51:46,608 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-13 22:51:48,237 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=526
+2026-12-13 22:51:48,318 INFO src.app.duplicate_checker - Indexed post: step-by-step-pet-organization-checklist (Total: 30)
+2026-12-13 22:51:51,268 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (87 itens)
+2026-12-13 22:51:51,277 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-13_pins.csv com 8 keywords
+2026-12-13 22:51:51,284 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (88 itens)
+2026-12-13 22:51:51,295 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Organize Pet Gear: Step-by-Step Checklist' (intent=guide)
+2026-12-13 22:51:51,296 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-13_pins.csv com 8 keywords
+2026-12-13 22:51:51,303 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (89 itens)
+2026-12-13 22:51:51,314 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Stop Pet Clutter: Easy Room-by-Room Organization' (intent=mistakes)
+2026-12-13 22:51:51,315 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-13_pins.csv com 8 keywords
+2026-12-13 22:51:51,322 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (90 itens)
+2026-12-13 22:51:51,336 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Pet Organization Checklist for a Clean Home' (intent=list)
+2026-12-13 22:51:51,336 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: 'The Step-by-Step Pet Organization Checklist for Homes' | 3 Pins gerados

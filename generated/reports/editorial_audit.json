@@ -2709,6 +2709,61 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-13T22:51:48.319623+00:00",
+      "article_slug": "step-by-step-pet-organization-checklist",
+      "article_title": "The Step-by-Step Pet Organization Checklist for Homes",
+      "primary_keyword": "pet organization checklist",
+      "search_intent": "informational",
+      "consistency_score": 93,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 20,
+        "content_completeness": 12,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (899 words) is slightly below the editorial guideline (1200 words).",
+        "Article excerpt cuts off abruptly under 'Managing Dirt and Moisture'.",
+        "Missing lower steps (Steps 3-5) and conclusion in the excerpt provided."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Ensure the full article text is completed through Step 5 and the maintenance section to deliver on the full checklist promise."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-13T22:51:27.052970+00:00",
+      "article_slug": "smart-pet-organization-ideas-clutter-free-home",
+      "article_title": "5 Smart Pet Organization Ideas for a Clutter-Free Home",
+      "primary_keyword": "pet organization storage",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article text cuts off mid-sentence under the second section."
+      ],
+      "suggested_corrections": [
+        "Provide the complete article text to ensure all 5 promised ideas and conclusion are fully audited."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 98/100 (APPROVED) após 2 reescritas"
+    },
+    {
       "timestamp": "2026-12-12T23:15:55.303868+00:00",
       "article_slug": "modern-organic-smart-home-basics",
       "article_title": "Modern Organic Smart Home Basics You Can Try This Weekend",
@@ -2828,5 +2883,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-12T23:15:55.303868+00:00"
+  "last_pipeline_audit_at": "2026-12-13T22:51:48.319623+00:00"
 }
