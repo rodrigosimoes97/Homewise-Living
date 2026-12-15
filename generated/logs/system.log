@@ -1560,3 +1560,37 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-13 22:51:51,322 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (90 itens)
 2026-12-13 22:51:51,336 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Pet Organization Checklist for a Clean Home' (intent=list)
 2026-12-13 22:51:51,336 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: 'The Step-by-Step Pet Organization Checklist for Homes' | 3 Pins gerados
+2026-12-15 03:35:04,269 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-15 03:35:04,328 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-15 03:35:04,555 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-15 03:35:04,631 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-15 03:35:04,716 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-15 03:35:04,722 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-15 03:35:06,696 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (26 oportunidades)
+2026-12-15 03:35:06,697 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-15 03:35:06,697 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-15 03:35:06,698 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Patio Design (tag: garden)
+2026-12-15 03:35:06,699 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'garden'; alternando para modo 'info'.
+2026-12-15 03:35:06,700 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-15 03:35:11,225 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3310
+2026-12-15 03:35:11,228 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-15 03:35:27,260 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=11759
+2026-12-15 03:35:27,372 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-15 03:35:30,664 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=517
+2026-12-15 03:35:30,719 INFO __main__ - [TargetedRewrite 1/2] Revisando '5 Patio Design Ideas for a Calmer, Clutter-Free Home' (score=81, decision=REJECTED, critical=1)
+2026-12-15 03:35:30,720 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-15 03:35:46,408 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=11774
+2026-12-15 03:35:46,449 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-15 03:35:49,142 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=412
+2026-12-15 03:35:49,231 INFO src.app.duplicate_checker - Indexed post: 5-patio-design-ideas-calmer-clutter-free-home (Total: 31)
+2026-12-15 03:35:53,086 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (90 itens)
+2026-12-15 03:35:53,095 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-15_pins.csv com 8 keywords
+2026-12-15 03:35:53,102 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (91 itens)
+2026-12-15 03:35:53,114 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Avoid 5 Common Patio Design Mistakes' (intent=guide)
+2026-12-15 03:35:53,114 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-15_pins.csv com 8 keywords
+2026-12-15 03:35:53,121 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (92 itens)
+2026-12-15 03:35:53,132 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Tired of Outdoor Clutter? Try These 5 Patio Design Fixes' (intent=mistakes)
+2026-12-15 03:35:53,133 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-15_pins.csv com 8 keywords
+2026-12-15 03:35:53,140 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (93 itens)
+2026-12-15 03:35:53,151 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Inspiring Patio Design Ideas for Outdoor Living' (intent=list)
+2026-12-15 03:35:53,152 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '5 Patio Design Ideas for a Calmer, Clutter-Free Home' | 3 Pins gerados

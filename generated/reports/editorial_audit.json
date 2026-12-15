@@ -2709,6 +2709,34 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-15T03:35:49.232188+00:00",
+      "article_slug": "5-patio-design-ideas-calmer-clutter-free-home",
+      "article_title": "5 Patio Design Ideas for a Calmer, Clutter-Free Home",
+      "primary_keyword": "patio design ideas",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 18,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Excerpt ends mid-sentence in the first heading section due to truncation."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Ensure the full article text is provided to verify complete coverage of all 5 headings."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 1,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-13T22:51:48.319623+00:00",
       "article_slug": "step-by-step-pet-organization-checklist",
       "article_title": "The Step-by-Step Pet Organization Checklist for Homes",
@@ -2883,5 +2911,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-13T22:51:48.319623+00:00"
+  "last_pipeline_audit_at": "2026-12-15T03:35:49.232188+00:00"
 }

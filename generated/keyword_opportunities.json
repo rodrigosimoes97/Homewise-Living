@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:50:22.061525+00:00",
+  "generated_at": "2026-12-15T03:35:06.695085+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -9,13 +9,13 @@
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
     "total_opportunities": 26,
-    "open_opportunities": 21,
-    "already_satisfied_count": 5,
+    "open_opportunities": 20,
+    "already_satisfied_count": 6,
     "by_intent": {
       "guide": 6,
-      "checklist": 3,
+      "checklist": 4,
       "mistakes": 1,
-      "tips": 11,
+      "tips": 10,
       "comparison": 1,
       "list": 2,
       "how_to": 2
@@ -96,10 +96,25 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
+      "existing_published_articles": [
+        {
+          "slug": "step-by-step-pet-organization-checklist",
+          "title": "The Step-by-Step Pet Organization Checklist for Homes",
+          "url": "/step-by-step-pet-organization-checklist",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "organization"
+          ],
+          "satisfies_intent": false
+        }
+      ],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'closet organization' — oportunidade inédita de guia pilar (checklist)."
+        "Existem artigos relacionados, mas nenhum com intenção 'checklist' dedicada para 'closet organization'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
       "recommended_action": "CREATE",
       "catalog_slug": "closet-organization"
@@ -138,10 +153,25 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
+      "existing_published_articles": [
+        {
+          "slug": "step-by-step-pet-organization-checklist",
+          "title": "The Step-by-Step Pet Organization Checklist for Homes",
+          "url": "/step-by-step-pet-organization-checklist",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "organization"
+          ],
+          "satisfies_intent": false
+        }
+      ],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'garage organization' — oportunidade inédita de guia pilar (mistakes)."
+        "Existem artigos relacionados, mas nenhum com intenção 'mistakes' dedicada para 'garage organization'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
       "recommended_action": "CREATE",
       "catalog_slug": "garage-organization"
@@ -179,10 +209,25 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
+      "existing_published_articles": [
+        {
+          "slug": "step-by-step-pet-organization-checklist",
+          "title": "The Step-by-Step Pet Organization Checklist for Homes",
+          "url": "/step-by-step-pet-organization-checklist",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "organization"
+          ],
+          "satisfies_intent": false
+        }
+      ],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'pantry organization' — oportunidade inédita de guia pilar (checklist)."
+        "Existem artigos relacionados, mas nenhum com intenção 'checklist' dedicada para 'pantry organization'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
       "recommended_action": "CREATE",
       "catalog_slug": "pantry-organization"
@@ -1199,6 +1244,20 @@
       },
       "existing_published_articles": [
         {
+          "slug": "step-by-step-pet-organization-checklist",
+          "title": "The Step-by-Step Pet Organization Checklist for Homes",
+          "url": "/step-by-step-pet-organization-checklist",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "organization",
+            "pet"
+          ],
+          "satisfies_intent": true
+        },
+        {
           "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
           "title": "How to Style Pet-Friendly Furniture on Any Budget",
           "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
@@ -1212,12 +1271,11 @@
           "satisfies_intent": false
         }
       ],
-      "intent_already_satisfied": false,
+      "intent_already_satisfied": true,
       "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet organization'.",
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet organization'."
       ],
-      "recommended_action": "CREATE",
+      "recommended_action": "SKIP",
       "catalog_slug": "pet-organization"
     },
     {
@@ -1296,6 +1354,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "step-by-step-pet-organization-checklist",
+          "title": "The Step-by-Step Pet Organization Checklist for Homes",
+          "url": "/step-by-step-pet-organization-checklist",
+          "tag": "pets",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "pet"
+          ],
+          "satisfies_intent": true
+        },
+        {
           "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
           "title": "How to Style Pet-Friendly Furniture on Any Budget",
           "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
@@ -1315,6 +1386,46 @@
       ],
       "recommended_action": "SKIP",
       "catalog_slug": "pet-home-tips"
+    },
+    {
+      "topic_slug": "a-once-blank-tribeca-loft-is-now-a-colorful-dinner-party-ready-family-",
+      "topic_name": "A Once-Blank Tribeca Loft Is Now a Colorful, Dinner Party–Ready Family Home",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "a once-blank tribeca loft is now a colorful, dinner party–ready family home",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "a once-blank tribeca loft is now a colorful, dinner party–ready family home for small spaces",
+        "practical a once-blank tribeca loft is now a colorful, dinner party–ready family home on a budget",
+        "step by step a once-blank tribeca loft is now a colorful, dinner party–ready family home checklist",
+        "modern organic a once-blank tribeca loft is now a colorful, dinner party–ready family home"
+      ],
+      "search_intent": "checklist",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach a once-blank tribeca loft is now a colorful, dinner party–ready family home in a small home?",
+        "How much time or budget does a once-blank tribeca loft is now a colorful, dinner party–ready family home typically take?",
+        "Which materials or storage solutions work best for a once-blank tribeca loft is now a colorful, dinner party–ready family home?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'a once-blank tribeca loft is now a colorful, dinner party–ready family home' — oportunidade inédita de guia pilar (checklist)."
+      ],
+      "recommended_action": "CREATE"
     },
     {
       "topic_slug": "don-t-invite-guests-over-until-you-ve-checked-these-hidden-home-hazard",
@@ -1353,47 +1464,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'don’t invite guests over until you’ve checked these hidden home hazards' — oportunidade inédita de guia pilar (checklist)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "14-unfinished-basement-ideas-you-can-diy-in-a-weekend",
-      "topic_name": "14 Unfinished Basement Ideas You Can DIY in a Weekend",
-      "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "14 unfinished basement ideas you can diy in a weekend",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "14 unfinished basement ideas you can diy in a weekend for small spaces",
-        "practical 14 unfinished basement ideas you can diy in a weekend on a budget",
-        "step by step 14 unfinished basement ideas you can diy in a weekend checklist",
-        "modern organic 14 unfinished basement ideas you can diy in a weekend"
-      ],
-      "search_intent": "tips",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "Cant afford a full basement renovation, but still want to be able to use the space comfortably?",
-        "What is the best way to approach 14 unfinished basement ideas you can diy in a weekend in a small home?",
-        "How much time or budget does 14 unfinished basement ideas you can diy in a weekend typically take?",
-        "Which materials or storage solutions work best for 14 unfinished basement ideas you can diy in a weekend?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '14 unfinished basement ideas you can diy in a weekend' — oportunidade inédita de guia pilar (tips)."
       ],
       "recommended_action": "CREATE"
     }
