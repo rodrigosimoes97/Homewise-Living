@@ -288,6 +288,60 @@ class TestSEOAndQuality(unittest.TestCase):
             self.assertEqual(parsed["summary"]["board_count"], 1)
             self.assertEqual(parsed["summary"]["active_pins_count"], 23)
 
+        csv_dec = self.repo_root / "Pinterest Analytics overview 20261114-20261214.csv"
+        if csv_dec.exists():
+            tracker = PinterestPerformanceTracker()
+            parsed = tracker.parse_analytics_overview_csv(csv_dec)
+            self.assertEqual(parsed["summary"]["total_impressions"], 521)
+            self.assertEqual(parsed["summary"]["total_pin_clicks"], 20)
+            self.assertEqual(parsed["summary"]["total_outbound_clicks"], 2)
+            self.assertEqual(parsed["summary"]["total_saves"], 0)
+            self.assertIn("low_save_rate", parsed["summary"]["bottlenecks"])
+            self.assertIn("pin_clicks_not_converting_to_outbound", parsed["summary"]["bottlenecks"])
+
+    def test_13_click_save_ctas_and_overlay_copy(self) -> None:
+        """Verifica que todos os pins tenham CTA duplo (clique + save) e overlay sem H2s de template."""
+        from src.app.pinterest_seo import ensure_click_save_cta
+
+        no_cta = (
+            "Learn 5 essential patio design fixes to turn a messy porch into a calm retreat. "
+            "Master low-profile furniture layout, modern organic materials, and clever hidden storage solutions."
+        )
+        enforced = ensure_click_save_cta(no_cta, intent="guide", primary_keyword="patio design ideas")
+        self.assertTrue(140 <= len(enforced) <= 260)
+        self.assertRegex(enforced.lower(), r"\b(tap|click|read|see|view)\b")
+        self.assertRegex(enforced.lower(), r"\b(save|pin)\b")
+
+        topic = Topic(slug="patio-design", name="Patio Design", angle="outdoor living", tag="decor")
+        article_data = {
+            "title": "5 Patio Design Ideas for a Calmer Home",
+            "slug": "5-patio-design-ideas",
+            "meta_description": "Practical patio layout and storage fixes for small outdoor spaces.",
+            "html": (
+                "<h2>Key takeaways</h2><h2>In this article</h2>"
+                "<!-- ARTICLE_BODY_START -->"
+                "<h2>1. Replace Overcrowded Seating with Low-Profile Zones</h2>"
+                "<h2>2. Swap Mismatched Plastics for Natural Wood</h2>"
+                "<!-- ARTICLE_BODY_END -->"
+            ),
+            "tag": "decor",
+            "pin_educational": {
+                "pin_title": "How to Avoid 5 Common Patio Design Mistakes",
+                "pin_description": no_cta,
+                "pin_keywords": "patio layout tips, patio organization, patio design ideas, decor tips",
+            },
+        }
+        pins = generate_triple_pins(topic, article_data)
+        for p in pins:
+            self.assertTrue(140 <= len(p["pin_description"]) <= 260)
+            self.assertRegex(p["pin_description"].lower(), r"\b(tap|click|read|see|view)\b")
+            self.assertRegex(p["pin_description"].lower(), r"\b(save|pin)\b")
+            self.assertTrue(p["overlay_headline"])
+            self.assertTrue(p["cta_text"])
+            self.assertNotIn("Key takeaways", p["preview_bullets"])
+            self.assertNotIn("In this article", p["preview_bullets"])
+            self.assertIn("Replace Overcrowded Seating", p["preview_bullets"])
+
 
 if __name__ == "__main__":
     unittest.main()

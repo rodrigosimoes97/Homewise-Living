@@ -20,7 +20,12 @@ from .content import (
 from .editorial_audit import record_pipeline_audit_decision
 from .editorial_brief import build_editorial_brief, validate_editorial_brief
 from .gemini_client import GeminiClient
-from .images import create_pinterest_image, fetch_gallery_images, fetch_hero_image
+from .images import (
+    create_pinterest_image,
+    fetch_gallery_images,
+    fetch_hero_image,
+    fetch_pin_portrait_images,
+)
 from .pinterest_api import create_pin
 from .pinterest_drafts import write_draft_pack, PINTEREST_BEST_HOURS_US
 from .site import publish_post
@@ -378,6 +383,7 @@ def main() -> None:
     client = GeminiClient(api_keys=settings.gemini_api_keys, model=settings.gemini_model)
     checker = DuplicateChecker(index_path=settings.repo_root / "generated" / "content_index.json")
     tracker = PinterestPerformanceTracker(storage_path=settings.repo_root / "generated" / "pinterest_performance.json")
+    tracker.sync_latest_analytics_csv(settings.repo_root)
 
     # Pesquisa de keywords e tendências com cache (24h) para evitar custo/latência diária
     LOG.info("Carregando banco de oportunidades de palavras-chave e tendências (USA)...")
@@ -637,21 +643,38 @@ def main() -> None:
                 LOG.warning("[%s] Falha ao buscar galeria extra (não fatal): %s", slot_label, gal_exc)
                 post["gallery"] = []
 
+            # Busca fotos verticais nativas (portrait) para composição dos Pins 2:3
+            portrait_paths: list[Path] = []
+            try:
+                portrait_paths = fetch_pin_portrait_images(
+                    api_key=settings.pexels_api_key,
+                    queries=gallery_queries,
+                    out_dir=settings.repo_root / "generated" / "pinterest" / "sources",
+                    date_prefix=today.isoformat(),
+                    slug=str(post["slug"]),
+                    count=3,
+                )
+            except Exception as port_exc:
+                LOG.warning("[%s] Falha ao buscar fotos verticais de Pin (fallback para hero/galeria): %s", slot_label, port_exc)
+                portrait_paths = []
+
             # Gera os 3 Pins verticais 2:3 (1000×1500 JPEG) públicos em docs/assets/pins/
-            # usando fotos distintas (hero + galeria) e layouts distintos para maximizar CTR/Saves.
+            # priorizando fotos portrait nativas e usando colagem multi-foto + hooks curtos de CTR/Saves.
             gallery_paths = [
                 settings.repo_root / "docs" / str(g.get("src", "")).lstrip("/")
                 for g in post.get("gallery", [])
                 if isinstance(g, dict) and g.get("src")
             ]
             gallery_paths = [p for p in gallery_paths if p.exists()]
-            source_pool = [actual_hero_path] + gallery_paths
+            pin_source_pool = portrait_paths + [actual_hero_path] + gallery_paths
+            collage_pool = portrait_paths + gallery_paths + [actual_hero_path]
 
             prepared_pins: list[dict[str, Any]] = []
             for idx, pin_info in enumerate(triple_pins):
                 pin_type = pin_info["pin_type"]
                 pin_title = pin_info["pin_title"]
-                source_img = source_pool[idx % len(source_pool)]
+                source_img = pin_source_pool[idx % len(pin_source_pool)]
+                secondary_imgs = [p for p in collage_pool if p != source_img]
                 pin_public_rel = f"assets/pins/{today.isoformat()}_{post['slug']}_{pin_type}.jpeg"
                 create_pinterest_image(
                     settings.pexels_api_key,
@@ -662,6 +685,11 @@ def main() -> None:
                     pin_type=pin_type,
                     tag=post.get("tag", ""),
                     site_brand=settings.site_title,
+                    secondary_image_paths=secondary_imgs,
+                    overlay_headline=str(pin_info.get("overlay_headline") or ""),
+                    overlay_subtitle=str(pin_info.get("overlay_subtitle") or ""),
+                    cta_text=str(pin_info.get("cta_text") or ""),
+                    preview_bullets=pin_info.get("preview_bullets"),
                 )
                 prepared_pins.append({**pin_info, "public_rel": pin_public_rel})
 

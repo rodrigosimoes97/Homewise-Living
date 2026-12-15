@@ -363,6 +363,210 @@ def build_pinterest_title(
     return candidate
 
 
+def _has_click_cta(text: str) -> bool:
+    low = (text or "").lower()
+    return bool(re.search(r"\b(tap|click|read|see|view|get|check|visit|discover all|explore all)\b", low))
+
+
+def _has_save_cta(text: str) -> bool:
+    low = (text or "").lower()
+    return bool(re.search(r"\b(save|pin|bookmark)\b", low))
+
+
+def ensure_click_save_cta(description: str, intent: str, primary_keyword: str = "") -> str:
+    """
+    Garante que toda descrição de Pin (mesmo vinda do Gemini) tenha gancho + CTA explícito
+    de CLIQUE e SAVE dentro da janela de 140-260 caracteres.
+    """
+    clean = _normalize_whitespace(description)
+    if not clean:
+        return clean
+
+    has_click = _has_click_cta(clean)
+    has_save = _has_save_cta(clean)
+    if has_click and has_save and 140 <= len(clean) <= 260:
+        return clean
+
+    cta_by_intent = {
+        "how_to": "Tap to read the full step-by-step guide & save for later!",
+        "list": "Tap to see all the ideas & save this pin to your board!",
+        "checklist": "Click to get the full checklist & save for your project!",
+        "tips": "Tap to read every tip & save this pin for later!",
+        "mistakes": "Click to see all fixes & save this guide for later!",
+        "guide": "Tap to read the full guide & save this pin for later!",
+        "routine": "Click to get the full routine & save to your board!",
+    }
+    if has_save and not has_click:
+        cta = {
+            "how_to": "Tap to read the full step-by-step guide!",
+            "list": "Tap to view all ideas on the blog!",
+            "checklist": "Click to grab the full printable checklist!",
+            "tips": "Tap to read all the practical tips inside!",
+            "mistakes": "Click to see the full fixes inside!",
+            "guide": "Tap to read the full guide on the blog!",
+            "routine": "Click to get the full daily routine!",
+        }.get(intent, "Tap to read the full guide on the blog!")
+    elif has_click and not has_save:
+        cta = "Save this pin for your next home refresh!"
+    else:
+        cta = cta_by_intent.get(intent, "Tap to read the full guide & save for later!")
+
+    # Remove reticências ou pontuação solta antes de anexar o CTA
+    max_body = 260 - len(cta) - 1
+    body = clean
+    if len(body) > max_body:
+        # Tenta cortar na última frase completa que caiba
+        sentences = re.split(r"(?<=[.!?])\s+", body)
+        kept: list[str] = []
+        for s in sentences:
+            candidate = " ".join(kept + [s]).strip()
+            if len(candidate) <= max_body:
+                kept.append(s)
+            else:
+                break
+        if kept and len(" ".join(kept)) >= 75:
+            body = " ".join(kept)
+        else:
+            body = _trim_at_word_boundary(body, max_body).rstrip(",;:-")
+
+    if body and not body.endswith((".", "!", "?")):
+        body += "."
+
+    combined = _normalize_whitespace(f"{body} {cta}")
+    if len(combined) > 260:
+        combined = _trim_at_word_boundary(combined, 260)
+    if len(combined) < 140 and primary_keyword:
+        extra = f" Practical {primary_keyword} ideas for everyday homes."
+        if len(combined) + len(extra) <= 260:
+            combined = _normalize_whitespace(f"{body}{extra} {cta}")
+    return combined
+
+
+def extract_article_highlights(html: str, max_items: int = 3) -> list[str]:
+    """Extrai até 3 tópicos curtos reais dos H2 do corpo do artigo para preview visual no Pin."""
+    if not html:
+        return []
+    body_match = re.search(
+        r"<!--\s*ARTICLE_BODY_START\s*-->(.*?)<!--\s*ARTICLE_BODY_END\s*-->",
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    scoped_html = body_match.group(1) if body_match else html
+    headings = re.findall(r"<h2[^>]*>(.*?)</h2>", scoped_html, flags=re.IGNORECASE | re.DOTALL)
+    ignored = {
+        "helpful resources", "recommended reading", "frequently asked questions",
+        "faq", "conclusion", "final thoughts", "common dilemma",
+        "key takeaways", "in this article", "table of contents", "quick summary",
+    }
+    highlights: list[str] = []
+    _dangling = {"with", "for", "and", "or", "the", "a", "an", "in", "on", "to", "of", "by", "from", "into"}
+    for raw_h in headings:
+        text = _normalize_whitespace(re.sub(r"<[^>]+>", "", raw_h))
+        text = re.sub(r"^\d+[.)]\s*", "", text).strip()
+        low = text.lower()
+        if not text or any(ig in low for ig in ignored):
+            continue
+        if ":" in text and len(text.split(":", 1)[1].strip()) >= 12:
+            text = text.split(":", 1)[1].strip()
+        for sep in (" with ", " for ", " using ", " without "):
+            if sep in text.lower():
+                idx = text.lower().index(sep)
+                left = text[:idx].strip()
+                if len(left) >= 16:
+                    text = left
+                    break
+        short = _trim_at_word_boundary(text, 44)
+        words = short.split()
+        while len(words) > 2 and words[-1].lower().strip(",:-") in _dangling:
+            words.pop()
+        short = " ".join(words).rstrip(",:-")
+        if 8 <= len(short) <= 46 and short not in highlights:
+            highlights.append(short)
+        if len(highlights) >= max_items:
+            break
+    return highlights
+
+
+def build_overlay_copy(
+    pin_title: str,
+    article_title: str,
+    pin_type: str,
+    primary_keyword: str,
+    html: str = "",
+    raw_sub_pin: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """
+    Gera texto visual curto e escaneável (overlay_headline, overlay_subtitle, cta_text, preview_bullets)
+    separado do título SEO longo, focado em curiosidade, Saves e Outbound Clicks.
+    """
+    sub = raw_sub_pin or {}
+    highlights = extract_article_highlights(html, max_items=3)
+
+    # 1. Headline visual (até 62 chars, preservando a frase completa sem cortes bruscos)
+    raw_hl = _normalize_whitespace(str(sub.get("overlay_headline") or ""))
+    if 16 <= len(raw_hl) <= 62:
+        overlay_headline = raw_hl
+    else:
+        hl_candidate = _normalize_whitespace(pin_title)
+        for prefix in (
+            "Step-by-Step Guide:",
+            "The Complete Beginner's Guide to",
+            "Everything You Need to Know About",
+        ):
+            if hl_candidate.lower().startswith(prefix.lower()) and len(hl_candidate) > 54:
+                stripped = hl_candidate[len(prefix):].strip(" :-")
+                if len(stripped) >= 20:
+                    hl_candidate = stripped
+                    break
+        if len(hl_candidate) > 64:
+            if ":" in hl_candidate and 20 <= len(hl_candidate.split(":", 1)[0].strip()) <= 60:
+                hl_candidate = hl_candidate.split(":", 1)[0].strip()
+            else:
+                hl_candidate = _trim_at_word_boundary(hl_candidate, 60)
+        overlay_headline = hl_candidate
+
+    # 2. Subtítulo de curiosidade/preview (sem repetir os bullets)
+    raw_sub = _normalize_whitespace(str(sub.get("overlay_subtitle") or ""))
+    if 20 <= len(raw_sub) <= 68:
+        overlay_subtitle = raw_sub
+    else:
+        kw_tokens = [
+            w for w in re.findall(r"\b[a-z]+\b", (primary_keyword or "").lower())
+            if w not in {"avoid", "common", "inspiring", "try", "fix", "fixes", "stop", "tired", "easy", "best"}
+        ]
+        kw_label = " ".join(kw_tokens[:3]).strip() or "home living"
+        default_subs = {
+            "educational": f"Practical {kw_label} steps you can try this weekend",
+            "problem_solution": "Skip the guesswork — see simple, lasting room fixes",
+            "seo_search": f"Curated {kw_label} ideas & smart layout tips",
+        }
+        overlay_subtitle = _trim_at_word_boundary(
+            default_subs.get(pin_type, "Practical tips, styling & storage ideas inside"),
+            64,
+        )
+
+    # 3. CTA de ação voltado para CLIQUE DE SAÍDA (Outbound Click)
+    raw_cta = _normalize_whitespace(str(sub.get("cta_text") or "")).upper()
+    if 10 <= len(raw_cta) <= 28:
+        cta_text = raw_cta
+    else:
+        num_match = re.search(r"\b(\d+)\b", f"{pin_title} {article_title}")
+        num_str = num_match.group(1) if num_match else ""
+        if pin_type == "educational":
+            cta_text = "READ FULL GUIDE"
+        elif pin_type == "problem_solution":
+            cta_text = f"SEE ALL {num_str} FIXES" if num_str else "SEE THE FIXES"
+        else:
+            cta_text = f"VIEW ALL {num_str} IDEAS" if num_str else "VIEW ALL IDEAS"
+
+    return {
+        "overlay_headline": overlay_headline,
+        "overlay_subtitle": overlay_subtitle,
+        "cta_text": cta_text,
+        "preview_bullets": highlights,
+    }
+
+
 def build_pinterest_description(
     title: str,
     meta_description: str,
@@ -375,15 +579,15 @@ def build_pinterest_description(
     clean_meta = _normalize_whitespace(meta_description)
 
     intent_ctas: dict[str, str] = {
-        "how_to": "Save this step-by-step home guide for your next weekend refresh!",
-        "list": "Save this pin so these practical home ideas are handy when you decorate!",
-        "checklist": "Save this checklist to organize your space room by room!",
-        "tips": "Save these realistic home tips for clutter-free everyday living!",
-        "mistakes": "Save this pin to avoid common layout mistakes and upgrade your space!",
-        "guide": "Save this practical home guide to plan your next room upgrade!",
-        "routine": "Save this simple home routine to keep every room effortlessly tidy!",
+        "how_to": "Tap to read the full step-by-step guide & save for later!",
+        "list": "Tap to see all the ideas & save this pin to your board!",
+        "checklist": "Click to get the full checklist & save for your project!",
+        "tips": "Tap to read every tip & save this pin for later!",
+        "mistakes": "Click to see all fixes & save this guide for later!",
+        "guide": "Tap to read the full guide & save this pin for later!",
+        "routine": "Click to get the full routine & save to your board!",
     }
-    cta = intent_ctas.get(intent, "Save this pin for smart ideas for a better home!")
+    cta = intent_ctas.get(intent, "Tap to read the full guide & save this pin for later!")
 
     if 80 <= len(clean_meta) <= 190:
         base = clean_meta.rstrip(".!?")
@@ -465,7 +669,7 @@ def generate_pinterest_seo(
 
     gemini_pin_desc = _normalize_whitespace(article_data.get("pin_description", ""))
     if 140 <= len(gemini_pin_desc) <= 260 and not _is_generic_fallback_description(gemini_pin_desc):
-        pin_description = gemini_pin_desc
+        pin_description = ensure_click_save_cta(gemini_pin_desc, intent, primary_kw)
     else:
         pin_description = build_pinterest_description(
             title=title,
@@ -523,12 +727,95 @@ def _pin_title_matches_article_promises(
     return True
 
 
+def _build_pin_variant(
+    *,
+    pin_type: str,
+    intent: str,
+    slot_index: int,
+    utm_content: str,
+    raw_sub: dict[str, Any],
+    fallback_title: str,
+    fallback_meta: str,
+    topic_name: str,
+    article_title: str,
+    article_html: str,
+    tag: str,
+    primary_kw: str,
+    board: str,
+    default_keywords: str,
+) -> dict[str, Any]:
+    keywords_list = generate_search_keywords(
+        topic_name=topic_name,
+        title=article_title,
+        tag=tag,
+        intent=intent,
+        primary_keyword=primary_kw,
+        article_keywords=raw_sub.get("pin_keywords", default_keywords),
+    )
+    raw_title = _normalize_whitespace(raw_sub.get("pin_title", ""))
+    if (
+        40 <= len(raw_title) <= 70
+        and not _is_generic_fallback_title(raw_title)
+        and _pin_title_matches_article_promises(raw_title, article_title, article_html, primary_kw)
+    ):
+        pin_title = raw_title
+    else:
+        pin_title = build_pinterest_title(
+            title=fallback_title,
+            topic_name=topic_name,
+            tag=tag,
+            intent=intent,
+            primary_keyword=primary_kw,
+        )
+
+    raw_desc = _normalize_whitespace(raw_sub.get("pin_description", ""))
+    if 140 <= len(raw_desc) <= 260 and not _is_generic_fallback_description(raw_desc):
+        pin_desc = ensure_click_save_cta(raw_desc, intent, primary_kw)
+    else:
+        pin_desc = build_pinterest_description(
+            title=article_title,
+            meta_description=fallback_meta,
+            tag=tag,
+            intent=intent,
+            primary_keyword=primary_kw,
+            html=article_html,
+        )
+        pin_desc = ensure_click_save_cta(pin_desc, intent, primary_kw)
+
+    overlay = build_overlay_copy(
+        pin_title=pin_title,
+        article_title=article_title,
+        pin_type=pin_type,
+        primary_keyword=primary_kw,
+        html=article_html,
+        raw_sub_pin=raw_sub,
+    )
+
+    return {
+        "pin_type": pin_type,
+        "intent": intent,
+        "primary_keyword": primary_kw,
+        "pin_title": pin_title,
+        "pin_description": pin_desc,
+        "overlay_headline": overlay["overlay_headline"],
+        "overlay_subtitle": overlay["overlay_subtitle"],
+        "cta_text": overlay["cta_text"],
+        "preview_bullets": overlay["preview_bullets"],
+        "keywords": ", ".join(keywords_list),
+        "keywords_list": keywords_list,
+        "board": board,
+        "slot_index": slot_index,
+        "utm_content": utm_content,
+    }
+
+
 def generate_triple_pins(
     topic: "Topic | str",
     article_data: dict[str, Any],
     performance_tracker: PinterestPerformanceTracker | None = None,
     editorial_brief: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
+    del performance_tracker  # reservado para ponderação futura
     from .topics import Topic as _Topic
     topic_name = topic.name if isinstance(topic, _Topic) else str(topic)
     topic_tag = topic.tag if isinstance(topic, _Topic) else ""
@@ -539,165 +826,61 @@ def generate_triple_pins(
     brief_pk = str((editorial_brief or {}).get("primary_keyword") or "").strip().lower()
     primary_kw = brief_pk or extract_core_topic_phrase(topic_name, title)
     board = US_PINTEREST_BOARDS.get(tag, "Home Organization & Storage Solutions")
+    default_kws = article_data.get("pin_keywords", "")
 
     gemini_edu = article_data.get("pin_educational") if isinstance(article_data.get("pin_educational"), dict) else {}
     gemini_prob = article_data.get("pin_problem_solution") if isinstance(article_data.get("pin_problem_solution"), dict) else {}
     gemini_seo = article_data.get("pin_seo_search") if isinstance(article_data.get("pin_seo_search"), dict) else {}
 
-    # 1. Educational / Guide
-    edu_intent = "guide"
-    edu_keywords_list = generate_search_keywords(
-        topic_name=topic_name,
-        title=title,
-        tag=tag,
-        intent=edu_intent,
-        primary_keyword=primary_kw,
-        article_keywords=gemini_edu.get("pin_keywords", article_data.get("pin_keywords", "")),
-    )
-    raw_edu_title = _normalize_whitespace(gemini_edu.get("pin_title", ""))
-    if (
-        40 <= len(raw_edu_title) <= 70
-        and not _is_generic_fallback_title(raw_edu_title)
-        and _pin_title_matches_article_promises(raw_edu_title, title, html, primary_kw)
-    ):
-        edu_title = raw_edu_title
-    else:
-        edu_title = build_pinterest_title(
-            title=f"The Practical Guide to {primary_kw.title()}" if primary_kw else title,
+    tag_title = tag.replace("-", " ").title()
+    kw_title = primary_kw.title() if primary_kw else ""
+
+    specs = [
+        (
+            "educational",
+            "guide",
+            0,
+            "pin_educational",
+            gemini_edu,
+            f"The Practical Guide to {kw_title}" if kw_title else title,
+            meta_desc,
+        ),
+        (
+            "problem_solution",
+            "mistakes",
+            2,
+            "pin_problem_solution",
+            gemini_prob,
+            f"Common {kw_title} Mistakes and How to Fix Them" if kw_title else f"Common {tag_title} Mistakes and How to Avoid Them",
+            f"Avoid frustrating home mistakes with {primary_kw}. Learn what commonly goes wrong and simple proven solutions.",
+        ),
+        (
+            "seo_search",
+            "list",
+            4,
+            "pin_seo_search",
+            gemini_seo,
+            f"Practical {kw_title} Ideas for Everyday Homes" if kw_title else f"Top {tag_title} Ideas for Everyday Living",
+            meta_desc,
+        ),
+    ]
+
+    return [
+        _build_pin_variant(
+            pin_type=pin_type,
+            intent=intent,
+            slot_index=slot_index,
+            utm_content=utm_content,
+            raw_sub=raw_sub,
+            fallback_title=fallback_title,
+            fallback_meta=fallback_meta,
             topic_name=topic_name,
+            article_title=title,
+            article_html=html,
             tag=tag,
-            intent=edu_intent,
-            primary_keyword=primary_kw,
+            primary_kw=primary_kw,
+            board=board,
+            default_keywords=default_kws,
         )
-
-    raw_edu_desc = _normalize_whitespace(gemini_edu.get("pin_description", ""))
-    if 140 <= len(raw_edu_desc) <= 260 and not _is_generic_fallback_description(raw_edu_desc):
-        edu_desc = raw_edu_desc
-    else:
-        edu_desc = build_pinterest_description(
-            title=title,
-            meta_description=meta_desc,
-            tag=tag,
-            intent=edu_intent,
-            primary_keyword=primary_kw,
-            html=html,
-        )
-
-    pin_1 = {
-        "pin_type": "educational",
-        "intent": edu_intent,
-        "primary_keyword": primary_kw,
-        "pin_title": edu_title,
-        "pin_description": edu_desc,
-        "keywords": ", ".join(edu_keywords_list),
-        "keywords_list": edu_keywords_list,
-        "board": board,
-        "slot_index": 0,
-        "utm_content": "pin_educational",
-    }
-
-    # 2. Problem / Solution
-    prob_intent = "mistakes"
-    prob_keywords_list = generate_search_keywords(
-        topic_name=topic_name,
-        title=title,
-        tag=tag,
-        intent=prob_intent,
-        primary_keyword=primary_kw,
-        article_keywords=gemini_prob.get("pin_keywords", article_data.get("pin_keywords", "")),
-    )
-    raw_prob_title = _normalize_whitespace(gemini_prob.get("pin_title", ""))
-    if (
-        40 <= len(raw_prob_title) <= 70
-        and not _is_generic_fallback_title(raw_prob_title)
-        and _pin_title_matches_article_promises(raw_prob_title, title, html, primary_kw)
-    ):
-        prob_title = raw_prob_title
-    else:
-        prob_title = build_pinterest_title(
-            title=f"Common {primary_kw.title()} Mistakes and How to Fix Them" if primary_kw else f"Common {tag.replace('-', ' ').title()} Mistakes and How to Avoid Them",
-            topic_name=topic_name,
-            tag=tag,
-            intent=prob_intent,
-            primary_keyword=primary_kw,
-        )
-
-    raw_prob_desc = _normalize_whitespace(gemini_prob.get("pin_description", ""))
-    if 140 <= len(raw_prob_desc) <= 260 and not _is_generic_fallback_description(raw_prob_desc):
-        prob_desc = raw_prob_desc
-    else:
-        prob_desc = build_pinterest_description(
-            title=title,
-            meta_description=f"Avoid frustrating home mistakes with {primary_kw}. Learn what commonly goes wrong and simple proven solutions.",
-            tag=tag,
-            intent=prob_intent,
-            primary_keyword=primary_kw,
-            html=html,
-        )
-
-    pin_2 = {
-        "pin_type": "problem_solution",
-        "intent": prob_intent,
-        "primary_keyword": primary_kw,
-        "pin_title": prob_title,
-        "pin_description": prob_desc,
-        "keywords": ", ".join(prob_keywords_list),
-        "keywords_list": prob_keywords_list,
-        "board": board,
-        "slot_index": 2,
-        "utm_content": "pin_problem_solution",
-    }
-
-    # 3. SEO / Search
-    seo_intent = "list"
-    seo_keywords_list = generate_search_keywords(
-        topic_name=topic_name,
-        title=title,
-        tag=tag,
-        intent=seo_intent,
-        primary_keyword=primary_kw,
-        article_keywords=gemini_seo.get("pin_keywords", article_data.get("pin_keywords", "")),
-    )
-    raw_seo_title = _normalize_whitespace(gemini_seo.get("pin_title", ""))
-    if (
-        40 <= len(raw_seo_title) <= 70
-        and not _is_generic_fallback_title(raw_seo_title)
-        and _pin_title_matches_article_promises(raw_seo_title, title, html, primary_kw)
-    ):
-        seo_title = raw_seo_title
-    else:
-        seo_title = build_pinterest_title(
-            title=f"Practical {primary_kw.title()} Ideas for Everyday Homes" if primary_kw else f"Top {tag.replace('-', ' ').title()} Ideas for Everyday Living",
-            topic_name=topic_name,
-            tag=tag,
-            intent=seo_intent,
-            primary_keyword=primary_kw,
-        )
-
-    raw_seo_desc = _normalize_whitespace(gemini_seo.get("pin_description", ""))
-    if 140 <= len(raw_seo_desc) <= 260 and not _is_generic_fallback_description(raw_seo_desc):
-        seo_desc = raw_seo_desc
-    else:
-        seo_desc = build_pinterest_description(
-            title=title,
-            meta_description=meta_desc,
-            tag=tag,
-            intent=seo_intent,
-            primary_keyword=primary_kw,
-            html=html,
-        )
-
-    pin_3 = {
-        "pin_type": "seo_search",
-        "intent": seo_intent,
-        "primary_keyword": primary_kw,
-        "pin_title": seo_title,
-        "pin_description": seo_desc,
-        "keywords": ", ".join(seo_keywords_list),
-        "keywords_list": seo_keywords_list,
-        "board": board,
-        "slot_index": 4,
-        "utm_content": "pin_seo_search",
-    }
-
-    return [pin_1, pin_2, pin_3]
+        for pin_type, intent, slot_index, utm_content, raw_sub, fallback_title, fallback_meta in specs
+    ]

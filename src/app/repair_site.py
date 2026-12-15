@@ -273,6 +273,7 @@ def _rebuild_vertical_pins(
     import csv
     from urllib.parse import parse_qs, urlparse
     from .images import create_pinterest_image
+    from .pinterest_seo import build_overlay_copy, ensure_click_save_cta, extract_core_topic_phrase
 
     if not pins_dir.exists():
         return 0
@@ -300,9 +301,18 @@ def _rebuild_vertical_pins(
                 "pin_problem_solution": "problem_solution",
                 "pin_seo_search": "seo_search",
             }.get(utm_content, f"pin_{idx + 1}")
+            intent = {
+                "educational": "guide",
+                "problem_solution": "mistakes",
+                "seo_search": "list",
+            }.get(pin_type, "guide")
 
             post_meta = post_by_slug.get(slug, {})
             tag = str(post_meta.get("tag") or "home-organization")
+            article_title = str(post_meta.get("title") or row.get("Title") or slug.replace("-", " "))
+            html_path = docs_dir / f"{slug}.html"
+            article_html = html_path.read_text(encoding="utf-8", errors="replace") if html_path.exists() else ""
+
             hero_rel = str(post_meta.get("hero") or "").lstrip("/")
             hero_path = (docs_dir / hero_rel) if hero_rel else None
 
@@ -313,20 +323,45 @@ def _rebuild_vertical_pins(
                     if gp.exists():
                         gallery_paths.append(gp)
 
-            source_pool = ([hero_path] if hero_path and hero_path.exists() else []) + gallery_paths
+            portrait_dir = pins_dir / "sources"
+            portrait_paths = sorted(portrait_dir.glob(f"{date_prefix}_{slug}_pin_src_*.jpeg")) if portrait_dir.exists() else []
+            source_pool = portrait_paths + ([hero_path] if hero_path and hero_path.exists() else []) + gallery_paths
+            collage_pool = portrait_paths + gallery_paths + ([hero_path] if hero_path and hero_path.exists() else [])
+
+            pin_title = (row.get("Title") or slug.replace("-", " ")).strip()
+            clean_pk = extract_core_topic_phrase(article_title, pin_title)
+            row["Description"] = ensure_click_save_cta(
+                row.get("Description") or "",
+                intent=intent,
+                primary_keyword=clean_pk,
+            )
+
             if source_pool:
                 source_img = source_pool[idx % len(source_pool)]
+                secondary_imgs = [p for p in collage_pool if p != source_img]
+                overlay = build_overlay_copy(
+                    pin_title=pin_title,
+                    article_title=article_title,
+                    pin_type=pin_type,
+                    primary_keyword=clean_pk,
+                    html=article_html,
+                )
                 pin_rel = f"assets/pins/{date_prefix}_{slug}_{pin_type}.jpeg"
                 pin_abs = docs_dir / pin_rel
                 create_pinterest_image(
                     api_key="",
                     query=slug.replace("-", " "),
-                    title=(row.get("Title") or slug.replace("-", " ")).strip(),
+                    title=pin_title,
                     out_path=pin_abs,
                     source_image_path=source_img,
                     pin_type=pin_type,
                     tag=tag,
                     site_brand=site_title,
+                    secondary_image_paths=secondary_imgs,
+                    overlay_headline=overlay["overlay_headline"],
+                    overlay_subtitle=overlay["overlay_subtitle"],
+                    cta_text=overlay["cta_text"],
+                    preview_bullets=overlay["preview_bullets"],
                 )
                 row["Media URL"] = f"{public_base}/{pin_rel}"
                 rebuilt += 1

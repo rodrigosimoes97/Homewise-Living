@@ -125,12 +125,12 @@ Metadata & Pinterest SEO rules (all Pinterest titles/descriptions must strictly 
 - "image_query": 3–5 word natural Pexels search query for the main hero photo.
 - "gallery_queries": array of 3 distinct 3–5 word Pexels search queries showing complementary room angles, styling details, or materials related to the article.
 - "pin_title": 40–70 chars, benefit-driven for US Pinterest searchers.
-- "pin_description": 150–250 chars, natural US English with clear save CTA.
+- "pin_description": 150–250 chars, natural US English. First 90 chars must hook with the primary keyword + concrete benefit, and MUST end with a click + save CTA (e.g., "Tap to read the full guide and save this pin!").
 - "pin_keywords": 4–6 clean US Pinterest search phrases (2–4 words each, comma-separated).
 - "alt_text": accurate, descriptive image alt text (10–20 words).
-- "pin_educational": {{"pin_title": "40-70 chars step-by-step/how-to learning angle", "pin_description": "140-260 chars practical learning steps", "pin_keywords": "4-6 search phrases"}}
-- "pin_problem_solution": {{"pin_title": "40-70 chars specific reader problem & realistic fix", "pin_description": "140-260 chars addressing pain point and solution", "pin_keywords": "4-6 search phrases"}}
-- "pin_seo_search": {{"pin_title": "40-70 chars natural Pinterest search phrases & topic relevance", "pin_description": "140-260 chars rich in search queries with save CTA", "pin_keywords": "4-6 search phrases"}}
+- "pin_educational": {{"pin_title": "40-70 chars step-by-step/how-to learning angle", "pin_description": "140-260 chars practical learning preview + tap/read & save CTA", "pin_keywords": "4-6 search phrases", "overlay_headline": "22-42 chars punchy graphic headline", "overlay_subtitle": "32-64 chars curiosity preview of steps inside", "cta_text": "READ FULL GUIDE ->"}}
+- "pin_problem_solution": {{"pin_title": "40-70 chars specific reader problem & realistic fix", "pin_description": "140-260 chars pain point, curiosity hook + click & save CTA", "pin_keywords": "4-6 search phrases", "overlay_headline": "22-42 chars punchy fix headline", "overlay_subtitle": "32-64 chars specific mistake/fix teaser", "cta_text": "SEE THE FIXES ->"}}
+- "pin_seo_search": {{"pin_title": "40-70 chars natural Pinterest search phrases & topic relevance", "pin_description": "140-260 chars search-rich preview + tap to view all ideas & save CTA", "pin_keywords": "4-6 search phrases", "overlay_headline": "22-42 chars punchy ideas headline", "overlay_subtitle": "32-64 chars value teaser inviting clicks", "cta_text": "VIEW ALL IDEAS ->"}}
 """
 
 TARGETED_REWRITE_PROMPT = """\
@@ -240,7 +240,12 @@ def _postprocess_article_payload(
         t = str(raw.get("pin_title", "")).strip() or default_title
         d = str(raw.get("pin_description", "")).strip() or default_desc
         k = str(raw.get("pin_keywords", "")).strip() or default_kws
-        return {"pin_title": t, "pin_description": d, "pin_keywords": k}
+        sub = {"pin_title": t, "pin_description": d, "pin_keywords": k}
+        for opt_key in ("overlay_headline", "overlay_subtitle", "cta_text"):
+            val = str(raw.get(opt_key, "")).strip()
+            if val:
+                sub[opt_key] = val
+        return sub
 
     payload["pin_educational"] = _normalize_sub_pin(
         payload.get("pin_educational"), payload["pin_title"], payload["pin_description"], payload["pin_keywords"]
@@ -720,7 +725,13 @@ def _build_pin_description(title: str, slug: str, tag: str, meta_description: st
         base_topic = _trim_at_word_boundary(f"your {tag_phrase} space", 54)
 
     specificity = ["this weekend", "in 15 minutes", "on a budget", "step-by-step", "in small spaces", "for everyday living", "with smart storage", "starting today"]
-    ctas = ["Save this home idea", "Pin this for later", "Read the full guide", "Check the home checklist", "Get the full setup"]
+    ctas = [
+        "Tap to read the full guide and save for later",
+        "Click to see every idea and save this pin",
+        "Read the step-by-step tips and save to your board",
+        "Tap for the full checklist and pin for later",
+        "Get the full room breakdown and save this guide",
+    ]
 
     seed = slug or meta_description or tag
 
@@ -731,7 +742,7 @@ def _build_pin_description(title: str, slug: str, tag: str, meta_description: st
         "If you want to upgrade your {tag}, this breakdown focuses on practical, beautiful ideas for busy households {specific}.",
         "When home organization feels overwhelming, {topic} needs a simpler plan. Start with this {specific} method.",
         "Looking for a practical home reset? This {specific} strategy helps you improve {tag} with minimal effort.",
-        "Stop overcomplicating {tag}. This {specific} guide shows you exactly what works best for {topic}.",
+        "Skip the guesswork in {tag}. This {specific} guide shows you exactly what works best for {topic}.",
         "Want a more inviting home with less clutter? This {specific} idea for {tag} is designed for everyday comfort.",
         "Practical and timeless tips for {tag}: this {specific} breakdown of {topic} gives you tools you can use immediately.",
     ]

@@ -1396,26 +1396,59 @@
       "last_updated": "2026-12-15T03:35:53.150412+00:00"
     }
   ],
-  "last_updated": "2026-12-15T03:35:53.150438+00:00",
+  "last_updated": "2026-12-15T16:42:54.677122+00:00",
   "last_overview_summary": {
-    "total_impressions": 245,
-    "total_engagement": 10,
-    "total_pin_clicks": 8,
+    "total_impressions": 521,
+    "total_engagement": 22,
+    "total_pin_clicks": 20,
     "total_outbound_clicks": 2,
     "total_saves": 0,
+    "engagement_rate": 4.22,
+    "pin_click_rate": 3.84,
     "save_rate": 0.0,
-    "outbound_ctr": 0.82,
-    "board_count": 1,
-    "active_pins_count": 23
+    "outbound_ctr": 0.38,
+    "click_to_outbound_rate": 10.0,
+    "board_count": 4,
+    "active_pins_count": 50,
+    "bottlenecks": [
+      "low_save_rate",
+      "low_outbound_ctr",
+      "pin_clicks_not_converting_to_outbound"
+    ]
   },
   "last_overview_boards": [
     {
       "link": "https://www.pinterest.com/homewise_living/home/",
-      "impressions": 245,
-      "engagement": 10,
-      "pin_clicks": 8,
+      "impressions": 336,
+      "engagement": 16,
+      "pin_clicks": 14,
       "outbound_clicks": 2,
       "saves": 0
+    },
+    {
+      "link": "https://www.pinterest.com/homewise_living/decor/",
+      "impressions": 91,
+      "engagement": 1,
+      "pin_clicks": 1,
+      "outbound_clicks": 0,
+      "saves": 0
+    },
+    {
+      "link": "https://www.pinterest.com/homewise_living/kitchen/",
+      "impressions": 47,
+      "engagement": 4,
+      "pin_clicks": 4,
+      "outbound_clicks": 0,
+      "saves": 0
+    },
+    {
+      "link": "https://www.pinterest.com/homewise_living/home-organization/",
+      "impressions": 47,
+      "engagement": 1,
+      "pin_clicks": 1,
+      "outbound_clicks": 0,
+      "saves": 0
     }
-  ]
+  ],
+  "last_overview_file": "Pinterest Analytics overview 20261114-20261214.csv"
 }

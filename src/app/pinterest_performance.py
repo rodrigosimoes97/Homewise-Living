@@ -209,6 +209,20 @@ class PinterestPerformanceTracker:
         total_outbound_clicks = sum(b["outbound_clicks"] for b in boards)
         total_saves = sum(b["saves"] for b in boards)
 
+        pin_click_rate = round((total_pin_clicks / total_impressions) * 100, 2) if total_impressions else 0.0
+        outbound_ctr = round((total_outbound_clicks / total_impressions) * 100, 2) if total_impressions else 0.0
+        click_to_outbound_rate = round((total_outbound_clicks / total_pin_clicks) * 100, 2) if total_pin_clicks else 0.0
+        save_rate = round((total_saves / total_impressions) * 100, 2) if total_impressions else 0.0
+        engagement_rate = round((total_engagement / total_impressions) * 100, 2) if total_impressions else 0.0
+
+        bottlenecks: list[str] = []
+        if total_impressions >= 100 and save_rate < 1.0:
+            bottlenecks.append("low_save_rate")
+        if total_impressions >= 100 and outbound_ctr < 1.0:
+            bottlenecks.append("low_outbound_ctr")
+        if total_pin_clicks >= 10 and click_to_outbound_rate < 20.0:
+            bottlenecks.append("pin_clicks_not_converting_to_outbound")
+
         return {
             "daily": daily,
             "boards": boards,
@@ -219,10 +233,14 @@ class PinterestPerformanceTracker:
                 "total_pin_clicks": total_pin_clicks,
                 "total_outbound_clicks": total_outbound_clicks,
                 "total_saves": total_saves,
-                "save_rate": round((total_saves / total_impressions) * 100, 2) if total_impressions else 0.0,
-                "outbound_ctr": round((total_outbound_clicks / total_impressions) * 100, 2) if total_impressions else 0.0,
+                "engagement_rate": engagement_rate,
+                "pin_click_rate": pin_click_rate,
+                "save_rate": save_rate,
+                "outbound_ctr": outbound_ctr,
+                "click_to_outbound_rate": click_to_outbound_rate,
                 "board_count": len(boards),
                 "active_pins_count": len(top_pins),
+                "bottlenecks": bottlenecks,
             },
         }
 
@@ -240,10 +258,11 @@ class PinterestPerformanceTracker:
         if first_line and first_line[0].strip().lower().startswith("analytics overview"):
             overview = self.parse_analytics_overview_csv(path)
             data = self._load_data()
+            data["last_overview_file"] = path.name
             data["last_overview_summary"] = overview.get("summary", {})
             data["last_overview_boards"] = overview.get("boards", [])
             self._save_data(data)
-            LOG.info("[PinterestPerformance] Overview importado: %s", overview.get("summary", {}))
+            LOG.info("[PinterestPerformance] Overview importado (%s): %s", path.name, overview.get("summary", {}))
             return len(overview.get("top_pins", []))
 
         updated_count = 0
@@ -384,3 +403,22 @@ class PinterestPerformanceTracker:
         best_intent, best_avg, _ = ranked[0]
         LOG.info("[PinterestPerformance] Intent vencedor sugerido para tag '%s': %s (avg_score=%.2f)", tag, best_intent, best_avg)
         return best_intent
+
+    def get_overview_bottlenecks(self) -> list[str]:
+        """Retorna os gargalos identificados no último CSV de Analytics Overview importado."""
+        data = self._load_data()
+        summary = data.get("last_overview_summary") or {}
+        bottlenecks = summary.get("bottlenecks") or []
+        return [str(b) for b in bottlenecks if str(b).strip()]
+
+    def sync_latest_analytics_csv(self, search_dir: Path | str) -> Path | None:
+        """Procura o CSV mais recente de Analytics Overview na raiz e atualiza o tracker."""
+        base = Path(search_dir)
+        candidates = sorted(base.glob("Pinterest Analytics overview*.csv"))
+        if not candidates:
+            return None
+        latest = candidates[-1]
+        data = self._load_data()
+        if data.get("last_overview_file") != latest.name:
+            self.update_from_analytics_csv(latest)
+        return latest

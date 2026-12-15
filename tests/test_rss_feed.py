@@ -211,27 +211,38 @@ class TestRSSFeed(unittest.TestCase):
         self.assertTrue(dc_date)
 
     def test_vertical_pin_image_is_2_to_3_jpeg(self) -> None:
-        """Verifica geração de imagem vertical 1000x1500 JPEG para Pinterest."""
+        """Verifica geração de imagem vertical 1000x1500 JPEG para Pinterest nos 3 layouts (incluindo colagem)."""
         from PIL import Image
         from src.app.images import create_pinterest_image
 
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             src_img = root / "hero.jpeg"
+            extra_1 = root / "gal1.jpeg"
+            extra_2 = root / "gal2.jpeg"
             Image.new("RGB", (1200, 800), (140, 150, 140)).save(src_img, "JPEG")
-            out_pin = root / "pin.jpeg"
-            saved = create_pinterest_image(
-                api_key="",
-                query="closet storage",
-                title="10 Smart Closet Organization Ideas for Tiny Spaces",
-                out_path=out_pin,
-                source_image_path=src_img,
-                pin_type="seo_search",
-                tag="home-organization",
-            )
-            self.assertTrue(saved.exists())
-            with Image.open(saved) as im:
-                self.assertEqual(im.size, (1000, 1500))
+            Image.new("RGB", (1200, 800), (160, 145, 130)).save(extra_1, "JPEG")
+            Image.new("RGB", (1200, 800), (125, 135, 125)).save(extra_2, "JPEG")
+
+            for ptype in ("educational", "problem_solution", "seo_search"):
+                out_pin = root / f"pin_{ptype}.jpeg"
+                saved = create_pinterest_image(
+                    api_key="",
+                    query="closet storage",
+                    title="10 Smart Closet Organization Ideas for Tiny Spaces",
+                    out_path=out_pin,
+                    source_image_path=src_img,
+                    pin_type=ptype,
+                    tag="home-organization",
+                    secondary_image_paths=[extra_1, extra_2],
+                    overlay_headline="10 Smart Closet Storage Ideas",
+                    overlay_subtitle="Simple vertical shelving & hidden bin fixes inside",
+                    cta_text="VIEW ALL 10 IDEAS",
+                    preview_bullets=["Maximize Vertical Hanging", "Use Clear Modular Bins"],
+                )
+                self.assertTrue(saved.exists())
+                with Image.open(saved) as im:
+                    self.assertEqual(im.size, (1000, 1500))
 
 
 if __name__ == "__main__":
