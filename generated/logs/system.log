@@ -1626,3 +1626,31 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-16 02:58:47,830 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (96 itens)
 2026-12-16 02:58:47,844 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '7 Genius Outdoor Entertaining Ideas for Backyards & Patios' (intent=list)
 2026-12-16 02:58:47,844 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '7 Genius Outdoor Entertaining Hacks Worth Saving' | 3 Pins gerados
+2026-12-16 17:57:26,852 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-16 17:57:26,903 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-16 17:57:27,123 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-16 17:57:27,179 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-16 17:57:27,258 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-16 17:57:27,266 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-16 17:57:28,852 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (29 oportunidades)
+2026-12-16 17:57:28,853 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-16 17:57:28,853 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-16 17:57:28,854 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic balanceado (kitchen): Stainless Steel Kitchens Are So Back in 2027
+2026-12-16 17:57:28,856 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-16 17:57:57,649 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2855
+2026-12-16 17:57:57,652 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-16 17:58:34,641 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=12340
+2026-12-16 17:58:34,754 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-16 17:59:02,711 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=634
+2026-12-16 17:59:02,837 INFO src.app.duplicate_checker - Indexed post: smart-stainless-steel-kitchen-ideas-for-modern-homes (Total: 33)
+2026-12-16 17:59:09,346 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (96 itens)
+2026-12-16 17:59:09,357 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-16_pins.csv com 8 keywords
+2026-12-16 17:59:09,365 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (97 itens)
+2026-12-16 17:59:09,378 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Style Warm Stainless Steel Kitchens' (intent=guide)
+2026-12-16 17:59:09,379 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-16_pins.csv com 8 keywords
+2026-12-16 17:59:09,387 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (98 itens)
+2026-12-16 17:59:09,401 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Fix Cold Commercial Kitchens with Organic Warmth' (intent=mistakes)
+2026-12-16 17:59:09,405 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-16_pins.csv com 8 keywords
+2026-12-16 17:59:09,413 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (99 itens)
+2026-12-16 17:59:09,426 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Smart Stainless Steel Kitchen Trends & Ideas' (intent=list)
+2026-12-16 17:59:09,426 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Smart Stainless Steel Kitchen Ideas for Modern Homes' | 3 Pins gerados

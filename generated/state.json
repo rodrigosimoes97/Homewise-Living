@@ -1,5 +1,5 @@
 {
-  "runs": 34,
+  "runs": 35,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -33,7 +33,8 @@
     "smart-home-basics",
     "pet-organization",
     "patio-design",
-    "outdoor-entertaining"
+    "outdoor-entertaining",
+    "stainless-steel-kitchens-are-so-back-in-2027"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -67,7 +68,8 @@
     "modern-organic-smart-home-basics",
     "step-by-step-pet-organization-checklist",
     "5-patio-design-ideas-calmer-clutter-free-home",
-    "7-genius-outdoor-entertaining-hacks"
+    "7-genius-outdoor-entertaining-hacks",
+    "smart-stainless-steel-kitchen-ideas-for-modern-homes"
   ],
   "last_run": "2026-12-16",
   "recent_tags": [
@@ -102,7 +104,8 @@
     "home-office",
     "pets",
     "decor",
-    "decor"
+    "decor",
+    "kitchen"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -136,12 +139,13 @@
     "Modern Organic Smart Home Basics You Can Try This Weekend",
     "The Step-by-Step Pet Organization Checklist for Homes",
     "5 Patio Design Ideas for a Calmer, Clutter-Free Home",
-    "7 Genius Outdoor Entertaining Hacks Worth Saving"
+    "7 Genius Outdoor Entertaining Hacks Worth Saving",
+    "Smart Stainless Steel Kitchen Ideas for Modern Homes"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 16,
-    "kitchen": 3,
+    "kitchen": 4,
     "garden": 2,
     "home-office": 2,
     "pets": 2
@@ -149,7 +153,7 @@
   "topic_rotation": {
     "home-organization": 16,
     "decor": 7,
-    "kitchen": 1,
+    "kitchen": 2,
     "garden": 4,
     "home-office": 2,
     "pets": 2

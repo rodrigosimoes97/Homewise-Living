@@ -2709,6 +2709,34 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-16T17:59:02.839087+00:00",
+      "article_slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+      "article_title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+      "primary_keyword": "stainless steel kitchen trends",
+      "search_intent": "informational",
+      "consistency_score": 95,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article excerpt cuts off at the end during a cross-reference link.",
+        "Introduction capitalisation is inconsistent in the provided raw intro input, though fixed in the excerpt."
+      ],
+      "suggested_corrections": [
+        "Ensure the final sentence and call-to-action/link are completed cleanly.",
+        "Include specific material grade references (e.g., 304-grade stainless steel) to enhance technical practical usefulness."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-16T02:58:41.070861+00:00",
       "article_slug": "7-genius-outdoor-entertaining-hacks",
       "article_title": "7 Genius Outdoor Entertaining Hacks Worth Saving",
@@ -2939,5 +2967,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-16T02:58:41.070861+00:00"
+  "last_pipeline_audit_at": "2026-12-16T17:59:02.839087+00:00"
 }
