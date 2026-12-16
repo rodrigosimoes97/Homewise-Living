@@ -2709,6 +2709,34 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-16T02:58:41.070861+00:00",
+      "article_slug": "7-genius-outdoor-entertaining-hacks",
+      "article_title": "7 Genius Outdoor Entertaining Hacks Worth Saving",
+      "primary_keyword": "outdoor entertaining ideas",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 23,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Excerpt ends mid-sentence in section 1."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Ensure the full article text is completed and proper sentence closures are maintained."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-15T03:35:49.232188+00:00",
       "article_slug": "5-patio-design-ideas-calmer-clutter-free-home",
       "article_title": "5 Patio Design Ideas for a Calmer, Clutter-Free Home",
@@ -2911,5 +2939,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-15T03:35:49.232188+00:00"
+  "last_pipeline_audit_at": "2026-12-16T02:58:41.070861+00:00"
 }
