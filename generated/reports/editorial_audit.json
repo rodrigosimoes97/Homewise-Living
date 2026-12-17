@@ -2709,6 +2709,60 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-17T15:41:03.057647+00:00",
+      "article_slug": "modern-organic-container-gardening-ideas",
+      "article_title": "Modern Organic Container Gardening Ideas to Try",
+      "primary_keyword": "container gardening",
+      "search_intent": "informational",
+      "consistency_score": 96,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 16,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 96/100 (APPROVED) após 2 reescritas"
+    },
+    {
+      "timestamp": "2026-12-17T14:54:36.289430+00:00",
+      "article_slug": "10-practical-container-gardening-ideas-that-save-space",
+      "article_title": "10 Practical Container Gardening Ideas That Save Space",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 18,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Article excerpt cuts off midway through point 1."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Ensure the full article text is provided to verify all 10 ideas completely."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 98/100 (APPROVED) após 2 reescritas"
+    },
+    {
       "timestamp": "2026-12-16T17:59:02.839087+00:00",
       "article_slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
       "article_title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
@@ -2967,5 +3021,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-16T17:59:02.839087+00:00"
+  "last_pipeline_audit_at": "2026-12-17T15:41:03.057647+00:00"
 }
