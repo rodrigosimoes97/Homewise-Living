@@ -2009,3 +2009,44 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-17 15:53:32,280 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
 2026-12-17 15:53:47,280 ERROR __main__ - [Tentativa 6 (Post 1/1)] Gemini indisponível após 3 rodadas. Últimos erros: key#1 status=503 (alta demanda no modelo gemini-3.8-flash); key#2 timeout; key#3 status=503 (alta demanda no modelo gemini-3.8-flash); key#4 status=503 (alta demanda no modelo gemini-3.8-flash)
 2026-12-17 15:53:47,281 WARNING __main__ - [Tentativa 6 (Post 1/1)] Tentativa descartada sem publicação.
+2026-12-18 13:49:43,415 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-18 13:49:43,507 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-18 13:49:43,722 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-18 13:49:43,820 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-18 13:49:43,937 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-18 13:49:43,943 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-18 13:49:50,371 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (31 oportunidades)
+2026-12-18 13:49:50,372 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-18 13:49:50,372 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-18 13:49:50,374 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic balanceado (garden): Keep Seedlings and Houseplants Thriving With the Best Grow Lights
+2026-12-18 13:49:50,375 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-18 13:50:50,416 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-18 13:50:50,417 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-18 13:50:52,365 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-18 13:50:57,365 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-18 13:50:57,887 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-18 13:51:02,887 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-18 13:51:04,063 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-18 13:51:09,063 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.6-flash na rodada 1. Aguardando 5s antes de tentar no modelo gemini-3.8-flash.
+2026-12-18 13:51:14,064 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=2 enviando...
+2026-12-18 13:51:33,086 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=2 OK finishReason=STOP len_chars=4289
+2026-12-18 13:51:33,088 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-18 13:52:29,625 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=12010
+2026-12-18 13:52:29,713 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-18 13:53:29,801 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-18 13:53:29,801 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-18 13:54:29,887 WARNING src.app.gemini_client - [Gemini] key#2 timeout
+2026-12-18 13:54:29,887 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-18 13:55:15,147 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 OK finishReason=STOP len_chars=721
+2026-12-18 13:55:15,227 INFO src.app.duplicate_checker - Indexed post: best-grow-lights-for-indoor-plants (Total: 34)
+2026-12-18 13:55:22,831 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (99 itens)
+2026-12-18 13:55:22,838 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-18_pins.csv com 8 keywords
+2026-12-18 13:55:22,844 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (100 itens)
+2026-12-18 13:55:22,852 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Choose & Position Grow Lights for Indoor Plants' (intent=guide)
+2026-12-18 13:55:22,852 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-18_pins.csv com 8 keywords
+2026-12-18 13:55:22,858 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (101 itens)
+2026-12-18 13:55:22,866 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Fix Leggy Seedlings & Dying Houseplants Fast' (intent=mistakes)
+2026-12-18 13:55:22,866 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-18_pins.csv com 8 keywords
+2026-12-18 13:55:22,872 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (102 itens)
+2026-12-18 13:55:22,880 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Best Grow Lights for Indoor Plants & Seedlings Guide' (intent=list)
+2026-12-18 13:55:22,880 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Best Grow Lights for Seedlings and Houseplants' | 3 Pins gerados

@@ -2709,6 +2709,38 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-18T13:55:15.228035+00:00",
+      "article_slug": "best-grow-lights-for-indoor-plants",
+      "article_title": "Best Grow Lights for Seedlings and Houseplants",
+      "primary_keyword": "best grow lights for indoor plants",
+      "search_intent": "commercial_investigation",
+      "consistency_score": 91,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 19,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (950 words) is slightly below the editorial guideline (1200 words).",
+        "Detected 2 generic AI filler phrases.",
+        "Article excerpt cuts off midway through the section on maintaining established houseplants.",
+        "Lacks specific product recommendations or reviews which are typically expected for commercial investigation search intent."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Replace generic phrasing with direct, natural US editorial instructions.",
+        "Ensure concrete product categories or top fixture recommendations are included to fully satisfy commercial investigation intent.",
+        "Add explicit details on light distances (in inches/cm) and specific photoperiod hours for different plant types."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-17T15:41:03.057647+00:00",
       "article_slug": "modern-organic-container-gardening-ideas",
       "article_title": "Modern Organic Container Gardening Ideas to Try",
@@ -3021,5 +3053,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-17T15:41:03.057647+00:00"
+  "last_pipeline_audit_at": "2026-12-18T13:55:15.228035+00:00"
 }

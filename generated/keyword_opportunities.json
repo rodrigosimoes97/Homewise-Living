@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T17:57:28.850362+00:00",
+  "generated_at": "2026-12-18T13:49:50.370313+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,17 +8,17 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 29,
-    "open_opportunities": 21,
+    "total_opportunities": 31,
+    "open_opportunities": 23,
     "already_satisfied_count": 8,
     "by_intent": {
-      "guide": 7,
-      "checklist": 3,
+      "guide": 6,
+      "checklist": 2,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 1,
-      "list": 5,
-      "how_to": 2
+      "comparison": 2,
+      "list": 7,
+      "how_to": 3
     }
   },
   "opportunities": [
@@ -267,6 +267,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
           "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
@@ -364,6 +377,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
           "title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
           "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
@@ -457,6 +483,19 @@
         "is_evergreen": true
       },
       "existing_published_articles": [
+        {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
         {
           "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
@@ -1418,132 +1457,11 @@
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "introducing-the-museumalist-design-trend",
-      "topic_name": "Introducing the Museumalist Design Trend",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "introducing the museumalist design trend",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "introducing the museumalist design trend for small spaces",
-        "practical introducing the museumalist design trend on a budget",
-        "step by step introducing the museumalist design trend checklist",
-        "modern organic introducing the museumalist design trend"
-      ],
-      "search_intent": "checklist",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach introducing the museumalist design trend in a small home?",
-        "How much time or budget does introducing the museumalist design trend typically take?",
-        "Which materials or storage solutions work best for introducing the museumalist design trend?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'introducing the museumalist design trend' — oportunidade inédita de guia pilar (checklist)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "the-design-trends-that-defined-2026-and-what-s-next-for-2027",
-      "topic_name": "The Design Trends That Defined 2026—and What’s Next for 2027",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "the design trends that defined 2026—and what’s next for 2027",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "the design trends that defined 2026—and what’s next for 2027 for small spaces",
-        "practical the design trends that defined 2026—and what’s next for 2027 on a budget",
-        "step by step the design trends that defined 2026—and what’s next for 2027 checklist",
-        "modern organic the design trends that defined 2026—and what’s next for 2027"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "If gray-and-white marble, tradwives, and cold plunges dominated 2026, what will 2027 bring?",
-        "What is the best way to approach the design trends that defined 2026—and what’s next for 2027 in a small home?",
-        "How much time or budget does the design trends that defined 2026—and what’s next for 2027 typically take?",
-        "Which materials or storage solutions work best for the design trends that defined 2026—and what’s next for 2027?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'the design trends that defined 2026—and what’s next for 2027' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "stainless-steel-kitchens-are-so-back-in-2027",
-      "topic_name": "Stainless Steel Kitchens Are So Back in 2027",
-      "tag": "kitchen",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "stainless steel kitchens are so back in 2027",
-      "secondary_keywords": [
-        "kitchen organization",
-        "kitchen essentials",
-        "small kitchen storage",
-        "kitchen gadgets",
-        "meal prep tools"
-      ],
-      "long_tail_opportunities": [
-        "stainless steel kitchens are so back in 2027 for small spaces",
-        "practical stainless steel kitchens are so back in 2027 on a budget",
-        "step by step stainless steel kitchens are so back in 2027 checklist",
-        "modern organic stainless steel kitchens are so back in 2027"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach stainless steel kitchens are so back in 2027 in a small home?",
-        "How much time or budget does stainless steel kitchens are so back in 2027 typically take?",
-        "Which materials or storage solutions work best for stainless steel kitchens are so back in 2027?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'stainless steel kitchens are so back in 2027' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "8-best-trinket-dishes-that-double-as-decor-vetted-by-ad",
-      "topic_name": "8 Best Trinket Dishes That Double as Decor, Vetted by AD",
+      "topic_slug": "a-teeny-tiny-bathroom-got-a-fresh-coat-of-paint-and-instantly-feels-la",
+      "topic_name": "A Teeny-Tiny Bathroom Got a Fresh Coat of Paint and Instantly Feels Larger",
       "tag": "decor",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "8 best trinket dishes that double as decor, vetted by ad",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger",
       "secondary_keywords": [
         "home decor ideas",
         "interior styling tips",
@@ -1552,17 +1470,17 @@
         "aesthetic room decor"
       ],
       "long_tail_opportunities": [
-        "8 best trinket dishes that double as decor, vetted by ad for small spaces",
-        "practical 8 best trinket dishes that double as decor, vetted by ad on a budget",
-        "step by step 8 best trinket dishes that double as decor, vetted by ad checklist",
-        "modern organic 8 best trinket dishes that double as decor, vetted by ad"
+        "a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger for small spaces",
+        "practical a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger on a budget",
+        "step by step a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger checklist",
+        "modern organic a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger"
       ],
       "search_intent": "list",
-      "macro_search_intent": "commercial_investigation",
+      "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach 8 best trinket dishes that double as decor, vetted by ad in a small home?",
-        "How much time or budget does 8 best trinket dishes that double as decor, vetted by ad typically take?",
-        "Which materials or storage solutions work best for 8 best trinket dishes that double as decor, vetted by ad?"
+        "What is the best way to approach a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger in a small home?",
+        "How much time or budget does a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger typically take?",
+        "Which materials or storage solutions work best for a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1574,16 +1492,16 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '8 best trinket dishes that double as decor, vetted by ad' — oportunidade inédita de guia pilar (list)."
+        "Nenhum artigo publicado cobre 'a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "the-holiday-cleanup-guide-guest-rooms-linens-and-everything-in-between",
-      "topic_name": "The Holiday Cleanup Guide: Guest Rooms, Linens, and Everything in Between",
+      "topic_slug": "designers-agree-these-once-timeless-trends-will-feel-dated-in-2027",
+      "topic_name": "Designers Agree: These Once “Timeless” Trends Will Feel Dated in 2027",
       "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "the holiday cleanup guide: guest rooms, linens, and everything in between",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "designers agree: these once “timeless” trends will feel dated in 2027",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1592,22 +1510,141 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "the holiday cleanup guide: guest rooms, linens, and everything in between for small spaces",
-        "practical the holiday cleanup guide: guest rooms, linens, and everything in between on a budget",
-        "step by step the holiday cleanup guide: guest rooms, linens, and everything in between checklist",
-        "modern organic the holiday cleanup guide: guest rooms, linens, and everything in between"
+        "designers agree: these once “timeless” trends will feel dated in 2027 for small spaces",
+        "practical designers agree: these once “timeless” trends will feel dated in 2027 on a budget",
+        "step by step designers agree: these once “timeless” trends will feel dated in 2027 checklist",
+        "modern organic designers agree: these once “timeless” trends will feel dated in 2027"
       ],
-      "search_intent": "guide",
+      "search_intent": "list",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach the holiday cleanup guide: guest rooms, linens, and everything in between in a small home?",
-        "How much time or budget does the holiday cleanup guide: guest rooms, linens, and everything in between typically take?",
-        "Which materials or storage solutions work best for the holiday cleanup guide: guest rooms, linens, and everything in between?"
+        "What is the best way to approach designers agree: these once “timeless” trends will feel dated in 2027 in a small home?",
+        "How much time or budget does designers agree: these once “timeless” trends will feel dated in 2027 typically take?",
+        "Which materials or storage solutions work best for designers agree: these once “timeless” trends will feel dated in 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'designers agree: these once “timeless” trends will feel dated in 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "8-beautiful-tea-towels-that-make-a-statement-in-a-kitchen",
+      "topic_name": "8 Beautiful Tea Towels That Make a Statement in a Kitchen",
+      "tag": "kitchen",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "8 beautiful tea towels that make a statement in a kitchen",
+      "secondary_keywords": [
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools"
+      ],
+      "long_tail_opportunities": [
+        "8 beautiful tea towels that make a statement in a kitchen for small spaces",
+        "practical 8 beautiful tea towels that make a statement in a kitchen on a budget",
+        "step by step 8 beautiful tea towels that make a statement in a kitchen checklist",
+        "modern organic 8 beautiful tea towels that make a statement in a kitchen"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 8 beautiful tea towels that make a statement in a kitchen in a small home?",
+        "How much time or budget does 8 beautiful tea towels that make a statement in a kitchen typically take?",
+        "Which materials or storage solutions work best for 8 beautiful tea towels that make a statement in a kitchen?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '8 beautiful tea towels that make a statement in a kitchen' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "9-best-storage-benches-to-show-or-stow-your-stuff",
+      "topic_name": "9 Best Storage Benches to Show or Stow Your Stuff",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "9 best storage benches to show or stow your stuff",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "9 best storage benches to show or stow your stuff for small spaces",
+        "practical 9 best storage benches to show or stow your stuff on a budget",
+        "step by step 9 best storage benches to show or stow your stuff checklist",
+        "modern organic 9 best storage benches to show or stow your stuff"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach 9 best storage benches to show or stow your stuff in a small home?",
+        "How much time or budget does 9 best storage benches to show or stow your stuff typically take?",
+        "Which materials or storage solutions work best for 9 best storage benches to show or stow your stuff?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '9 best storage benches to show or stow your stuff' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "inside-a-cozy-northern-california-ski-house-accessible-only-by-gondola",
+      "topic_name": "Inside A Cozy Northern California Ski House—Accessible Only by Gondola",
+      "tag": "decor",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "inside a cozy northern california ski house—accessible only by gondola",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "inside a cozy northern california ski house—accessible only by gondola for small spaces",
+        "practical inside a cozy northern california ski house—accessible only by gondola on a budget",
+        "step by step inside a cozy northern california ski house—accessible only by gondola checklist",
+        "modern organic inside a cozy northern california ski house—accessible only by gondola"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach inside a cozy northern california ski house—accessible only by gondola in a small home?",
+        "How much time or budget does inside a cozy northern california ski house—accessible only by gondola typically take?",
+        "Which materials or storage solutions work best for inside a cozy northern california ski house—accessible only by gondola?"
       ],
       "seasonal_relevance": {
         "type": "seasonal_evergreen",
         "seasons": [
-          "winter_holiday",
           "fall_prep"
         ],
         "is_evergreen": true
@@ -1615,7 +1652,89 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'the holiday cleanup guide: guest rooms, linens, and everything in between' — oportunidade inédita de guia pilar (guide)."
+        "Nenhum artigo publicado cobre 'inside a cozy northern california ski house—accessible only by gondola' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "keep-seedlings-and-houseplants-thriving-with-the-best-grow-lights",
+      "topic_name": "Keep Seedlings and Houseplants Thriving With the Best Grow Lights",
+      "tag": "garden",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "keep seedlings and houseplants thriving with the best grow lights",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "best keep seedlings and houseplants thriving with the best grow lights tools and materials",
+        "keep seedlings and houseplants thriving with the best grow lights for small spaces",
+        "practical keep seedlings and houseplants thriving with the best grow lights on a budget",
+        "step by step keep seedlings and houseplants thriving with the best grow lights checklist",
+        "modern organic keep seedlings and houseplants thriving with the best grow lights"
+      ],
+      "search_intent": "comparison",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach keep seedlings and houseplants thriving with the best grow lights in a small home?",
+        "How much time or budget does keep seedlings and houseplants thriving with the best grow lights typically take?",
+        "Which materials or storage solutions work best for keep seedlings and houseplants thriving with the best grow lights?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'keep seedlings and houseplants thriving with the best grow lights' — oportunidade inédita de guia pilar (comparison)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "how-to-care-for-your-container-gardens-over-winter",
+      "topic_name": "How to Care for Your Container Gardens Over Winter",
+      "tag": "garden",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "how to care for your container gardens over winter",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "how to care for your container gardens over winter for small spaces",
+        "practical how to care for your container gardens over winter on a budget",
+        "step by step how to care for your container gardens over winter checklist",
+        "modern organic how to care for your container gardens over winter"
+      ],
+      "search_intent": "how_to",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach how to care for your container gardens over winter in a small home?",
+        "How much time or budget does how to care for your container gardens over winter typically take?",
+        "Which materials or storage solutions work best for how to care for your container gardens over winter?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "winter_holiday",
+          "spring_refresh"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'how to care for your container gardens over winter' — oportunidade inédita de guia pilar (how_to)."
       ],
       "recommended_action": "CREATE"
     }
