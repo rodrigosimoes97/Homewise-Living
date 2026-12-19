@@ -2709,6 +2709,34 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-19T13:17:19.469758+00:00",
+      "article_slug": "how-to-care-for-container-gardens-over-winter",
+      "article_title": "How to Care for Container Gardens Over Winter: 5 Easy Steps",
+      "primary_keyword": "overwintering container plants",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (1138 words) is slightly below the editorial guideline (1200 words).",
+        "Article excerpt is truncated towards the end of Step 1."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Ensure complete text output for full verification of steps 1 through 5."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-18T13:55:15.228035+00:00",
       "article_slug": "best-grow-lights-for-indoor-plants",
       "article_title": "Best Grow Lights for Seedlings and Houseplants",
@@ -3053,5 +3081,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-18T13:55:15.228035+00:00"
+  "last_pipeline_audit_at": "2026-12-19T13:17:19.469758+00:00"
 }
