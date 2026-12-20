@@ -2709,6 +2709,64 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-20T13:39:51.835952+00:00",
+      "article_slug": "15-minute-productivity-space-solutions-for-small-workspaces",
+      "article_title": "15-Minute Productivity Space Solutions for Small Workspaces",
+      "primary_keyword": "productivity space",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Introduction gets cut off abruptly at the end ('in fifteen minutes or').",
+        "Article excerpt cuts off in the middle of a section ('When square f')."
+      ],
+      "suggested_corrections": [
+        "Ensure the final text for the introduction and ending sections are fully completed without truncating sentences.",
+        "Explicitly detail multiple distinct 15-minute actionable steps with clear step-by-step implementations in the remaining sections."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 1,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-20T13:34:22.017756+00:00",
+      "article_slug": "modern-productivity-space-solutions-for-small-and-busy-spaces",
+      "article_title": "Modern Productivity Space Solutions for Small and Busy Spaces",
+      "primary_keyword": "productivity space",
+      "search_intent": "informational",
+      "consistency_score": 96,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 22,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Introduction and excerpt are truncated mid-sentence in the provided input.",
+        "Repetitive use of the exact phrase 'productivity space' in multiple headings risks sounding slightly keyword-stuffed."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Vary heading phrasings naturally instead of appending 'productivity space' to nearly every H2 (e.g., change 'Materials, Dimensions, and Tools Needed for Productivity Space' to 'Materials, Dimensions, and Essential Setup Tools').",
+        "Ensure complete sentence closure at the end of the introduction and conclusion sections."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 96/100 (APPROVED) após 2 reescritas"
+    },
+    {
       "timestamp": "2026-12-19T13:17:19.469758+00:00",
       "article_slug": "how-to-care-for-container-gardens-over-winter",
       "article_title": "How to Care for Container Gardens Over Winter: 5 Easy Steps",
@@ -3081,5 +3139,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-19T13:17:19.469758+00:00"
+  "last_pipeline_audit_at": "2026-12-20T13:39:51.835952+00:00"
 }

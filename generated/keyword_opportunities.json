@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:49:50.370313+00:00",
+  "generated_at": "2026-12-20T13:16:55.731402+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,17 +8,17 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 31,
-    "open_opportunities": 23,
+    "total_opportunities": 28,
+    "open_opportunities": 20,
     "already_satisfied_count": 8,
     "by_intent": {
       "guide": 6,
-      "checklist": 2,
+      "checklist": 3,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 2,
-      "list": 7,
-      "how_to": 3
+      "comparison": 1,
+      "list": 5,
+      "how_to": 2
     }
   },
   "opportunities": [
@@ -940,6 +940,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "how-to-care-for-container-gardens-over-winter",
+          "title": "How to Care for Container Gardens Over Winter: 5 Easy Steps",
+          "url": "/how-to-care-for-container-gardens-over-winter",
+          "tag": "garden",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "container"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "space-saving-beginner-gardening-ideas",
           "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
           "url": "/space-saving-beginner-gardening-ideas",
@@ -1457,51 +1470,11 @@
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "a-teeny-tiny-bathroom-got-a-fresh-coat-of-paint-and-instantly-feels-la",
-      "topic_name": "A Teeny-Tiny Bathroom Got a Fresh Coat of Paint and Instantly Feels Larger",
-      "tag": "decor",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger for small spaces",
-        "practical a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger on a budget",
-        "step by step a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger checklist",
-        "modern organic a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger in a small home?",
-        "How much time or budget does a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger typically take?",
-        "Which materials or storage solutions work best for a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'a teeny-tiny bathroom got a fresh coat of paint and instantly feels larger' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "designers-agree-these-once-timeless-trends-will-feel-dated-in-2027",
-      "topic_name": "Designers Agree: These Once “Timeless” Trends Will Feel Dated in 2027",
+      "topic_slug": "are-tassels-the-most-charming-detail-in-design-right-now",
+      "topic_name": "Are Tassels the Most Charming Detail in Design Right Now?",
       "tag": "home-organization",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "designers agree: these once “timeless” trends will feel dated in 2027",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "are tassels the most charming detail in design right now?",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1510,17 +1483,17 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "designers agree: these once “timeless” trends will feel dated in 2027 for small spaces",
-        "practical designers agree: these once “timeless” trends will feel dated in 2027 on a budget",
-        "step by step designers agree: these once “timeless” trends will feel dated in 2027 checklist",
-        "modern organic designers agree: these once “timeless” trends will feel dated in 2027"
+        "are tassels the most charming detail in design right now? for small spaces",
+        "practical are tassels the most charming detail in design right now? on a budget",
+        "step by step are tassels the most charming detail in design right now? checklist",
+        "modern organic are tassels the most charming detail in design right now?"
       ],
-      "search_intent": "list",
+      "search_intent": "checklist",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach designers agree: these once “timeless” trends will feel dated in 2027 in a small home?",
-        "How much time or budget does designers agree: these once “timeless” trends will feel dated in 2027 typically take?",
-        "Which materials or storage solutions work best for designers agree: these once “timeless” trends will feel dated in 2027?"
+        "What is the best way to approach are tassels the most charming detail in design right now? in a small home?",
+        "How much time or budget does are tassels the most charming detail in design right now? typically take?",
+        "Which materials or storage solutions work best for are tassels the most charming detail in design right now??"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1532,7 +1505,7 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'designers agree: these once “timeless” trends will feel dated in 2027' — oportunidade inédita de guia pilar (list)."
+        "Nenhum artigo publicado cobre 'are tassels the most charming detail in design right now?' — oportunidade inédita de guia pilar (checklist)."
       ],
       "recommended_action": "CREATE"
     },
@@ -1617,71 +1590,30 @@
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "inside-a-cozy-northern-california-ski-house-accessible-only-by-gondola",
-      "topic_name": "Inside A Cozy Northern California Ski House—Accessible Only by Gondola",
-      "tag": "decor",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "inside a cozy northern california ski house—accessible only by gondola",
+      "topic_slug": "3-times-a-laundry-tower-beats-a-side-by-side-setup",
+      "topic_name": "3 Times a Laundry Tower Beats a Side-by-Side Setup",
+      "tag": "home-organization",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "3 times a laundry tower beats a side-by-side setup",
       "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "inside a cozy northern california ski house—accessible only by gondola for small spaces",
-        "practical inside a cozy northern california ski house—accessible only by gondola on a budget",
-        "step by step inside a cozy northern california ski house—accessible only by gondola checklist",
-        "modern organic inside a cozy northern california ski house—accessible only by gondola"
+        "3 times a laundry tower beats a side-by-side setup for small spaces",
+        "practical 3 times a laundry tower beats a side-by-side setup on a budget",
+        "step by step 3 times a laundry tower beats a side-by-side setup checklist",
+        "modern organic 3 times a laundry tower beats a side-by-side setup"
       ],
       "search_intent": "list",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach inside a cozy northern california ski house—accessible only by gondola in a small home?",
-        "How much time or budget does inside a cozy northern california ski house—accessible only by gondola typically take?",
-        "Which materials or storage solutions work best for inside a cozy northern california ski house—accessible only by gondola?"
-      ],
-      "seasonal_relevance": {
-        "type": "seasonal_evergreen",
-        "seasons": [
-          "fall_prep"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'inside a cozy northern california ski house—accessible only by gondola' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "keep-seedlings-and-houseplants-thriving-with-the-best-grow-lights",
-      "topic_name": "Keep Seedlings and Houseplants Thriving With the Best Grow Lights",
-      "tag": "garden",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "keep seedlings and houseplants thriving with the best grow lights",
-      "secondary_keywords": [
-        "beginner gardening tips",
-        "indoor plants care",
-        "patio decor ideas",
-        "container gardening",
-        "herb garden indoors"
-      ],
-      "long_tail_opportunities": [
-        "best keep seedlings and houseplants thriving with the best grow lights tools and materials",
-        "keep seedlings and houseplants thriving with the best grow lights for small spaces",
-        "practical keep seedlings and houseplants thriving with the best grow lights on a budget",
-        "step by step keep seedlings and houseplants thriving with the best grow lights checklist",
-        "modern organic keep seedlings and houseplants thriving with the best grow lights"
-      ],
-      "search_intent": "comparison",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach keep seedlings and houseplants thriving with the best grow lights in a small home?",
-        "How much time or budget does keep seedlings and houseplants thriving with the best grow lights typically take?",
-        "Which materials or storage solutions work best for keep seedlings and houseplants thriving with the best grow lights?"
+        "What is the best way to approach 3 times a laundry tower beats a side-by-side setup in a small home?",
+        "How much time or budget does 3 times a laundry tower beats a side-by-side setup typically take?",
+        "Which materials or storage solutions work best for 3 times a laundry tower beats a side-by-side setup?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1693,48 +1625,7 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'keep seedlings and houseplants thriving with the best grow lights' — oportunidade inédita de guia pilar (comparison)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "how-to-care-for-your-container-gardens-over-winter",
-      "topic_name": "How to Care for Your Container Gardens Over Winter",
-      "tag": "garden",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "how to care for your container gardens over winter",
-      "secondary_keywords": [
-        "beginner gardening tips",
-        "indoor plants care",
-        "patio decor ideas",
-        "container gardening",
-        "herb garden indoors"
-      ],
-      "long_tail_opportunities": [
-        "how to care for your container gardens over winter for small spaces",
-        "practical how to care for your container gardens over winter on a budget",
-        "step by step how to care for your container gardens over winter checklist",
-        "modern organic how to care for your container gardens over winter"
-      ],
-      "search_intent": "how_to",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach how to care for your container gardens over winter in a small home?",
-        "How much time or budget does how to care for your container gardens over winter typically take?",
-        "Which materials or storage solutions work best for how to care for your container gardens over winter?"
-      ],
-      "seasonal_relevance": {
-        "type": "seasonal_evergreen",
-        "seasons": [
-          "winter_holiday",
-          "spring_refresh"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'how to care for your container gardens over winter' — oportunidade inédita de guia pilar (how_to)."
+        "Nenhum artigo publicado cobre '3 times a laundry tower beats a side-by-side setup' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     }

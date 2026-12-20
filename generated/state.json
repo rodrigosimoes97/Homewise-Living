@@ -1,5 +1,5 @@
 {
-  "runs": 38,
+  "runs": 39,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -36,7 +36,8 @@
     "outdoor-entertaining",
     "stainless-steel-kitchens-are-so-back-in-2027",
     "keep-seedlings-and-houseplants-thriving-with-the-b",
-    "how-to-care-for-your-container-gardens-over-winter"
+    "how-to-care-for-your-container-gardens-over-winter",
+    "productivity-space"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -73,9 +74,10 @@
     "7-genius-outdoor-entertaining-hacks",
     "smart-stainless-steel-kitchen-ideas-for-modern-homes",
     "best-grow-lights-for-indoor-plants",
-    "how-to-care-for-container-gardens-over-winter"
+    "how-to-care-for-container-gardens-over-winter",
+    "15-minute-productivity-space-solutions-for-small-workspaces"
   ],
-  "last_run": "2026-12-19",
+  "last_run": "2026-12-20",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -111,7 +113,8 @@
     "decor",
     "kitchen",
     "garden",
-    "garden"
+    "garden",
+    "home-office"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -148,14 +151,15 @@
     "7 Genius Outdoor Entertaining Hacks Worth Saving",
     "Smart Stainless Steel Kitchen Ideas for Modern Homes",
     "Best Grow Lights for Seedlings and Houseplants",
-    "How to Care for Container Gardens Over Winter: 5 Easy Steps"
+    "How to Care for Container Gardens Over Winter: 5 Easy Steps",
+    "15-Minute Productivity Space Solutions for Small Workspaces"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 16,
     "kitchen": 4,
     "garden": 4,
-    "home-office": 2,
+    "home-office": 3,
     "pets": 2
   },
   "topic_rotation": {
@@ -163,7 +167,7 @@
     "decor": 7,
     "kitchen": 2,
     "garden": 6,
-    "home-office": 2,
+    "home-office": 3,
     "pets": 2
   }
 }
