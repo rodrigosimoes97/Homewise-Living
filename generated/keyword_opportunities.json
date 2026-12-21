@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T13:16:55.731402+00:00",
+  "generated_at": "2026-12-21T16:51:52.475189+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -9,8 +9,8 @@
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
     "total_opportunities": 28,
-    "open_opportunities": 20,
-    "already_satisfied_count": 8,
+    "open_opportunities": 19,
+    "already_satisfied_count": 9,
     "by_intent": {
       "guide": 6,
       "checklist": 3,
@@ -1172,6 +1172,20 @@
       },
       "existing_published_articles": [
         {
+          "slug": "15-minute-productivity-space-solutions-for-small-workspaces",
+          "title": "15-Minute Productivity Space Solutions for Small Workspaces",
+          "url": "/15-minute-productivity-space-solutions-for-small-workspaces",
+          "tag": "home-office",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "productivity",
+            "space"
+          ],
+          "satisfies_intent": true
+        },
+        {
           "slug": "space-saving-beginner-gardening-ideas",
           "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
           "url": "/space-saving-beginner-gardening-ideas",
@@ -1185,12 +1199,11 @@
           "satisfies_intent": false
         }
       ],
-      "intent_already_satisfied": false,
+      "intent_already_satisfied": true,
       "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'.",
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+        "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'."
       ],
-      "recommended_action": "CREATE",
+      "recommended_action": "SKIP",
       "catalog_slug": "productivity-space"
     },
     {
@@ -1470,6 +1483,86 @@
       "catalog_slug": "pet-home-tips"
     },
     {
+      "topic_slug": "6-home-trends-stylish-homes-will-have-in-2027-according-to-designers",
+      "topic_name": "6 Home Trends Stylish Homes Will Have in 2027, According to Designers",
+      "tag": "home-organization",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "6 home trends stylish homes will have in 2027, according to designers",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "6 home trends stylish homes will have in 2027, according to designers for small spaces",
+        "practical 6 home trends stylish homes will have in 2027, according to designers on a budget",
+        "step by step 6 home trends stylish homes will have in 2027, according to designers checklist",
+        "modern organic 6 home trends stylish homes will have in 2027, according to designers"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 6 home trends stylish homes will have in 2027, according to designers in a small home?",
+        "How much time or budget does 6 home trends stylish homes will have in 2027, according to designers typically take?",
+        "Which materials or storage solutions work best for 6 home trends stylish homes will have in 2027, according to designers?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "fall_prep"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '6 home trends stylish homes will have in 2027, according to designers' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "60-designers-say-this-unexpected-color-will-sweep-kitchens-in-2027",
+      "topic_name": "60+ Designers Say This Unexpected Color Will Sweep Kitchens in 2027",
+      "tag": "kitchen",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "60+ designers say this unexpected color will sweep kitchens in 2027",
+      "secondary_keywords": [
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools"
+      ],
+      "long_tail_opportunities": [
+        "60+ designers say this unexpected color will sweep kitchens in 2027 for small spaces",
+        "practical 60+ designers say this unexpected color will sweep kitchens in 2027 on a budget",
+        "step by step 60+ designers say this unexpected color will sweep kitchens in 2027 checklist",
+        "modern organic 60+ designers say this unexpected color will sweep kitchens in 2027"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 60+ designers say this unexpected color will sweep kitchens in 2027 in a small home?",
+        "How much time or budget does 60+ designers say this unexpected color will sweep kitchens in 2027 typically take?",
+        "Which materials or storage solutions work best for 60+ designers say this unexpected color will sweep kitchens in 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '60+ designers say this unexpected color will sweep kitchens in 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
       "topic_slug": "are-tassels-the-most-charming-detail-in-design-right-now",
       "topic_name": "Are Tassels the Most Charming Detail in Design Right Now?",
       "tag": "home-organization",
@@ -1506,86 +1599,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'are tassels the most charming detail in design right now?' — oportunidade inédita de guia pilar (checklist)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "8-beautiful-tea-towels-that-make-a-statement-in-a-kitchen",
-      "topic_name": "8 Beautiful Tea Towels That Make a Statement in a Kitchen",
-      "tag": "kitchen",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "8 beautiful tea towels that make a statement in a kitchen",
-      "secondary_keywords": [
-        "kitchen organization",
-        "kitchen essentials",
-        "small kitchen storage",
-        "kitchen gadgets",
-        "meal prep tools"
-      ],
-      "long_tail_opportunities": [
-        "8 beautiful tea towels that make a statement in a kitchen for small spaces",
-        "practical 8 beautiful tea towels that make a statement in a kitchen on a budget",
-        "step by step 8 beautiful tea towels that make a statement in a kitchen checklist",
-        "modern organic 8 beautiful tea towels that make a statement in a kitchen"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 8 beautiful tea towels that make a statement in a kitchen in a small home?",
-        "How much time or budget does 8 beautiful tea towels that make a statement in a kitchen typically take?",
-        "Which materials or storage solutions work best for 8 beautiful tea towels that make a statement in a kitchen?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '8 beautiful tea towels that make a statement in a kitchen' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "9-best-storage-benches-to-show-or-stow-your-stuff",
-      "topic_name": "9 Best Storage Benches to Show or Stow Your Stuff",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "9 best storage benches to show or stow your stuff",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "9 best storage benches to show or stow your stuff for small spaces",
-        "practical 9 best storage benches to show or stow your stuff on a budget",
-        "step by step 9 best storage benches to show or stow your stuff checklist",
-        "modern organic 9 best storage benches to show or stow your stuff"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach 9 best storage benches to show or stow your stuff in a small home?",
-        "How much time or budget does 9 best storage benches to show or stow your stuff typically take?",
-        "Which materials or storage solutions work best for 9 best storage benches to show or stow your stuff?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '9 best storage benches to show or stow your stuff' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },

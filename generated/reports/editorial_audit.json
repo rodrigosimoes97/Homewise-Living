@@ -2709,6 +2709,28 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-21T17:05:24.941583+00:00",
+      "article_slug": "modern-organic-pet-safe-plants-ideas",
+      "article_title": "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
+      "primary_keyword": "pet-safe plants",
+      "search_intent": "informational",
+      "consistency_score": 100,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [],
+      "suggested_corrections": [],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-20T13:39:51.835952+00:00",
       "article_slug": "15-minute-productivity-space-solutions-for-small-workspaces",
       "article_title": "15-Minute Productivity Space Solutions for Small Workspaces",
@@ -3139,5 +3161,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-20T13:39:51.835952+00:00"
+  "last_pipeline_audit_at": "2026-12-21T17:05:24.941583+00:00"
 }
