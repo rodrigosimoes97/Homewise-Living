@@ -2294,3 +2294,55 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-21 17:05:33,754 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (111 itens)
 2026-12-21 17:05:33,765 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Pet-Safe Plants Ideas for Stylish Modern Spaces' (intent=list)
 2026-12-21 17:05:33,765 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend' | 3 Pins gerados
+2026-12-22 14:59:37,050 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-22 14:59:37,130 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-22 14:59:37,400 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-22 14:59:37,480 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-22 14:59:37,587 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-22 14:59:37,594 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-22 14:59:37,595 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-22 14:59:37,595 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-22 14:59:37,597 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic balanceado (kitchen): 60+ Designers Say This Unexpected Color Will Sweep Kitchens in 2027
+2026-12-22 14:59:37,600 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-22 15:00:03,745 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2945
+2026-12-22 15:00:03,747 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-22 15:01:01,246 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=13695
+2026-12-22 15:01:01,349 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-22 15:01:04,158 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-22 15:01:09,158 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-22 15:01:11,018 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-22 15:01:16,018 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-22 15:01:16,710 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-22 15:01:21,710 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-22 15:02:21,761 WARNING src.app.gemini_client - [Gemini] key#4 timeout
+2026-12-22 15:02:21,761 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.6-flash na rodada 1. Aguardando 5s antes de tentar no modelo gemini-3.8-flash.
+2026-12-22 15:02:26,762 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=2 enviando...
+2026-12-22 15:02:28,662 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:02:38,662 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#2 rodada=2 enviando...
+2026-12-22 15:03:38,745 WARNING src.app.gemini_client - [Gemini] key#2 timeout
+2026-12-22 15:03:38,745 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=2 enviando...
+2026-12-22 15:03:39,383 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:03:49,384 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#4 rodada=2 enviando...
+2026-12-22 15:03:52,918 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:04:02,918 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.8-flash na rodada 2. Aguardando 10s antes de tentar no modelo gemini-3.8-flash.
+2026-12-22 15:04:12,918 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=3 enviando...
+2026-12-22 15:04:13,960 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:04:28,960 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#2 rodada=3 enviando...
+2026-12-22 15:04:30,251 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:04:45,252 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=3 enviando...
+2026-12-22 15:04:48,700 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:05:03,700 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#4 rodada=3 enviando...
+2026-12-22 15:05:10,669 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-22 15:05:25,670 WARNING src.app.title_content_audit - [TitleContentAudit] Avaliação semântica Gemini ignorada (usando determinística): Gemini indisponível após 3 rodadas. Últimos erros: key#1 status=503 (alta demanda no modelo gemini-3.8-flash); key#2 status=503 (alta demanda no modelo gemini-3.8-flash); key#3 status=503 (alta demanda no modelo gemini-3.8-flash); key#4 status=503 (alta demanda no modelo gemini-3.8-flash)
+2026-12-22 15:05:25,839 INFO src.app.duplicate_checker - Indexed post: unexpected-kitchen-color-trends-2027 (Total: 38)
+2026-12-22 15:05:33,456 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (111 itens)
+2026-12-22 15:05:33,472 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-22_pins.csv com 8 keywords
+2026-12-22 15:05:33,485 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (112 itens)
+2026-12-22 15:05:33,502 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Style the Unexpected 2027 Kitchen Color Trend' (intent=guide)
+2026-12-22 15:05:33,503 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-22_pins.csv com 8 keywords
+2026-12-22 15:05:33,516 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (113 itens)
+2026-12-22 15:05:33,533 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Afraid of Trendy Kitchen Colors? Try This 2027 Shade' (intent=mistakes)
+2026-12-22 15:05:33,534 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-22_pins.csv com 8 keywords
+2026-12-22 15:05:33,546 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (114 itens)
+2026-12-22 15:05:33,563 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Top Kitchen Color Trends 2027: The Muted Plum Wave' (intent=list)
+2026-12-22 15:05:33,564 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: 'The Unexpected Kitchen Color Designers Predict for 2027' | 3 Pins gerados
