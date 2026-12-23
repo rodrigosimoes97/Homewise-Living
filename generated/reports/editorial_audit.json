@@ -2709,6 +2709,37 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-23T15:00:06.179147+00:00",
+      "article_slug": "smart-tech-for-home-tips-for-a-calmer-space",
+      "article_title": "Smart Tech for Home Tips for a Calmer Space",
+      "primary_keyword": "tech for home",
+      "search_intent": "informational",
+      "consistency_score": 91,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 17,
+        "content_completeness": 13,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [
+        "The article excerpt cuts off abruptly in the middle of a sentence ('such as 4') without concluding the section."
+      ],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Internal cross-reference link anchor text ('Explore this related home guide...') is generic."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Complete the truncated sentence and provide explicit model/dimension examples for tactile smart tech.",
+        "Ensure all remaining sections promised in the headings are fully detailed with specific instructions."
+      ],
+      "final_decision": "REJECTED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "The article excerpt cuts off abruptly in the middle of a sentence ('such as 4') without concluding the section."
+    },
+    {
       "timestamp": "2026-12-22T15:05:25.840893+00:00",
       "article_slug": "unexpected-kitchen-color-trends-2027",
       "article_title": "The Unexpected Kitchen Color Designers Predict for 2027",
@@ -3183,5 +3214,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-22T15:05:25.840893+00:00"
+  "last_pipeline_audit_at": "2026-12-23T15:00:06.179147+00:00"
 }
