@@ -1,5 +1,5 @@
 {
-  "runs": 42,
+  "runs": 43,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -39,7 +39,8 @@
     "how-to-care-for-your-container-gardens-over-winter",
     "productivity-space",
     "pet-safe-plants",
-    "60-designers-say-this-unexpected-color-will-sweep-"
+    "60-designers-say-this-unexpected-color-will-sweep-",
+    "tech-for-home"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -79,9 +80,10 @@
     "how-to-care-for-container-gardens-over-winter",
     "15-minute-productivity-space-solutions-for-small-workspaces",
     "modern-organic-pet-safe-plants-ideas",
-    "unexpected-kitchen-color-trends-2027"
+    "unexpected-kitchen-color-trends-2027",
+    "12-practical-tech-for-home-ideas-that-save-space"
   ],
-  "last_run": "2026-12-23",
+  "last_run": "2026-12-24",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -120,7 +122,8 @@
     "garden",
     "home-office",
     "pets",
-    "kitchen"
+    "kitchen",
+    "home-office"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -160,14 +163,15 @@
     "How to Care for Container Gardens Over Winter: 5 Easy Steps",
     "15-Minute Productivity Space Solutions for Small Workspaces",
     "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
-    "The Unexpected Kitchen Color Designers Predict for 2027"
+    "The Unexpected Kitchen Color Designers Predict for 2027",
+    "12 Practical Tech for Home Ideas That Save Space"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 16,
     "kitchen": 5,
     "garden": 4,
-    "home-office": 3,
+    "home-office": 4,
     "pets": 3
   },
   "topic_rotation": {
@@ -175,7 +179,7 @@
     "decor": 7,
     "kitchen": 3,
     "garden": 6,
-    "home-office": 3,
+    "home-office": 4,
     "pets": 3
   }
 }

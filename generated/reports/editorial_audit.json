@@ -2709,6 +2709,36 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-24T14:53:41.668990+00:00",
+      "article_slug": "12-practical-tech-for-home-ideas-that-save-space",
+      "article_title": "12 Practical Tech for Home Ideas That Save Space",
+      "primary_keyword": "tech for home",
+      "search_intent": "informational",
+      "consistency_score": 92,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 23,
+        "topical_relevance": 15,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "4 heading(s) have weak topical connection to the title.",
+        "The article excerpt is truncated before detailing all 12 points fully, though all 12 are outlined in the headings."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Ensure full body copy provides specific dimensions, installation tips, and hardware compatibility details for items 3 through 12 identical to items 1 and 2."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 1,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-23T15:00:06.179147+00:00",
       "article_slug": "smart-tech-for-home-tips-for-a-calmer-space",
       "article_title": "Smart Tech for Home Tips for a Calmer Space",
@@ -3214,5 +3244,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-23T15:00:06.179147+00:00"
+  "last_pipeline_audit_at": "2026-12-24T14:53:41.668990+00:00"
 }
