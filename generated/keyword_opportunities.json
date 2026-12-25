@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T14:53:08.000627+00:00",
+  "generated_at": "2026-12-25T14:45:59.296853+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,17 +8,17 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 34,
-    "open_opportunities": 24,
-    "already_satisfied_count": 10,
+    "total_opportunities": 30,
+    "open_opportunities": 19,
+    "already_satisfied_count": 11,
     "by_intent": {
       "guide": 6,
       "checklist": 3,
       "mistakes": 1,
-      "tips": 11,
+      "tips": 10,
       "comparison": 3,
-      "list": 6,
-      "how_to": 4
+      "list": 4,
+      "how_to": 3
     }
   },
   "opportunities": [
@@ -1225,6 +1225,19 @@
           "satisfies_intent": true
         },
         {
+          "slug": "12-practical-tech-for-home-ideas-that-save-space",
+          "title": "12 Practical Tech for Home Ideas That Save Space",
+          "url": "/12-practical-tech-for-home-ideas-that-save-space",
+          "tag": "home-office",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "space"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "space-saving-beginner-gardening-ideas",
           "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
           "url": "/space-saving-beginner-gardening-ideas",
@@ -1278,12 +1291,26 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'tech for home' — oportunidade inédita de guia pilar (list)."
+      "existing_published_articles": [
+        {
+          "slug": "12-practical-tech-for-home-ideas-that-save-space",
+          "title": "12 Practical Tech for Home Ideas That Save Space",
+          "url": "/12-practical-tech-for-home-ideas-that-save-space",
+          "tag": "home-office",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "tech"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'list' dedicada para 'tech for home'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "tech-for-home"
     },
     {
@@ -1558,51 +1585,11 @@
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "the-11-best-diy-closet-systems-you-can-buy-right-now",
-      "topic_name": "The 11 Best DIY Closet Systems You Can Buy Right Now",
-      "tag": "home-organization",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "the 11 best diy closet systems you can buy right now",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "the 11 best diy closet systems you can buy right now for small spaces",
-        "practical the 11 best diy closet systems you can buy right now on a budget",
-        "step by step the 11 best diy closet systems you can buy right now checklist",
-        "modern organic the 11 best diy closet systems you can buy right now"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "transactional",
-      "related_questions": [
-        "What is the best way to approach the 11 best diy closet systems you can buy right now in a small home?",
-        "How much time or budget does the 11 best diy closet systems you can buy right now typically take?",
-        "Which materials or storage solutions work best for the 11 best diy closet systems you can buy right now?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'the 11 best diy closet systems you can buy right now' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "15-english-roll-arm-sofas-that-will-instantly-elevate-your-living-room",
-      "topic_name": "15 English Roll Arm Sofas That Will Instantly Elevate Your Living Room",
+      "topic_slug": "9-best-pillows-for-a-cozy-bedscape-tested-by-ad-editors",
+      "topic_name": "9 Best Pillows for a Cozy Bedscape, Tested by AD Editors",
       "tag": "decor",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "15 english roll arm sofas that will instantly elevate your living room",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "9 best pillows for a cozy bedscape, tested by ad editors",
       "secondary_keywords": [
         "home decor ideas",
         "interior styling tips",
@@ -1611,72 +1598,17 @@
         "aesthetic room decor"
       ],
       "long_tail_opportunities": [
-        "15 english roll arm sofas that will instantly elevate your living room for small spaces",
-        "practical 15 english roll arm sofas that will instantly elevate your living room on a budget",
-        "step by step 15 english roll arm sofas that will instantly elevate your living room checklist",
-        "modern organic 15 english roll arm sofas that will instantly elevate your living room"
+        "9 best pillows for a cozy bedscape, tested by ad editors for small spaces",
+        "practical 9 best pillows for a cozy bedscape, tested by ad editors on a budget",
+        "step by step 9 best pillows for a cozy bedscape, tested by ad editors checklist",
+        "modern organic 9 best pillows for a cozy bedscape, tested by ad editors"
       ],
       "search_intent": "list",
-      "macro_search_intent": "informational",
+      "macro_search_intent": "commercial_investigation",
       "related_questions": [
-        "What is the best way to approach 15 english roll arm sofas that will instantly elevate your living room in a small home?",
-        "How much time or budget does 15 english roll arm sofas that will instantly elevate your living room typically take?",
-        "Which materials or storage solutions work best for 15 english roll arm sofas that will instantly elevate your living room?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [
-        {
-          "slug": "5-items-designers-say-add-instant-polish-living-room",
-          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
-          "url": "/5-items-designers-say-add-instant-polish-living-room",
-          "tag": "decor",
-          "detected_intent": "list",
-          "same_intent": true,
-          "keyword_coverage": 0.22,
-          "matched_terms": [
-            "living",
-            "room"
-          ],
-          "satisfies_intent": false
-        }
-      ],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "a-kitchen-curtain-helps-create-a-cozy-lounge-in-this-colorful-nyc-rent",
-      "topic_name": "A Kitchen Curtain Helps Create a Cozy Lounge in This Colorful NYC Rental",
-      "tag": "kitchen",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "a kitchen curtain helps create a cozy lounge in this colorful nyc rental",
-      "secondary_keywords": [
-        "kitchen organization",
-        "kitchen essentials",
-        "small kitchen storage",
-        "kitchen gadgets",
-        "meal prep tools"
-      ],
-      "long_tail_opportunities": [
-        "a kitchen curtain helps create a cozy lounge in this colorful nyc rental for small spaces",
-        "practical a kitchen curtain helps create a cozy lounge in this colorful nyc rental on a budget",
-        "step by step a kitchen curtain helps create a cozy lounge in this colorful nyc rental checklist",
-        "modern organic a kitchen curtain helps create a cozy lounge in this colorful nyc rental"
-      ],
-      "search_intent": "tips",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach a kitchen curtain helps create a cozy lounge in this colorful nyc rental in a small home?",
-        "How much time or budget does a kitchen curtain helps create a cozy lounge in this colorful nyc rental typically take?",
-        "Which materials or storage solutions work best for a kitchen curtain helps create a cozy lounge in this colorful nyc rental?"
+        "What is the best way to approach 9 best pillows for a cozy bedscape, tested by ad editors in a small home?",
+        "How much time or budget does 9 best pillows for a cozy bedscape, tested by ad editors typically take?",
+        "Which materials or storage solutions work best for 9 best pillows for a cozy bedscape, tested by ad editors?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1688,7 +1620,7 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'a kitchen curtain helps create a cozy lounge in this colorful nyc rental' — oportunidade inédita de guia pilar (tips)."
+        "Nenhum artigo publicado cobre '9 best pillows for a cozy bedscape, tested by ad editors' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
@@ -1814,46 +1746,6 @@
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "19-mexico-city-airbnbs-that-go-big-on-contemporary-design-in-2026",
-      "topic_name": "19 Mexico City Airbnbs That Go Big on Contemporary Design in 2026",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "19 mexico city airbnbs that go big on contemporary design in 2026",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "19 mexico city airbnbs that go big on contemporary design in 2026 for small spaces",
-        "practical 19 mexico city airbnbs that go big on contemporary design in 2026 on a budget",
-        "step by step 19 mexico city airbnbs that go big on contemporary design in 2026 checklist",
-        "modern organic 19 mexico city airbnbs that go big on contemporary design in 2026"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 19 mexico city airbnbs that go big on contemporary design in 2026 in a small home?",
-        "How much time or budget does 19 mexico city airbnbs that go big on contemporary design in 2026 typically take?",
-        "Which materials or storage solutions work best for 19 mexico city airbnbs that go big on contemporary design in 2026?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '19 mexico city airbnbs that go big on contemporary design in 2026' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
       "topic_slug": "the-best-storage-solutions-for-stowing-all-your-holiday-decor",
       "topic_name": "The Best Storage Solutions for Stowing All Your Holiday Decor",
       "tag": "home-organization",
@@ -1948,46 +1840,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre '14 ways to illuminate your home’s interior when the power goes out' — oportunidade inédita de guia pilar (how_to)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "10-emergencies-all-homeowners-should-know-how-to-handle",
-      "topic_name": "10 Emergencies All Homeowners Should Know How to Handle",
-      "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "10 emergencies all homeowners should know how to handle",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "10 emergencies all homeowners should know how to handle for small spaces",
-        "practical 10 emergencies all homeowners should know how to handle on a budget",
-        "step by step 10 emergencies all homeowners should know how to handle checklist",
-        "modern organic 10 emergencies all homeowners should know how to handle"
-      ],
-      "search_intent": "how_to",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 10 emergencies all homeowners should know how to handle in a small home?",
-        "How much time or budget does 10 emergencies all homeowners should know how to handle typically take?",
-        "Which materials or storage solutions work best for 10 emergencies all homeowners should know how to handle?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '10 emergencies all homeowners should know how to handle' — oportunidade inédita de guia pilar (how_to)."
       ],
       "recommended_action": "CREATE"
     }

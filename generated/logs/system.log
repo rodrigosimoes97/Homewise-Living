@@ -2550,3 +2550,53 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-24 14:53:46,652 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (117 itens)
 2026-12-24 14:53:46,662 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '12 Practical Tech for Home Ideas That Save Space' (intent=list)
 2026-12-24 14:53:46,662 INFO __main__ - [Tentativa 2 (Post 1/1)] ✓ Publicado com sucesso: '12 Practical Tech for Home Ideas That Save Space' | 3 Pins gerados
+2026-12-25 14:45:57,927 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-25 14:45:57,968 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-25 14:45:58,168 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-25 14:45:58,214 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-25 14:45:58,280 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-25 14:45:58,287 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-25 14:45:59,298 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (30 oportunidades)
+2026-12-25 14:45:59,299 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-25 14:45:59,299 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-25 14:45:59,310 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Home Tips (tag: pets)
+2026-12-25 14:45:59,311 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:45:59,312 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:46:59,380 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-25 14:46:59,380 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-25 14:47:11,783 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=2386
+2026-12-25 14:47:11,784 INFO __main__ - [Tentativa 1 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet home tips' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-25 14:47:11,784 INFO __main__ - ─── Tentativa 2 (Post 1/1) ───
+2026-12-25 14:47:11,799 INFO __main__ - [Tentativa 2 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Friendly Furniture (tag: pets)
+2026-12-25 14:47:11,802 INFO __main__ - [Tentativa 2 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:47:11,803 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:47:20,197 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2106
+2026-12-25 14:47:20,199 INFO __main__ - [Tentativa 2 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet friendly furniture' já satisfeita por 'how-to-style-pet-friendly-furniture-on-any-budget' (cobertura 1.0).)
+2026-12-25 14:47:20,199 INFO __main__ - ─── Tentativa 3 (Post 1/1) ───
+2026-12-25 14:47:20,210 INFO __main__ - [Tentativa 3 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-25 14:47:20,210 INFO __main__ - [Tentativa 3 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:47:20,212 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:47:36,354 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2803
+2026-12-25 14:47:36,357 INFO __main__ - [Tentativa 3 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-25 14:47:36,357 INFO __main__ - ─── Tentativa 4 (Post 1/1) ───
+2026-12-25 14:47:36,367 INFO __main__ - [Tentativa 4 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Organization (tag: pets)
+2026-12-25 14:47:36,368 INFO __main__ - [Tentativa 4 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:47:36,369 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:47:50,252 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2925
+2026-12-25 14:47:50,254 INFO __main__ - [Tentativa 4 (Post 1/1)] Ação editorial=SKIP (keyword_opportunities.json indica que a intenção de busca já está coberta por artigo publicado.)
+2026-12-25 14:47:50,254 INFO __main__ - ─── Tentativa 5 (Post 1/1) ───
+2026-12-25 14:47:50,265 INFO __main__ - [Tentativa 5 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-25 14:47:50,265 INFO __main__ - [Tentativa 5 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:47:50,266 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:47:50,645 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-25 14:47:55,646 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-25 14:48:08,156 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=3011
+2026-12-25 14:48:08,158 INFO __main__ - [Tentativa 5 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-25 14:48:08,158 INFO __main__ - ─── Tentativa 6 (Post 1/1) ───
+2026-12-25 14:48:08,169 INFO __main__ - [Tentativa 6 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-25 14:48:08,169 INFO __main__ - [Tentativa 6 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-25 14:48:08,170 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-25 14:48:09,145 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-25 14:48:14,145 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-25 14:48:27,556 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=3717
+2026-12-25 14:48:27,559 INFO __main__ - [Tentativa 6 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
