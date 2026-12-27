@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T14:45:59.296853+00:00",
+  "generated_at": "2026-12-27T14:31:12.934791+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,8 +8,8 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 30,
-    "open_opportunities": 19,
+    "total_opportunities": 29,
+    "open_opportunities": 18,
     "already_satisfied_count": 11,
     "by_intent": {
       "guide": 6,
@@ -18,7 +18,7 @@
       "tips": 10,
       "comparison": 3,
       "list": 4,
-      "how_to": 3
+      "how_to": 2
     }
   },
   "opportunities": [
@@ -1799,47 +1799,6 @@
       "potential_content_gaps": [
         "Existem artigos relacionados, mas nenhum com intenção 'comparison' dedicada para 'the best storage solutions for stowing all your holiday decor'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "14-ways-to-illuminate-your-home-s-interior-when-the-power-goes-out",
-      "topic_name": "14 Ways to Illuminate Your Home’s Interior When the Power Goes Out",
-      "tag": "decor",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "14 ways to illuminate your home’s interior when the power goes out",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "14 ways to illuminate your home’s interior when the power goes out for small spaces",
-        "practical 14 ways to illuminate your home’s interior when the power goes out on a budget",
-        "step by step 14 ways to illuminate your home’s interior when the power goes out checklist",
-        "modern organic 14 ways to illuminate your home’s interior when the power goes out"
-      ],
-      "search_intent": "how_to",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "Our least favorite thing about a power outage?",
-        "What is the best way to approach 14 ways to illuminate your home’s interior when the power goes out in a small home?",
-        "How much time or budget does 14 ways to illuminate your home’s interior when the power goes out typically take?",
-        "Which materials or storage solutions work best for 14 ways to illuminate your home’s interior when the power goes out?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '14 ways to illuminate your home’s interior when the power goes out' — oportunidade inédita de guia pilar (how_to)."
       ],
       "recommended_action": "CREATE"
     }
