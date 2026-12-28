@@ -2709,6 +2709,34 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-28T17:47:55.945429+00:00",
+      "article_slug": "indoor-pediment-trim-decor-ideas",
+      "article_title": "5 Indoor Pediment Trim Ideas to Elevate Your Home",
+      "primary_keyword": "pediment trim interior decor ideas",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 8
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Article excerpt cuts off midway through the first idea point."
+      ],
+      "suggested_corrections": [
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Ensure complete practical execution details (dimensions, installation steps) are visible in the full text for maximum usefulness."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-24T14:53:41.668990+00:00",
       "article_slug": "12-practical-tech-for-home-ideas-that-save-space",
       "article_title": "12 Practical Tech for Home Ideas That Save Space",
@@ -3244,5 +3272,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-24T14:53:41.668990+00:00"
+  "last_pipeline_audit_at": "2026-12-28T17:47:55.945429+00:00"
 }

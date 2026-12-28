@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T14:31:12.934791+00:00",
+  "generated_at": "2026-12-28T17:44:14.383643+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,16 +8,16 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 29,
-    "open_opportunities": 18,
+    "total_opportunities": 32,
+    "open_opportunities": 21,
     "already_satisfied_count": 11,
     "by_intent": {
-      "guide": 6,
+      "guide": 7,
       "checklist": 3,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 3,
-      "list": 4,
+      "comparison": 2,
+      "list": 7,
       "how_to": 2
     }
   },
@@ -1585,6 +1585,126 @@
       "catalog_slug": "pet-home-tips"
     },
     {
+      "topic_slug": "3-unexpected-spots-designers-say-you-should-paint-first-in-2027",
+      "topic_name": "3 Unexpected Spots Designers Say You Should Paint First in 2027",
+      "tag": "home-organization",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "3 unexpected spots designers say you should paint first in 2027",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "3 unexpected spots designers say you should paint first in 2027 for small spaces",
+        "practical 3 unexpected spots designers say you should paint first in 2027 on a budget",
+        "step by step 3 unexpected spots designers say you should paint first in 2027 checklist",
+        "modern organic 3 unexpected spots designers say you should paint first in 2027"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 3 unexpected spots designers say you should paint first in 2027 in a small home?",
+        "How much time or budget does 3 unexpected spots designers say you should paint first in 2027 typically take?",
+        "Which materials or storage solutions work best for 3 unexpected spots designers say you should paint first in 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '3 unexpected spots designers say you should paint first in 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "once-only-outdoors-designers-are-bringing-pediment-trim-inside",
+      "topic_name": "Once Only Outdoors, Designers Are Bringing Pediment Trim Inside",
+      "tag": "garden",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "once only outdoors, designers are bringing pediment trim inside",
+      "secondary_keywords": [
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
+      ],
+      "long_tail_opportunities": [
+        "once only outdoors, designers are bringing pediment trim inside for small spaces",
+        "practical once only outdoors, designers are bringing pediment trim inside on a budget",
+        "step by step once only outdoors, designers are bringing pediment trim inside checklist",
+        "modern organic once only outdoors, designers are bringing pediment trim inside"
+      ],
+      "search_intent": "guide",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach once only outdoors, designers are bringing pediment trim inside in a small home?",
+        "How much time or budget does once only outdoors, designers are bringing pediment trim inside typically take?",
+        "Which materials or storage solutions work best for once only outdoors, designers are bringing pediment trim inside?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'once only outdoors, designers are bringing pediment trim inside' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "frank-lloyd-wright-s-home-life-in-11-vintage-photos",
+      "topic_name": "Frank Lloyd Wright’s Home Life in 11 Vintage Photos",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "frank lloyd wright’s home life in 11 vintage photos",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "frank lloyd wright’s home life in 11 vintage photos for small spaces",
+        "practical frank lloyd wright’s home life in 11 vintage photos on a budget",
+        "step by step frank lloyd wright’s home life in 11 vintage photos checklist",
+        "modern organic frank lloyd wright’s home life in 11 vintage photos"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach frank lloyd wright’s home life in 11 vintage photos in a small home?",
+        "How much time or budget does frank lloyd wright’s home life in 11 vintage photos typically take?",
+        "Which materials or storage solutions work best for frank lloyd wright’s home life in 11 vintage photos?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'frank lloyd wright’s home life in 11 vintage photos' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
       "topic_slug": "9-best-pillows-for-a-cozy-bedscape-tested-by-ad-editors",
       "topic_name": "9 Best Pillows for a Cozy Bedscape, Tested by AD Editors",
       "tag": "decor",
@@ -1706,11 +1826,11 @@
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "7-modern-airbnbs-in-sydney-with-underrated-design",
-      "topic_name": "7 Modern Airbnbs in Sydney With Underrated Design",
+      "topic_slug": "6-things-to-bring-into-the-home-before-2027",
+      "topic_name": "6 Things to Bring Into the Home Before 2027",
       "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "7 modern airbnbs in sydney with underrated design",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "6 things to bring into the home before 2027",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1719,17 +1839,17 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "7 modern airbnbs in sydney with underrated design for small spaces",
-        "practical 7 modern airbnbs in sydney with underrated design on a budget",
-        "step by step 7 modern airbnbs in sydney with underrated design checklist",
-        "modern organic 7 modern airbnbs in sydney with underrated design"
+        "6 things to bring into the home before 2027 for small spaces",
+        "practical 6 things to bring into the home before 2027 on a budget",
+        "step by step 6 things to bring into the home before 2027 checklist",
+        "modern organic 6 things to bring into the home before 2027"
       ],
       "search_intent": "list",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach 7 modern airbnbs in sydney with underrated design in a small home?",
-        "How much time or budget does 7 modern airbnbs in sydney with underrated design typically take?",
-        "Which materials or storage solutions work best for 7 modern airbnbs in sydney with underrated design?"
+        "What is the best way to approach 6 things to bring into the home before 2027 in a small home?",
+        "How much time or budget does 6 things to bring into the home before 2027 typically take?",
+        "Which materials or storage solutions work best for 6 things to bring into the home before 2027?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1741,16 +1861,16 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '7 modern airbnbs in sydney with underrated design' — oportunidade inédita de guia pilar (list)."
+        "Nenhum artigo publicado cobre '6 things to bring into the home before 2027' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "the-best-storage-solutions-for-stowing-all-your-holiday-decor",
-      "topic_name": "The Best Storage Solutions for Stowing All Your Holiday Decor",
+      "topic_slug": "10-must-do-home-projects-for-january",
+      "topic_name": "10 “Must Do” Home Projects for January",
       "tag": "home-organization",
       "source": "rss:www.bobvila.com",
-      "primary_keyword": "the best storage solutions for stowing all your holiday decor",
+      "primary_keyword": "10 “must do” home projects for january",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1759,46 +1879,29 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "best the best storage solutions for stowing all your holiday decor tools and materials",
-        "the best storage solutions for stowing all your holiday decor for small spaces",
-        "practical the best storage solutions for stowing all your holiday decor on a budget",
-        "step by step the best storage solutions for stowing all your holiday decor checklist",
-        "modern organic the best storage solutions for stowing all your holiday decor"
+        "10 “must do” home projects for january for small spaces",
+        "practical 10 “must do” home projects for january on a budget",
+        "step by step 10 “must do” home projects for january checklist",
+        "modern organic 10 “must do” home projects for january"
       ],
-      "search_intent": "comparison",
-      "macro_search_intent": "commercial_investigation",
+      "search_intent": "list",
+      "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach the best storage solutions for stowing all your holiday decor in a small home?",
-        "How much time or budget does the best storage solutions for stowing all your holiday decor typically take?",
-        "Which materials or storage solutions work best for the best storage solutions for stowing all your holiday decor?"
+        "What is the best way to approach 10 “must do” home projects for january in a small home?",
+        "How much time or budget does 10 “must do” home projects for january typically take?",
+        "Which materials or storage solutions work best for 10 “must do” home projects for january?"
       ],
       "seasonal_relevance": {
-        "type": "seasonal_evergreen",
+        "type": "evergreen",
         "seasons": [
-          "winter_holiday"
+          "all-year"
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [
-        {
-          "slug": "why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
-          "title": "Why “Victoriana” Holiday Decor Is So Elegant and How to Style It",
-          "url": "/why-victoriana-holiday-decor-is-so-elegant-and-how-to-style-it",
-          "tag": "decor",
-          "detected_intent": "how_to",
-          "same_intent": false,
-          "keyword_coverage": 0.4,
-          "matched_terms": [
-            "decor",
-            "holiday"
-          ],
-          "satisfies_intent": false
-        }
-      ],
+      "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'comparison' dedicada para 'the best storage solutions for stowing all your holiday decor'.",
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+        "Nenhum artigo publicado cobre '10 “must do” home projects for january' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     }

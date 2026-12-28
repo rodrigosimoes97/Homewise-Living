@@ -2690,3 +2690,43 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-27 14:33:29,459 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
 2026-12-27 14:33:55,632 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=2792
 2026-12-27 14:33:55,634 INFO __main__ - [Tentativa 6 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-28 17:44:13,152 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-28 17:44:13,173 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-28 17:44:13,389 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-28 17:44:13,411 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-28 17:44:13,460 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-28 17:44:13,468 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-28 17:44:14,385 INFO src.app.trend_research - [KeywordResearch] Banco salvo em /home/runner/work/Homewise-Living/Homewise-Living/generated/keyword_opportunities.json (32 oportunidades)
+2026-12-28 17:44:14,386 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-28 17:44:14,386 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-28 17:44:14,388 INFO __main__ - [Tentativa 1 (Post 1/1)] Usando trending topic balanceado (garden): Once Only Outdoors, Designers Are Bringing Pediment Trim Inside
+2026-12-28 17:44:14,390 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-28 17:45:14,439 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-28 17:45:14,439 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-28 17:45:14,594 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-28 17:45:19,594 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-28 17:45:19,826 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-28 17:45:24,826 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-28 17:45:36,775 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 OK finishReason=STOP len_chars=3521
+2026-12-28 17:45:36,777 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-28 17:45:54,248 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-28 17:45:59,248 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-28 17:46:00,652 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-28 17:46:05,652 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-28 17:47:05,719 WARNING src.app.gemini_client - [Gemini] key#3 timeout
+2026-12-28 17:47:05,719 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-28 17:47:43,739 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 OK finishReason=STOP len_chars=11314
+2026-12-28 17:47:43,831 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-28 17:47:55,815 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=442
+2026-12-28 17:47:55,944 INFO src.app.duplicate_checker - Indexed post: indoor-pediment-trim-decor-ideas (Total: 40)
+2026-12-28 17:48:02,402 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (117 itens)
+2026-12-28 17:48:02,417 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-28_pins.csv com 8 keywords
+2026-12-28 17:48:02,429 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (118 itens)
+2026-12-28 17:48:02,447 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'How to Use Indoor Pediment Trim for Architectural Character' (intent=guide)
+2026-12-28 17:48:02,447 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-28_pins.csv com 8 keywords
+2026-12-28 17:48:02,460 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (119 itens)
+2026-12-28 17:48:02,477 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: 'Fix Plain Builder-Grade Walls with Indoor Pediments' (intent=mistakes)
+2026-12-28 17:48:02,477 INFO src.app.pinterest_drafts - [PinterestDrafts] Draft salvo: 2026-12-28_pins.csv com 8 keywords
+2026-12-28 17:48:02,490 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (120 itens)
+2026-12-28 17:48:02,507 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Indoor Pediment Trim Ideas to Elevate Your Space' (intent=list)
+2026-12-28 17:48:02,507 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '5 Indoor Pediment Trim Ideas to Elevate Your Home' | 3 Pins gerados
