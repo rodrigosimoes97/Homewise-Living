@@ -2730,3 +2730,74 @@ AttributeError: 'dict' object has no attribute 'append'
 2026-12-28 17:48:02,490 INFO src.app.rss_feed - [RSS] Feed atualizado: /home/runner/work/Homewise-Living/Homewise-Living/docs/feed.xml (120 itens)
 2026-12-28 17:48:02,507 INFO src.app.pinterest_performance - [PinterestPerformance] Pin registrado/atualizado: '5 Indoor Pediment Trim Ideas to Elevate Your Space' (intent=list)
 2026-12-28 17:48:02,507 INFO __main__ - [Tentativa 1 (Post 1/1)] ✓ Publicado com sucesso: '5 Indoor Pediment Trim Ideas to Elevate Your Home' | 3 Pins gerados
+2026-12-29 15:46:33,334 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/agent-harnesses "HTTP/1.1 200 OK"
+2026-12-29 15:46:33,418 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-29 15:46:33,619 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-29 15:46:33,707 INFO httpx2 - HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-29 15:46:33,809 INFO httpx2 - HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-29 15:46:33,815 INFO __main__ - Carregando banco de oportunidades de palavras-chave e tendências (USA)...
+2026-12-29 15:46:33,816 INFO __main__ - ═══ INICIANDO RUN DIÁRIO (Meta: 1 posts/dia | Até 6 tentativas) ═══
+2026-12-29 15:46:33,816 INFO __main__ - ─── Tentativa 1 (Post 1/1) ───
+2026-12-29 15:46:33,825 INFO __main__ - [Tentativa 1 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Home Tips (tag: pets)
+2026-12-29 15:46:33,826 INFO __main__ - [Tentativa 1 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-29 15:46:33,827 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:46:46,547 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3205
+2026-12-29 15:46:46,549 INFO __main__ - [Tentativa 1 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet home tips' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-29 15:46:46,549 INFO __main__ - ─── Tentativa 2 (Post 1/1) ───
+2026-12-29 15:46:46,558 INFO __main__ - [Tentativa 2 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Friendly Furniture (tag: pets)
+2026-12-29 15:46:46,559 INFO __main__ - [Tentativa 2 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-29 15:46:46,559 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:47:46,611 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-29 15:47:46,611 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-29 15:48:22,216 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=3450
+2026-12-29 15:48:22,217 INFO __main__ - [Tentativa 2 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet friendly furniture' já satisfeita por 'how-to-style-pet-friendly-furniture-on-any-budget' (cobertura 1.0).)
+2026-12-29 15:48:22,217 INFO __main__ - ─── Tentativa 3 (Post 1/1) ───
+2026-12-29 15:48:22,226 INFO __main__ - [Tentativa 3 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-29 15:48:22,226 INFO __main__ - [Tentativa 3 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-29 15:48:22,227 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:49:22,288 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-29 15:49:22,288 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-29 15:49:59,025 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 OK finishReason=STOP len_chars=3561
+2026-12-29 15:49:59,026 INFO __main__ - [Tentativa 3 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-29 15:49:59,026 INFO __main__ - ─── Tentativa 4 (Post 1/1) ───
+2026-12-29 15:49:59,035 INFO __main__ - [Tentativa 4 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet Organization (tag: pets)
+2026-12-29 15:49:59,038 INFO __main__ - [Tentativa 4 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-29 15:49:59,039 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:50:57,285 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3264
+2026-12-29 15:50:57,287 INFO __main__ - [Tentativa 4 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet organization checklist' já satisfeita por 'step-by-step-pet-organization-checklist' (cobertura 1.0).)
+2026-12-29 15:50:57,287 INFO __main__ - ─── Tentativa 5 (Post 1/1) ───
+2026-12-29 15:50:57,296 INFO __main__ - [Tentativa 5 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-29 15:50:57,296 INFO __main__ - [Tentativa 5 (Post 1/1)] Nenhum produto verificado disponível para 'pets'; alternando para modo 'info'.
+2026-12-29 15:50:57,297 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:51:09,686 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 OK finishReason=STOP len_chars=3613
+2026-12-29 15:51:09,688 INFO __main__ - [Tentativa 5 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
+2026-12-29 15:51:09,688 INFO __main__ - ─── Tentativa 6 (Post 1/1) ───
+2026-12-29 15:51:09,696 INFO __main__ - [Tentativa 6 (Post 1/1)] Tópico selecionado para equilíbrio de board: Pet-Safe Plants (tag: pets)
+2026-12-29 15:51:09,697 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#1 rodada=1 enviando...
+2026-12-29 15:52:09,739 WARNING src.app.gemini_client - [Gemini] key#1 timeout
+2026-12-29 15:52:09,739 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#2 rodada=1 enviando...
+2026-12-29 15:52:12,075 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-29 15:52:17,075 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#3 rodada=1 enviando...
+2026-12-29 15:52:19,239 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-29 15:52:24,240 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.6-flash key#4 rodada=1 enviando...
+2026-12-29 15:52:30,464 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.6-flash) — tentando próxima key
+2026-12-29 15:52:35,464 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.6-flash na rodada 1. Aguardando 5s antes de tentar no modelo gemini-3.8-flash.
+2026-12-29 15:52:40,465 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=2 enviando...
+2026-12-29 15:52:42,089 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:52:52,089 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#2 rodada=2 enviando...
+2026-12-29 15:52:53,301 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:53:03,301 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=2 enviando...
+2026-12-29 15:53:10,158 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:53:20,159 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#4 rodada=2 enviando...
+2026-12-29 15:53:45,041 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:53:55,042 WARNING src.app.gemini_client - [Gemini] Todas as keys falharam no modelo gemini-3.8-flash na rodada 2. Aguardando 10s antes de tentar no modelo gemini-3.8-flash.
+2026-12-29 15:54:05,042 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#1 rodada=3 enviando...
+2026-12-29 15:54:08,423 WARNING src.app.gemini_client - [Gemini] key#1 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:54:23,423 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#2 rodada=3 enviando...
+2026-12-29 15:54:23,835 WARNING src.app.gemini_client - [Gemini] key#2 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:54:38,835 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#3 rodada=3 enviando...
+2026-12-29 15:54:42,792 WARNING src.app.gemini_client - [Gemini] key#3 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:54:57,792 INFO src.app.gemini_client - [Gemini] modelo=gemini-3.8-flash key#4 rodada=3 enviando...
+2026-12-29 15:54:58,823 WARNING src.app.gemini_client - [Gemini] key#4 status=503 (alta demanda no modelo gemini-3.8-flash) — tentando próxima key
+2026-12-29 15:55:13,823 WARNING src.app.editorial_brief - [EditorialBrief] Fallback determinístico ativado (Gemini indisponível): Gemini indisponível após 3 rodadas. Últimos erros: key#1 status=503 (alta demanda no modelo gemini-3.8-flash); key#2 status=503 (alta demanda no modelo gemini-3.8-flash); key#3 status=503 (alta demanda no modelo gemini-3.8-flash); key#4 status=503 (alta demanda no modelo gemini-3.8-flash)
+2026-12-29 15:55:13,824 INFO __main__ - [Tentativa 6 (Post 1/1)] Ação editorial=SKIP (Intenção 'informational' para 'pet-safe plants' já satisfeita por 'modern-organic-pet-safe-plants-ideas' (cobertura 1.0).)
