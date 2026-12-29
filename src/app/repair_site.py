@@ -75,7 +75,7 @@ def _normalize_post_canonicals(file_path: Path) -> bool:
     Normaliza canonical, og:url e Schema.org para URLs públicas sem .html,
     garantindo que cada página importante aponte para sua própria URL definitiva.
     """
-    if file_path.name in ("index.html", "about.html", "404.html"):
+    if file_path.name in ("index.html", "about.html", "privacy-policy.html", "terms.html", "contact.html", "404.html"):
         return False
     content = file_path.read_text(encoding="utf-8", errors="ignore")
     original = content
@@ -436,6 +436,7 @@ def main() -> None:
     import sys
     base_url = (os.getenv("BASE_URL") or base_url or "https://homewise-living.pages.dev").strip().rstrip("/")
     site_title = (os.getenv("SITE_TITLE") or "Homewise Living").strip()
+    contact_email = (os.getenv("CONTACT_EMAIL") or site_mod.DEFAULT_CONTACT_EMAIL).strip()
 
     # Opcional: --fetch-gallery baixa imagens extras do Pexels para posts antigos sem galeria
     if "--fetch-gallery" in sys.argv:
@@ -468,8 +469,8 @@ def main() -> None:
             site_title=site_title,
         )
 
-    # write_site_state regenerates index/tag/sitemap/robots/feed
-    site_mod.write_site_state(docs_dir, base_url, site_title, filtered)
+    # write_site_state regenerates index/about/legal/contact/tag/sitemap/robots/feed
+    site_mod.write_site_state(docs_dir, base_url, site_title, filtered, contact_email=contact_email)
     posts_rerendered = _rerender_existing_posts(docs_dir, base_url, site_title, filtered)
 
     print(

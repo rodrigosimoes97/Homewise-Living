@@ -29,7 +29,7 @@ O **Homewise Living** (*"Smart ideas for a better home"*) é um portal estático
 2. **Arquitetura Estática com Clean URLs**: Páginas HTML pré-renderizadas em `docs/` sem dependência de banco de dados ou CMS, configuradas com `wrangler.jsonc` e `_headers` para segurança e MIME types corretos no Cloudflare Pages.
 3. **SEO Técnico e Dados Estruturados**: URLs canônicas sem `.html`, `sitemap.xml` automatizado, `robots.txt`, Open Graph, Twitter Cards e Schema.org (`Article`, `FAQPage`, `BreadcrumbList`, além de suporte a `Recipe`).
 4. **Deduplicação Semântica e Controle de Qualidade**: Embeddings via `sentence-transformers` (`all-MiniLM-L6-v2`) comparados por similaridade de cosseno para evitar conteúdo repetido (`BLOCK` > 0.85, `REWRITE` > 0.70), somados à validação editorial (mínimo de 600 palavras, blocos estruturais obrigatórios e fontes externas confiáveis).
-5. **Motor Triplo para Pinterest + Feeds RSS 2.0**: Geração de 3 Pins verticais 2:3 (`1000×1500` JPEG) por artigo, exportação para Bulk Upload (CSV/JSON) com parâmetros UTM e atualização automática dos feeds RSS (`docs/feed.xml` e `docs/feeds/{tag}.xml`).
+5. **Motor Triplo para Pinterest + Feeds RSS 2.0**: Geração de 3 Pins verticais 2:3 (`1000×1500` JPEG) por artigo com fontes *portrait* nativas, colagem multi-foto, *preview bullets* reais do artigo e botões/CTAs duplos de clique e save, exportação para Bulk Upload (CSV/JSON) com parâmetros UTM e atualização automática dos feeds RSS (`docs/feed.xml` e `docs/feeds/{tag}.xml`).
 
 ---
 
@@ -52,8 +52,8 @@ O site adota uma paleta inspirada no minimalismo escandinavo (*Alabaster & Charc
 - **Títulos e Headings (`--font-serif`)**: `Instrument Serif` (via Google Fonts)
 - **Corpo e Interface (`--font-sans`)**: `Plus Jakarta Sans` (pesos 400–800)
 
-### 3. Paleta dos Pins Verticais (`src/app/images.py`)
-Para máximo contraste no feed do Pinterest, as artes geradas pelo Pillow mantêm a paleta *Modern Organic Living*: Forest Green (`#34483B`), Warm Ivory (`#F7F5F0`), Warm Terracotta (`#C49A72`) e Charcoal (`#202421`).
+### 3. Paleta e Tipografia dos Pins Verticais (`src/app/images.py`)
+Para máximo contraste, legibilidade mobile e taxa de cliques/saves no feed do Pinterest, as artes geradas pelo Pillow adotam a paleta *Modern Organic Living* atualizada: Forest Green (`#2A4033`), Warm Ivory (`#F8F5EF`), Warm Terracotta (`#BC8052`), Charcoal (`#1C201D`) e Slate Muted (`#4C564F`), combinando headings em **Serif Bold** (`Georgia` / `Liberation Serif` / `DejaVu Serif`) com badges, subtítulos e botões CTA vetoriais em **Sans Bold**.
 
 ---
 
@@ -63,17 +63,18 @@ O fluxo principal (`python -m src.app.run_daily`) executa as etapas abaixo com t
 
 ```mermaid
 flowchart TD
-    A["1. Pesquisa de Tendências (Google Trends, RSS, Reddit)"] --> B["2. Seleção Balanceada de Tópico e Modo (info / offer)"]
-    B --> C["3. Geração Editorial Estruturada via Gemini AI (failover de chaves/modelos)"]
-    C --> D["4. Validação de Qualidade Editorial + Deduplicação Semântica (MiniLM)"]
+    A["1. Sync Analytics CSV + Pesquisa de Tendências (Trends, RSS, Reddit)"] --> B["2. Seleção de Tópico, Modo (info/offer) e Editorial Brief"]
+    B --> C["3. Geração Estruturada via Gemini AI (failover de chaves/modelos)"]
+    C --> D["4. Auditoria Título-Conteúdo + Segurança Factual + Deduplicação Semântica (até 2 reescritas)"]
     D --> E["5. Injeção de Links Internos (internal_links.py)"]
-    E --> F["6. Download Pexels: Hero (.jpeg) + Galeria (4 fotos) + 3 Pins 1000x1500"]
+    E --> F["6. Download Pexels: Hero (.jpeg) + Galeria (4 fotos) + Portrait (3 fotos) + 3 Pins 1000x1500"]
     F --> G["7. Publicação HTML, Bento/Carousel, Schema.org, Sitemap e Indexes"]
     G --> H["8. Exportação Pinterest (CSV/JSON + RSS feed.xml / feeds/*.xml + API opcional)"]
 ```
 
 ### Detalhes dos Módulos Principais
 - **Pesquisa de Tendências e Oportunidades (`trend_research.py`)**: Coleta sinais reais dos EUA via `pytrends` (Google Trends), feeds RSS (Apartment Therapy, The Spruce, Architectural Digest, Better Homes & Gardens, Bob Vila) e Reddit, organiza por *search intent*, sazonalidade e lacunas de conteúdo em `generated/keyword_opportunities.json` (com cache de 24h) e evita gerar artigos redundantes para intenções já satisfeitas.
+- **Editorial Brief e Auditoria Título-Conteúdo (`editorial_brief.py`, `title_content_audit.py`)**: Gera um brief estruturado antes da redação, verifica canibalização de palavras-chave, audita consistência entre título, promessa numérica, introdução, H2s e segurança doméstica/afiliados, disparando até `MAX_REWRITE_ATTEMPTS=2` reescritas direcionadas antes de publicar ou descartar.
 - **Auditoria Editorial & Inteligência Comercial (`editorial_audit.py`, `commercial_opportunities.py`, `google_search_performance.py`)**: Módulos desacoplados (*review-first*) para auditar promessas numéricas e qualidade editorial (`0–100`), cruzar dados reais do Google Search Console e classificar potencial comercial sem forçar afiliados em conteúdos informacionais.
 - **Balanceamento de Categorias (`topics.py`)**: Alterna entre 24 tópicos distribuídos nas 6 editorias prioritárias, evitando repetição consecutiva de tags e equilibrando `tag_counts`.
 - **Cliente Gemini (`gemini_client.py`)**: Rotaciona até 4 chaves (`GEMINI_API_KEY_1..4`), trata rate limits (`429` com `Retry-After`) e erros transitórios `5xx`, com fallback automático entre os modelos `gemini-3.6-flash` e `gemini-3.8-flash`.
@@ -110,17 +111,18 @@ O pipeline alterna entre artigos informativos (`mode="info"`) e artigos com reco
 
 ## 📌 Automação de Pinterest, RSS e Performance
 
-Para cada artigo publicado, o sistema gera **3 Pins estratégicos** (`generate_triple_pins` em `src/app/pinterest_seo.py`), com fotos distintas (pool composto pela hero + galeria) e layouts específicos em `docs/assets/pins/`:
+Para cada artigo publicado, o sistema gera **3 Pins estratégicos** (`generate_triple_pins` em `src/app/pinterest_seo.py`), priorizando fotos verticais nativas (`fetch_pin_portrait_images`, salvas em `generated/pinterest/sources/`) combinadas com o pool de hero e galeria, com copy de overlay separada do título SEO (`build_overlay_copy`) e layouts focados em conversão em `docs/assets/pins/`:
 
-1. **`educational`** (*layout `editorial_top`*, crop `center`): Foco em guia passo a passo / método.
-2. **`problem_solution`** (*layout `bold_center`*, crop `left`): Foco em dores práticas e soluções rápidas.
-3. **`seo_search`** (*layout `magazine_bottom`*, crop `right`): Foco em termos de busca de alto volume no Pinterest dos EUA.
+1. **`educational`** (*layout `editorial_split`*, crop `center`): Cabeçalho editorial dinâmico sem espaço morto, título em Serif Bold, subtítulo de benefício, até 2 *preview bullets* reais extraídos dos H2 do artigo (`extract_article_highlights`) e botão CTA vetorial (`READ FULL GUIDE ->`) + `SAVE FOR LATER`.
+2. **`problem_solution`** (*layout `clean_top_card`*, crop `left`): Mantém os 56% superiores da fotografia limpos, ancora um cartão de dor/solução no terço inferior com borda dupla e botão de saída (`SEE ALL X FIXES ->`) + `SAVE THIS FIX`.
+3. **`seo_search`** (*layout `collage_or_magazine`*, crop `right`): Gera uma **colagem multi-foto (2 ou 3 imagens)** quando há fotos secundárias disponíveis (com fallback para *Magazine Hero* aprimorado com 1 imagem), banner flutuante com termo de busca e botão `VIEW ALL X IDEAS ->` + `SAVE THESE IDEAS`.
 
-### Distribuição, Bulk Upload e RSS
+### Copy Orientada a Cliques e Saves, Bulk Upload e RSS
+- **CTAs duplos obrigatórios (`ensure_click_save_cta`)**: Todas as descrições de Pins (inclusive as retornadas pelo Gemini) passam por validação e normalização para manter entre `140–260` caracteres com gancho inicial e CTA explícito tanto de **clique/leitura** quanto de **save**.
 - **Arquivos diários**: `generated/pinterest/YYYY-MM-DD_pins.csv` e `.json`, com agendamento distribuído nos horários de pico nos EUA (Eastern Time): `10:00`, `13:00`, `15:30`, `18:00` e `20:30` e rastreamento via `utm_content`.
 - **Feeds RSS 2.0 (`src/app/rss_feed.py`)**: Atualiza `docs/feed.xml` (consolidado, até 600 itens) e `docs/feeds/{tag}.xml` (até 200 itens por categoria) com tags `<enclosure>`, `<media:content>`, `<dc:date>` e ajuste automático para não emitir datas futuras.
 - **Publicação direta via API (`src/app/pinterest_api.py`)**: Opcional via `https://api.pinterest.com/v5/pins` quando `PINTEREST_ENABLE_PUBLISH=1`.
-- **Rastreamento de Performance (`src/app/pinterest_performance.py`)**: Registra os pins em `generated/pinterest_performance.json`, importa relatórios CSV do Pinterest Analytics (incluindo formato *Analytics Overview*) e ranqueia *intents*, *tags* e tópicos por pontuação ponderada (`saves*3.0 + outbound_clicks*2.5 + engagements*1.0 + impressions*0.005`).
+- **Rastreamento de Performance (`src/app/pinterest_performance.py`)**: Registra os pins em `generated/pinterest_performance.json`, sincroniza automaticamente o CSV mais recente de *Pinterest Analytics Overview* na raiz do repositório (`sync_latest_analytics_csv`), calcula `engagement_rate`, `pin_click_rate`, `save_rate`, `outbound_ctr` e `click_to_outbound_rate`, identifica gargalos (`bottlenecks`) e ranqueia *intents*, *tags* e tópicos por pontuação ponderada (`saves*3.0 + outbound_clicks*2.5 + engagements*1.0 + impressions*0.005`).
 
 ---
 
@@ -136,6 +138,7 @@ Configure as variáveis localmente (no shell ou `.env`) e nos *Secrets/Variables
 | `PEXELS_API_KEY` | **Sim** | — | Chave da API do Pexels para download das imagens hero e galeria. |
 | `BASE_URL` | Não | `https://homewise-living.pages.dev` | Domínio canônico público do site. |
 | `SITE_TITLE` | Não | `Homewise Living` | Nome exibido no site, feeds RSS e marca dos Pins. |
+| `CONTACT_EMAIL` | Não | `contact@homewise-living.example` | E-mail exibido nas páginas `/contact`, `/about`, `/privacy-policy` e `/terms`. |
 | `POSTS_PER_DAY` | Não | `1` | Meta de artigos publicados por execução diária. |
 | `POSTS_PER_WEEK` | Não | `7` | Limite semanal de dias com geração ativa. |
 | `TZ` | Não | `UTC` | Timezone base das configurações. |
@@ -181,7 +184,7 @@ Homewise Living/
 │   └── _headers                    # Headers HTTP (Content-Type de XML/RSS e segurança)
 ├── generated/                      # Estado, índices e saídas de automação
 │   ├── logs/                       # Logs do sistema, trends, duplicatas e Pinterest API
-│   ├── pinterest/                  # Pacotes diários YYYY-MM-DD_pins.csv e YYYY-MM-DD_pins.json
+│   ├── pinterest/                  # Pacotes diários YYYY-MM-DD_pins.csv, .json e sources/ (portrait)
 │   ├── reports/                    # Relatórios editoriais e comerciais (editorial_audit.json, commercial_opportunities.json)
 │   ├── content_index.json          # Embeddings semânticos dos artigos publicados
 │   ├── google_search_performance.json # Métricas e oportunidades orgânicas do Google Search Console
@@ -198,15 +201,16 @@ Homewise Living/
 │       ├── delete_post.py          # CLI para excluir artigo e reconstruir índices do site
 │       ├── duplicate_checker.py    # Detector de similaridade semântica (all-MiniLM-L6-v2)
 │       ├── editorial_audit.py      # Auditoria editorial review-first (promessas numéricas, lacunas e score 0–100)
+│       ├── editorial_brief.py      # Planejamento estruturado de tópico, keyword primária e intenção editorial
 │       ├── gemini_client.py        # Cliente REST do Gemini com retry, backoff e rotação de chaves/modelos
 │       ├── google_search_performance.py # Integração oficial com Google Search Console API v1
-│       ├── images.py               # Download Pexels (hero + galeria) e geração de Pins 1000×1500
+│       ├── images.py               # Download Pexels (hero, galeria e portrait) e geração de Pins 1000×1500
 │       ├── indexing.py             # Stub depreciado da Google Indexing API (substituída por Sitemap + IndexNow)
 │       ├── internal_links.py       # Seleção de links internos relacionados por palavras-chave
 │       ├── pinterest_api.py        # Integração opcional com Pinterest API v5
 │       ├── pinterest_drafts.py     # Exportação de CSV/JSON para Bulk Upload e atualização de RSS
-│       ├── pinterest_performance.py# Rastreamento de métricas e parser de CSV Analytics Overview
-│       ├── pinterest_seo.py        # Geração de 3 variações de Pin, intents, boards e keywords US
+│       ├── pinterest_performance.py# Rastreamento de métricas, parser Analytics Overview e diagnóstico de gargalos
+│       ├── pinterest_seo.py        # Geração de 3 variações de Pin, overlay copy, CTAs duplos, boards e keywords US
 │       ├── product_catalog.py      # Validação, separação (aprovados vs pendentes) e Amazon Associates opcional
 │       ├── repair_site.py          # Re-renderização de posts, canonicals, galeria e reconstrução de pins
 │       ├── rss_feed.py             # Gerador de feeds RSS 2.0 (principal e por categoria)
@@ -214,6 +218,7 @@ Homewise Living/
 │       ├── site.py                 # Motor de renderização HTML, Schema.org, Bento/Carousel e CSS
 │       ├── state.py                # Persistência de state.json
 │       ├── style.css               # Folha de estilos base do Design System
+│       ├── title_content_audit.py  # Auditoria de consistência título-conteúdo, segurança factual e Pinterest
 │       ├── titles.py               # Gerador local de sugestões de títulos (e prompt legado)
 │       ├── topics.py               # Catálogo de 24 tópicos e algoritmo de seleção balanceada
 │       ├── trend_research.py       # Coleta de tendências e banco keyword_opportunities.json por intenção
@@ -222,8 +227,9 @@ Homewise Living/
 ├── tests/
 │   ├── test_article_layout.py      # Testes de galeria multi-imagem, Bento/carousel, lightbox e idempotência
 │   ├── test_editorial_foundation.py# Testes de auditoria, promessa numérica, keywords, catálogo, GSC e oportunidades
-│   ├── test_rss_feed.py            # Testes do feed RSS 2.0, datas futuras e imagem vertical 2:3
-│   └── test_seo_and_quality.py     # Testes de sitemap, _headers, links, canonicals, qualidade e Pinterest SEO
+│   ├── test_rss_feed.py            # Testes do feed RSS 2.0, datas futuras e imagem vertical 2:3 (incl. colagem)
+│   ├── test_seo_and_quality.py     # Testes de sitemap, _headers, links, canonicals, qualidade, CTAs e Analytics CSV
+│   └── test_title_content_alignment.py # Testes de Editorial Brief, auditoria título-conteúdo, segurança e reescritas
 ├── offers.json                     # Catálogo estruturado de produtos (36 itens nas 6 categorias)
 ├── pyproject.toml                  # Metadados do pacote Python (>=3.11) e dependências
 ├── requirements.txt                # Dependências principais para instalação rápida / CI

@@ -34,7 +34,7 @@ def delete_post(slug: str, delete_hero: bool = False) -> None:
         if hero_path.exists() and hero_path.is_file():
             hero_path.unlink()
 
-    write_site_state(docs_dir, settings.base_url, settings.site_title, kept)
+    write_site_state(docs_dir, settings.base_url, settings.site_title, kept, contact_email=settings.contact_email)
 
 
 def main() -> None:

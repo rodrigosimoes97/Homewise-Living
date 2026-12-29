@@ -700,6 +700,7 @@ def main() -> None:
                 post=post,
                 hero_path_rel=hero_rel,
                 run_date=today,
+                contact_email=settings.contact_email,
             )
 
             # URL canônica definitiva sem .html

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import Counter, defaultdict
 from datetime import date
@@ -9,6 +10,9 @@ from html import escape
 from pathlib import Path
 
 PUBLIC_BASE_URL = "https://homewise-living.pages.dev"
+DEFAULT_CONTACT_EMAIL = "contact@homewise-living.example"
+POLICY_LAST_UPDATED = "December 29, 2026"
+PINTEREST_PROFILE_URL = "https://www.pinterest.com/homewise_living/"
 
 # ── Tag colour map — used in hub cards & card placeholders ────────────────────
 _TAG_COLORS: dict[str, tuple[str, str]] = {
@@ -57,6 +61,7 @@ def _render_site_header(site_title: str, active: str = "") -> str:
         ("kitchen", "/tag/kitchen", "Kitchen"),
         ("decor", "/tag/decor", "Decor"),
         ("about", "/about", "About"),
+        ("contact", "/contact", "Contact"),
     ]
 
     nav_links = "".join(
@@ -98,12 +103,18 @@ def _render_site_footer(site_title: str) -> str:
         "<div class='footer-col'><h4>Journal</h4><ul>"
         "<li><a href='/'>Home</a></li>"
         "<li><a href='/about'>About Us</a></li>"
+        "<li><a href='/contact'>Contact</a></li>"
         "<li><a href='/sitemap.xml'>Sitemap</a></li>"
         "<li><a href='/feed.xml'>RSS Feed</a></li>"
         "</ul></div>"
+        "<div class='footer-col'><h4>Legal</h4><ul>"
+        "<li><a href='/privacy-policy'>Privacy Policy</a></li>"
+        "<li><a href='/terms'>Terms of Service</a></li>"
+        "<li><a href='/about#affiliate-disclosure'>Affiliate Disclosure</a></li>"
+        "</ul></div>"
         "</div>"
         "<div class='footer-bottom'>"
-        f"<span>© {date.today().year} {escape(site_title)} · <a href='/about'>Affiliate disclosure</a></span>"
+        f"<span>© {date.today().year} {escape(site_title)} · <a href='/privacy-policy'>Privacy Policy</a> · <a href='/terms'>Terms</a> · <a href='/contact'>Contact</a> · <a href='/about#affiliate-disclosure'>Affiliate disclosure</a></span>"
         "<span class='footer-motto'>DESIGNED TO BE LIVED IN</span>"
         "<a href='#top'>Back to top ↑</a>"
         "</div>"
@@ -122,6 +133,7 @@ def publish_post(
     post: dict[str, object],
     hero_path_rel: str,
     run_date: date,
+    contact_email: str | None = None,
 ) -> dict[str, str]:
     docs_dir.mkdir(parents=True, exist_ok=True)
     posts = _load_posts(docs_dir / "posts.json")
@@ -173,7 +185,7 @@ def publish_post(
         record["gallery"] = gallery_items
 
     posts = [record] + [p for p in posts if p.get("slug") != post["slug"]]
-    write_site_state(docs_dir, base_url, site_title, posts)
+    write_site_state(docs_dir, base_url, site_title, posts, contact_email=contact_email)
     return record
 
 
@@ -182,16 +194,21 @@ def write_site_state(
     base_url: str,
     site_title: str,
     posts: list[dict[str, str]],
+    contact_email: str | None = None,
 ) -> None:
     docs_dir.mkdir(parents=True, exist_ok=True)
     assets_dir = docs_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
+    resolved_email = _effective_contact_email(contact_email)
     (assets_dir / "style.css").write_text(_base_css(), encoding="utf-8")
     (docs_dir / "posts.json").write_text(
         json.dumps(posts[:200], indent=2), encoding="utf-8"
     )
     _write_index(docs_dir, base_url, site_title, posts)
-    _write_about_page(docs_dir, base_url, site_title)
+    _write_about_page(docs_dir, base_url, site_title, resolved_email)
+    _write_privacy_policy_page(docs_dir, base_url, site_title, resolved_email)
+    _write_terms_page(docs_dir, base_url, site_title, resolved_email)
+    _write_contact_page(docs_dir, base_url, site_title, resolved_email)
     tag_pages = _write_tag_pages(docs_dir, base_url, site_title, posts)
     _write_sitemap(docs_dir, base_url, posts, tag_pages)
     _write_robots(docs_dir, base_url)
@@ -205,6 +222,11 @@ def write_site_state(
 def _effective_base_url(base_url: str) -> str:
     url = (base_url or PUBLIC_BASE_URL).strip().rstrip("/")
     return url or PUBLIC_BASE_URL.rstrip("/")
+
+
+def _effective_contact_email(contact_email: str | None = None) -> str:
+    candidate = (contact_email if contact_email is not None else os.getenv("CONTACT_EMAIL", "")).strip()
+    return candidate or DEFAULT_CONTACT_EMAIL
 
 
 def _load_posts(path: Path) -> list[dict[str, str]]:
@@ -1669,52 +1691,414 @@ def _write_tag_pages(
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# RENDER: ABOUT PAGE
+# RENDER: ABOUT, PRIVACY POLICY, TERMS & CONTACT PAGES
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _write_about_page(docs_dir: Path, base_url: str, site_title: str) -> None:
+def _render_static_page(
+    *,
+    site_title: str,
+    base_url: str,
+    slug: str,
+    title: str,
+    meta_description: str,
+    active: str,
+    body_class: str,
+    main_html: str,
+    schema_type: str = "WebPage",
+) -> str:
     public_base = _effective_base_url(base_url)
+    canonical = f"{public_base}/{slug}"
     fonts = _google_fonts_html()
-    html = f"""<!doctype html>
-<html lang='en'>
+    page_schema = json.dumps({
+        "@context": "https://schema.org",
+        "@type": schema_type,
+        "name": f"{title} | {site_title}",
+        "description": meta_description,
+        "url": canonical,
+        "publisher": {
+            "@type": "Organization",
+            "name": site_title,
+            "url": public_base,
+            "sameAs": [PINTEREST_PROFILE_URL],
+        },
+    })
+    return f"""<!doctype html>
+<html lang='en-US' dir='ltr'>
 <head>
 {_google_tag_manager()}
 <meta charset='utf-8'>
 <meta name='viewport' content='width=device-width, initial-scale=1'>
-<title>About | {escape(site_title)}</title>
-<meta name='description' content='About {escape(site_title)} — editorial standards, affiliate disclosure, and our mission to help you create a better home.'>
+<title>{escape(title)} | {escape(site_title)}</title>
+<meta name='description' content='{escape(meta_description)}'>
 <meta name='robots' content='index,follow'>
-<link rel='canonical' href='{public_base}/about'>
+<link rel='canonical' href='{canonical}'>
 <link rel='alternate' type='application/rss+xml' title='{escape(site_title)} RSS Feed' href='{public_base}/feed.xml'>
+<meta property='og:locale' content='en_US'>
+<meta property='og:type' content='website'>
+<meta property='og:site_name' content='{escape(site_title)}'>
+<meta property='og:title' content='{escape(title)} | {escape(site_title)}'>
+<meta property='og:description' content='{escape(meta_description)}'>
+<meta property='og:url' content='{canonical}'>
+<meta name='twitter:card' content='summary'>
+<meta name='twitter:title' content='{escape(title)} | {escape(site_title)}'>
+<meta name='twitter:description' content='{escape(meta_description)}'>
 <meta name='theme-color' content='#F4F4F0'>
 {fonts}
 <link rel='stylesheet' href='/assets/style.css'>
+<script type='application/ld+json'>{page_schema}</script>
 </head>
-<body class='page-about'>
+<body class='{escape(body_class)}'>
 <a id='top'></a>
-{_render_site_header(site_title, active="about")}
-<main class='container about-shell'>
-<div class='tag-hero'>
-<p><a href='/' class='back-link'>← Back to journal</a></p>
-<h1>About {escape(site_title)}</h1>
-<p>Smart ideas for a better home. We publish practical, inspiring, and trustworthy content to help you improve your home through smart ideas, useful products, and everyday solutions.</p>
-</div>
-<h2>Our Mission</h2>
-<p>{escape(site_title)} is a practical, inspiring destination for people who want to improve their homes. We cover home organization, kitchen essentials, interior design, gardening, home office setups, smart home products, and pet-friendly living — all with the US homeowner in mind.</p>
-<h2>Editorial Standards</h2>
-<p>Our articles are independently written and fact-checked. We research products thoroughly, consult expert sources, and provide honest recommendations. We never invent product tests, fabricate reviews, or create fake urgency to drive purchases.</p>
-<h2>Affiliate Disclosure</h2>
-<p>Some links on this site are affiliate links, which means we may earn a small commission if you make a purchase through them — at no additional cost to you. This helps support our editorial work. Our product recommendations are never influenced by affiliate partnerships, and we only recommend products we genuinely believe are useful.</p>
-<h2>Author & Transparency</h2>
-<p>Written and maintained by RodrigoS, dedicated to creating practical, trustworthy home and lifestyle content that helps real people improve their everyday living spaces.</p>
-<p class='about-links'><a href='/sitemap.xml'>View sitemap</a> · <a href='/feed.xml'>RSS Feed</a> · <a href='/'>← Back to home</a></p>
+{_render_site_header(site_title, active=active)}
+<main class='container about-shell legal-shell'>
+{main_html}
 </main>
 {_render_site_footer(site_title)}
 <button type='button' class='back-to-top' aria-label='Back to top'>↑</button>
 <script>{_back_to_top_js()}</script>
 </body>
 </html>"""
+
+
+def _write_about_page(
+    docs_dir: Path,
+    base_url: str,
+    site_title: str,
+    contact_email: str | None = None,
+) -> None:
+    email_safe = escape(_effective_contact_email(contact_email))
+    site_safe = escape(site_title)
+    main_html = f"""<div class='tag-hero'>
+<p><a href='/' class='back-link'>← Back to journal</a></p>
+<h1>About {site_safe}</h1>
+<p>Smart ideas for a better home. We publish practical, inspiring, and trustworthy content to help you improve your home through smart ideas, useful products, and everyday solutions.</p>
+</div>
+<section class='legal-section'>
+<h2>Our Mission</h2>
+<p>{site_safe} is a practical, inspiring destination for people who want to improve their homes. We cover home organization, kitchen essentials, interior design, gardening, home office setups, smart home products, and pet-friendly living — all with the US homeowner in mind.</p>
+</section>
+<section class='legal-section'>
+<h2>Editorial Standards</h2>
+<p>Our articles are independently researched and written. We consult reputable sources and focus on clear, realistic recommendations. We never invent product tests, fabricate reviews, or create fake urgency to drive purchases.</p>
+</section>
+<section class='legal-section' id='affiliate-disclosure'>
+<h2>Affiliate Disclosure</h2>
+<p>Some links on this site are affiliate links, which means we may earn a small commission if you make a purchase through them — at no additional cost to you. This helps support our editorial work. Our product recommendations are never influenced by affiliate partnerships, and we only recommend products we genuinely believe are useful.</p>
+</section>
+<section class='legal-section'>
+<h2>Publisher &amp; Transparency</h2>
+<p>{site_safe} is operated by the {site_safe} editorial team. For editorial feedback, corrections, privacy requests, or general questions, please reach us via our <a href='/contact'>Contact page</a> or email <a href='mailto:{email_safe}'>{email_safe}</a>.</p>
+</section>
+<p class='about-links'><a href='/contact'>Contact</a> · <a href='/privacy-policy'>Privacy Policy</a> · <a href='/terms'>Terms of Service</a> · <a href='/sitemap.xml'>View sitemap</a> · <a href='/feed.xml'>RSS Feed</a></p>"""
+    html = _render_static_page(
+        site_title=site_title,
+        base_url=base_url,
+        slug="about",
+        title="About",
+        meta_description=f"About {site_title} — editorial standards, affiliate disclosure, and our mission to help you create a better home.",
+        active="about",
+        body_class="page-about",
+        main_html=main_html,
+        schema_type="AboutPage",
+    )
     (docs_dir / "about.html").write_text(html, encoding="utf-8")
+
+
+def _write_privacy_policy_page(
+    docs_dir: Path,
+    base_url: str,
+    site_title: str,
+    contact_email: str | None = None,
+) -> None:
+    public_base = _effective_base_url(base_url)
+    email_safe = escape(_effective_contact_email(contact_email))
+    site_safe = escape(site_title)
+    main_html = f"""<div class='tag-hero'>
+<p><a href='/' class='back-link'>← Back to journal</a></p>
+<h1>Privacy Policy</h1>
+<p>This Privacy Policy explains how {site_safe} collects, uses, stores, and protects information when you visit <a href='{escape(public_base)}'>{escape(public_base)}</a> or interact with our content.</p>
+<p class='legal-meta'><span><strong>Controller:</strong> {site_safe}</span><span><strong>Last updated:</strong> {POLICY_LAST_UPDATED}</span></p>
+</div>
+
+<nav class='legal-toc' aria-label='Privacy Policy sections'>
+<h2>Contents</h2>
+<ol>
+<li><a href='#information-we-collect'>Information We Collect</a></li>
+<li><a href='#how-we-use-information'>How We Use Information</a></li>
+<li><a href='#cookies-and-analytics'>Cookies, Analytics &amp; Third-Party Services</a></li>
+<li><a href='#pinterest-api'>Pinterest API &amp; Data Usage</a></li>
+<li><a href='#affiliate-links'>Affiliate Links &amp; External Websites</a></li>
+<li><a href='#data-retention'>Data Retention, Security &amp; Deletion</a></li>
+<li><a href='#privacy-rights'>Your Privacy Rights</a></li>
+<li><a href='#children'>Children&apos;s Privacy</a></li>
+<li><a href='#changes-and-contact'>Policy Updates &amp; Contact</a></li>
+</ol>
+</nav>
+
+<section class='legal-section' id='information-we-collect'>
+<h2>1. Information We Collect</h2>
+<p>{site_safe} is an editorial website focused on home organization, decor, kitchen, gardening, home office, and pet-friendly living. We do not require visitor accounts, passwords, or payments to read our content. Depending on how you interact with the site, the following categories of information may be processed:</p>
+<ul>
+<li><strong>Technical &amp; Usage Data:</strong> Standard web server and CDN logs generated by our hosting provider (Cloudflare Pages), such as IP address, browser type, device type, operating system, referring URL, pages viewed, and timestamps.</li>
+<li><strong>Cookies &amp; Analytics Data:</strong> Aggregated audience and performance metrics collected via analytics and tag management tools (such as Google Tag Manager), which may use cookies or similar technologies to understand page traffic and site usability.</li>
+<li><strong>Voluntary Contact Information:</strong> If you email us directly, we receive your email address, name (if provided), and the contents of your message so we can respond.</li>
+<li><strong>Newsletter Input Notice:</strong> The email field displayed on our homepage is currently a visual preview and does not submit, store, or process email addresses on our servers.</li>
+</ul>
+</section>
+
+<section class='legal-section' id='how-we-use-information'>
+<h2>2. How We Use Information</h2>
+<p>We use the information described above strictly for legitimate editorial and operational purposes:</p>
+<ul>
+<li>Delivering, securing, and maintaining the performance and reliability of {site_safe}.</li>
+<li>Measuring aggregated readership trends to improve our articles, layout, and navigation.</li>
+<li>Detecting abuse, spam, security threats, or technical errors.</li>
+<li>Responding to reader inquiries, correction requests, partnership messages, and privacy requests.</li>
+<li>Complying with applicable legal obligations and platform policies.</li>
+</ul>
+<p>We do <strong>not</strong> sell your personal information to third parties.</p>
+</section>
+
+<section class='legal-section' id='cookies-and-analytics'>
+<h2>3. Cookies, Analytics &amp; Third-Party Services</h2>
+<p>Our website relies on a limited set of third-party infrastructure and measurement providers:</p>
+<ul>
+<li><strong>Cloudflare Pages (Hosting &amp; Security):</strong> Serves our static web pages and processes standard network requests to deliver content securely and prevent abuse.</li>
+<li><strong>Google Tag Manager (<code>GTM-NSML2FPZ</code>):</strong> Loads measurement and site tags that help us understand aggregate traffic patterns and site performance.</li>
+<li><strong>Google Fonts:</strong> Loads editorial web fonts (<em>Instrument Serif</em> and <em>Plus Jakarta Sans</em>) from Google servers, which may receive standard request metadata such as your IP address and browser user agent.</li>
+<li><strong>Pinterest Share Links &amp; RSS Feeds:</strong> Clicking &ldquo;Save to Pinterest&rdquo; or visiting our Pinterest profile takes you to Pinterest, where Pinterest&apos;s own Privacy Policy applies.</li>
+</ul>
+<p>You can control or disable cookies at any time through your browser settings. Please note that disabling certain cookies or scripts may affect optional site features.</p>
+</section>
+
+<section class='legal-section' id='pinterest-api'>
+<h2>4. Pinterest API &amp; Data Usage</h2>
+<div class='policy-callout'>
+<p><strong>Summary:</strong> {site_safe} uses the official Pinterest API (v5) solely for internal editorial workflows — researching trend insights and publishing our own original Pins to the official {site_safe} Pinterest account.</p>
+</div>
+<p>Specifically, our integration with the Pinterest Developer Platform operates under the following strict limitations:</p>
+<ul>
+<li><strong>Trends Research:</strong> We may request trend and keyword insight data from Pinterest APIs to identify seasonal home and lifestyle topics of broad interest so we can plan more relevant editorial articles.</li>
+<li><strong>Publishing Our Own Pins:</strong> We use the API to create and publish original Pins linking back to articles published on {escape(public_base)} on our own managed account (<a href='{PINTEREST_PROFILE_URL}' target='_blank' rel='noopener noreferrer'>@homewise_living</a>).</li>
+<li><strong>No Third-Party User Accounts or OAuth Login:</strong> We do <strong>not</strong> offer &ldquo;Sign in with Pinterest&rdquo; or request OAuth access to visitors&apos; personal Pinterest accounts, boards, or private data.</li>
+<li><strong>No Sale, Sharing, or Secondary Use:</strong> Data retrieved from Pinterest APIs is never sold, rented, licensed, transferred to data brokers, combined with third-party personal datasets, or used for targeted advertising, user profiling, or external model training.</li>
+<li><strong>Token Security:</strong> API credentials and access tokens used for our editorial account are stored exclusively in encrypted environment secrets and are never exposed in client-side code or public repositories.</li>
+</ul>
+<p>We follow the <a href='https://policy.pinterest.com/en/developer-guidelines' target='_blank' rel='noopener noreferrer'>Pinterest Developer Guidelines</a> and review our API usage regularly to ensure continued compliance.</p>
+</section>
+
+<section class='legal-section' id='affiliate-links'>
+<h2>5. Affiliate Links &amp; External Websites</h2>
+<p>Some articles contain affiliate links to external retailers and partner sites. When you click an affiliate link, the destination site or affiliate network may set its own cookies or tracking parameters to attribute qualifying purchases at no additional cost to you. External websites operate under their own privacy policies and terms, which we encourage you to review. See our <a href='/about#affiliate-disclosure'>Affiliate Disclosure</a> for more details.</p>
+</section>
+
+<section class='legal-section' id='data-retention'>
+<h2>6. Data Retention, Security &amp; Deletion</h2>
+<p>We retain information only for as long as necessary to fulfill the purposes outlined in this policy:</p>
+<ul>
+<li><strong>Email Correspondence:</strong> Retained only as long as needed to answer your inquiry and maintain necessary administrative records.</li>
+<li><strong>Technical &amp; Analytics Data:</strong> Retained according to the standard retention settings of our hosting and analytics providers.</li>
+<li><strong>Internal Pinterest Operational Logs:</strong> Temporary publishing and trend research outputs generated by our automated pipeline are used solely for editorial quality control and removed or rotated when no longer needed.</li>
+</ul>
+<p>We apply reasonable technical and organizational safeguards, including HTTPS delivery, strict security headers (<code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>), and restricted access to credentials.</p>
+<p>To request deletion of any personal correspondence or data you have provided to us, email <a href='mailto:{email_safe}'>{email_safe}</a> with the subject line <em>&ldquo;Data Deletion Request&rdquo;</em>.</p>
+</section>
+
+<section class='legal-section' id='privacy-rights'>
+<h2>7. Your Privacy Rights</h2>
+<p>Depending on your location (including under the EEA/UK GDPR, California CCPA/CPRA, and similar privacy laws), you may have the right to:</p>
+<ul>
+<li>Request access to the personal information we hold about you.</li>
+<li>Request correction of inaccurate information or deletion of your information.</li>
+<li>Object to or restrict certain processing activities, including withdrawing consent for optional cookies via your browser settings.</li>
+<li>Receive non-discriminatory treatment when exercising your privacy rights.</li>
+</ul>
+<p>To exercise any of these rights, contact us at <a href='mailto:{email_safe}'>{email_safe}</a>. We will verify and respond to valid requests within a reasonable timeframe and in accordance with applicable law.</p>
+</section>
+
+<section class='legal-section' id='children'>
+<h2>8. Children&apos;s Privacy</h2>
+<p>{site_safe} is intended for a general adult audience and does not knowingly collect personal information from children under the age of 13. If you believe a child has submitted personal information to us via email, please contact us so we can promptly delete it.</p>
+</section>
+
+<section class='legal-section' id='changes-and-contact'>
+<h2>9. Policy Updates &amp; Contact</h2>
+<p>We may update this Privacy Policy periodically to reflect changes in our website, legal obligations, or third-party integrations. Updates will be posted on this page with a revised &ldquo;Last updated&rdquo; date.</p>
+<p>If you have any questions about this Privacy Policy or our data practices, please contact <strong>{site_safe}</strong>:</p>
+<ul>
+<li><strong>Email:</strong> <a href='mailto:{email_safe}'>{email_safe}</a></li>
+<li><strong>Contact Page:</strong> <a href='/contact'>{escape(public_base)}/contact</a></li>
+<li><strong>Pinterest:</strong> <a href='{PINTEREST_PROFILE_URL}' target='_blank' rel='noopener noreferrer'>{PINTEREST_PROFILE_URL}</a></li>
+</ul>
+</section>
+
+<p class='about-links'><a href='/terms'>Terms of Service</a> · <a href='/contact'>Contact</a> · <a href='/about'>About Us</a> · <a href='/'>← Back to home</a></p>"""
+    html = _render_static_page(
+        site_title=site_title,
+        base_url=base_url,
+        slug="privacy-policy",
+        title="Privacy Policy",
+        meta_description=f"Privacy Policy for {site_title}: how we collect, use, and protect data, including cookies, analytics, affiliate links, and Pinterest API usage.",
+        active="privacy-policy",
+        body_class="page-legal",
+        main_html=main_html,
+        schema_type="WebPage",
+    )
+    (docs_dir / "privacy-policy.html").write_text(html, encoding="utf-8")
+
+
+def _write_terms_page(
+    docs_dir: Path,
+    base_url: str,
+    site_title: str,
+    contact_email: str | None = None,
+) -> None:
+    public_base = _effective_base_url(base_url)
+    email_safe = escape(_effective_contact_email(contact_email))
+    site_safe = escape(site_title)
+    main_html = f"""<div class='tag-hero'>
+<p><a href='/' class='back-link'>← Back to journal</a></p>
+<h1>Terms of Service</h1>
+<p>Please read these Terms of Service carefully before using <a href='{escape(public_base)}'>{escape(public_base)}</a>, operated by {site_safe}.</p>
+<p class='legal-meta'><span><strong>Operator:</strong> {site_safe}</span><span><strong>Last updated:</strong> {POLICY_LAST_UPDATED}</span></p>
+</div>
+
+<section class='legal-section'>
+<h2>1. Acceptance of Terms</h2>
+<p>By accessing or using {site_safe}, you agree to be bound by these Terms of Service and our <a href='/privacy-policy'>Privacy Policy</a>. If you do not agree with any part of these terms, please discontinue use of the website.</p>
+</section>
+
+<section class='legal-section'>
+<h2>2. Editorial &amp; Informational Purpose</h2>
+<p>All content published on {site_safe} — including guides on home organization, kitchen ideas, decor, gardening, home office setups, and pet-friendly living — is provided for general informational and inspirational purposes only. It does not constitute professional architectural, engineering, electrical, veterinary, medical, financial, or legal advice. Always follow manufacturer instructions and consult a qualified professional before undertaking repairs, renovations, or pet-safety changes.</p>
+</section>
+
+<section class='legal-section'>
+<h2>3. Intellectual Property</h2>
+<p>Unless otherwise stated, all original articles, layouts, editorial copy, branding, custom graphics, and Pin designs displayed on {site_safe} are the property of {site_safe} and are protected by applicable copyright and intellectual property laws. You may share links to our articles or save our content on Pinterest for personal, non-commercial use with clear attribution and a direct link back to the original page. Republishing, scraping, or reproducing substantial portions of our content for commercial purposes without prior written permission is prohibited.</p>
+</section>
+
+<section class='legal-section'>
+<h2>4. Affiliate Links &amp; Third-Party Websites</h2>
+<p>{site_safe} may link to third-party retailers, resources, and affiliate partners. We do not control the availability, pricing, shipping, warranties, or policies of external websites and are not responsible for transactions or issues arising on third-party sites. For more information about commissions, please review our <a href='/about#affiliate-disclosure'>Affiliate Disclosure</a>.</p>
+</section>
+
+<section class='legal-section'>
+<h2>5. Pinterest &amp; Platform Integrations</h2>
+<p>{site_safe} connects to third-party platforms such as Pinterest to share editorial content and research general home and lifestyle trends. Your use of Pinterest or any other third-party platform is governed solely by that platform&apos;s respective terms of service and privacy policy. Our use of Pinterest APIs complies with the <a href='https://policy.pinterest.com/en/developer-guidelines' target='_blank' rel='noopener noreferrer'>Pinterest Developer Guidelines</a>.</p>
+</section>
+
+<section class='legal-section'>
+<h2>6. Acceptable Use</h2>
+<p>When accessing {site_safe}, you agree not to:</p>
+<ul>
+<li>Use automated tools to disrupt, overload, scrape at excessive rates, or bypass security controls on the website.</li>
+<li>Attempt to gain unauthorized access to servers, repositories, API credentials, or administrative workflows.</li>
+<li>Misrepresent yourself as {site_safe} or use our brand name in misleading or unlawful ways.</li>
+<li>Use the website in violation of any applicable local, national, or international law.</li>
+</ul>
+</section>
+
+<section class='legal-section'>
+<h2>7. Disclaimer of Warranties</h2>
+<p>{site_safe} is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, express or implied. While we strive to keep articles accurate and up to date, we make no guarantees regarding completeness, accuracy, reliability, product availability, or uninterrupted access to the site.</p>
+</section>
+
+<section class='legal-section'>
+<h2>8. Limitation of Liability</h2>
+<p>To the fullest extent permitted by applicable law, {site_safe} and its contributors shall not be liable for any indirect, incidental, consequential, or punitive damages arising out of your access to, use of, or reliance on any content or external links found on this website.</p>
+</section>
+
+<section class='legal-section'>
+<h2>9. Changes to These Terms &amp; Contact</h2>
+<p>We reserve the right to update these Terms of Service at any time. Changes take effect when posted on this page with an updated &ldquo;Last updated&rdquo; date. Continued use of the website after changes are published constitutes acceptance of the revised terms.</p>
+<p>For questions regarding these Terms of Service, please contact <strong>{site_safe}</strong> at <a href='mailto:{email_safe}'>{email_safe}</a> or visit our <a href='/contact'>Contact page</a>.</p>
+</section>
+
+<p class='about-links'><a href='/privacy-policy'>Privacy Policy</a> · <a href='/contact'>Contact</a> · <a href='/about'>About Us</a> · <a href='/'>← Back to home</a></p>"""
+    html = _render_static_page(
+        site_title=site_title,
+        base_url=base_url,
+        slug="terms",
+        title="Terms of Service",
+        meta_description=f"Terms of Service governing access to and use of {site_title}, including editorial disclaimers, intellectual property, and third-party links.",
+        active="terms",
+        body_class="page-legal",
+        main_html=main_html,
+        schema_type="WebPage",
+    )
+    (docs_dir / "terms.html").write_text(html, encoding="utf-8")
+
+
+def _write_contact_page(
+    docs_dir: Path,
+    base_url: str,
+    site_title: str,
+    contact_email: str | None = None,
+) -> None:
+    email_raw = _effective_contact_email(contact_email)
+    email_safe = escape(email_raw)
+    site_safe = escape(site_title)
+    main_html = f"""<div class='tag-hero'>
+<p><a href='/' class='back-link'>← Back to journal</a></p>
+<h1>Contact {site_safe}</h1>
+<p>Questions about a guide, editorial corrections, privacy inquiries, or Pinterest partnership requests? Reach the {site_safe} team directly by email.</p>
+</div>
+
+<section class='contact-primary' aria-label='Direct email contact'>
+<span class='contact-eyebrow'>Direct Email</span>
+<div class='contact-email-box'>
+<a class='contact-email-link' href='mailto:{email_safe}'>{email_safe}</a>
+<button type='button' class='copy-email-btn' data-copy-email='{email_safe}'>Copy email</button>
+</div>
+<p class='contact-note'>We typically respond within 2–5 business days. We do not use an embedded contact form on this site, so messages are only shared when you choose to email us directly.</p>
+</section>
+
+<section class='contact-grid' aria-label='Contact topics'>
+<div class='contact-card'>
+<h2>Editorial &amp; Reader Feedback</h2>
+<p>Spot an outdated tip, broken link, or have a home topic you&apos;d love us to cover? Include the article URL in your message so we can review it promptly.</p>
+<a href='mailto:{email_safe}?subject=Editorial%20Feedback%20-%20Homewise%20Living'>Send editorial note →</a>
+</div>
+<div class='contact-card'>
+<h2>Privacy &amp; Data Requests</h2>
+<p>For questions about our <a href='/privacy-policy'>Privacy Policy</a>, cookie preferences, Pinterest API usage, or requests to delete correspondence, email us with &ldquo;Privacy Request&rdquo; in the subject line.</p>
+<a href='mailto:{email_safe}?subject=Privacy%20or%20Data%20Deletion%20Request'>Contact privacy team →</a>
+</div>
+<div class='contact-card'>
+<h2>Partnerships &amp; Disclosures</h2>
+<p>For affiliate inquiries, copyright notices, or brand collaborations aligned with practical home living, reach out with relevant details. Our editorial integrity always comes first.</p>
+<a href='mailto:{email_safe}?subject=Partnership%20Inquiry%20-%20Homewise%20Living'>Email about partnerships →</a>
+</div>
+<div class='contact-card'>
+<h2>Official Pinterest</h2>
+<p>Browse our latest visual guides, organization checklists, and seasonal decor ideas directly on our official Pinterest profile.</p>
+<a href='{PINTEREST_PROFILE_URL}' target='_blank' rel='noopener noreferrer'>Visit @homewise_living →</a>
+</div>
+</section>
+
+<section class='legal-section'>
+<h2>Helpful Information</h2>
+<ul>
+<li><strong>Website Operator:</strong> {site_safe}</li>
+<li><strong>Security Notice:</strong> Please never send passwords, payment card details, or API tokens by email.</li>
+<li><strong>Policies:</strong> Review our <a href='/privacy-policy'>Privacy Policy</a>, <a href='/terms'>Terms of Service</a>, and <a href='/about#affiliate-disclosure'>Affiliate Disclosure</a>.</li>
+</ul>
+</section>
+
+<p class='about-links'><a href='/privacy-policy'>Privacy Policy</a> · <a href='/terms'>Terms of Service</a> · <a href='/about'>About Us</a> · <a href='/'>← Back to home</a></p>"""
+    html = _render_static_page(
+        site_title=site_title,
+        base_url=base_url,
+        slug="contact",
+        title="Contact",
+        meta_description=f"Contact {site_title} for editorial feedback, privacy and data requests, partnerships, or general questions.",
+        active="contact",
+        body_class="page-contact",
+        main_html=main_html,
+        schema_type="ContactPage",
+    )
+    (docs_dir / "contact.html").write_text(html, encoding="utf-8")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1734,6 +2118,9 @@ def _write_sitemap(
     rows = [
         f"<url><loc>{public_base}/</loc><lastmod>{today}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>",
         f"<url><loc>{public_base}/about</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>",
+        f"<url><loc>{public_base}/privacy-policy</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>",
+        f"<url><loc>{public_base}/terms</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>",
+        f"<url><loc>{public_base}/contact</loc><lastmod>{today}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>",
     ]
 
     # Inclui tags que possuem arquivo físico gerado
@@ -1912,6 +2299,19 @@ def _back_to_top_js() -> str:
       } catch (_) {}
     });
   }
+
+  document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-copy-email') || '';
+      if (!email) return;
+      try {
+        await navigator.clipboard.writeText(email);
+        const orig = btn.textContent;
+        btn.textContent = 'Email copied ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch (_) {}
+    });
+  });
 
   const revealEls = Array.from(document.querySelectorAll('.reveal'));
   if ('IntersectionObserver' in window && revealEls.length) {
