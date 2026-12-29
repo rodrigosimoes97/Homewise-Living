@@ -48,7 +48,7 @@ def load_settings() -> Settings:
         pexels_api_key=_required("PEXELS_API_KEY"),
         base_url=(os.getenv("BASE_URL") or "https://homewise-living.pages.dev").strip().rstrip("/"),
         site_title=os.getenv("SITE_TITLE", "Homewise Living").strip(),
-        contact_email=(os.getenv("CONTACT_EMAIL") or "contact@homewise-living.example").strip(),
+        contact_email=(os.getenv("CONTACT_EMAIL") or "contact.homewiseliving@gmail.com").strip(),
         timezone=os.getenv("TZ", "UTC").strip(),
         pinterest_access_token=os.getenv("PINTEREST_ACCESS_TOKEN", "").strip(),
         pinterest_board_id=os.getenv("PINTEREST_BOARD_ID", "").strip(),
