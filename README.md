@@ -138,7 +138,7 @@ Configure as variáveis localmente (no shell ou `.env`) e nos *Secrets/Variables
 | `PEXELS_API_KEY` | **Sim** | — | Chave da API do Pexels para download das imagens hero e galeria. |
 | `BASE_URL` | Não | `https://homewise-living.pages.dev` | Domínio canônico público do site. |
 | `SITE_TITLE` | Não | `Homewise Living` | Nome exibido no site, feeds RSS e marca dos Pins. |
-| `CONTACT_EMAIL` | Não | `contact@homewise-living.example` | E-mail exibido nas páginas `/contact`, `/about`, `/privacy-policy` e `/terms`. |
+| `CONTACT_EMAIL` | Não | `contact.homewiseliving@gmail.com` | E-mail exibido nas páginas `/contact`, `/about`, `/privacy-policy` e `/terms`. |
 | `POSTS_PER_DAY` | Não | `1` | Meta de artigos publicados por execução diária. |
 | `POSTS_PER_WEEK` | Não | `7` | Limite semanal de dias com geração ativa. |
 | `TZ` | Não | `UTC` | Timezone base das configurações. |

@@ -10,7 +10,7 @@ from html import escape
 from pathlib import Path
 
 PUBLIC_BASE_URL = "https://homewise-living.pages.dev"
-DEFAULT_CONTACT_EMAIL = "contact@homewise-living.example"
+DEFAULT_CONTACT_EMAIL = "contact.homewiseliving@gmail.com"
 POLICY_LAST_UPDATED = "December 29, 2026"
 PINTEREST_PROFILE_URL = "https://www.pinterest.com/homewise_living/"
 
