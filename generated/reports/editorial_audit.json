@@ -2709,6 +2709,367 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-28T17:47:55.945429+00:00",
+      "article_slug": "indoor-pediment-trim-decor-ideas",
+      "article_title": "5 Indoor Pediment Trim Ideas to Elevate Your Home",
+      "primary_keyword": "pediment trim interior decor ideas",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 8
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article needs clearer explanations of why recommendations work, limitations, or practical alternatives.",
+        "Article excerpt cuts off midway through the first idea point."
+      ],
+      "suggested_corrections": [
+        "Explain why each approach works plus limitations and budget/space alternatives.",
+        "Ensure complete practical execution details (dimensions, installation steps) are visible in the full text for maximum usefulness."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-24T14:53:41.668990+00:00",
+      "article_slug": "12-practical-tech-for-home-ideas-that-save-space",
+      "article_title": "12 Practical Tech for Home Ideas That Save Space",
+      "primary_keyword": "tech for home",
+      "search_intent": "informational",
+      "consistency_score": 92,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 23,
+        "topical_relevance": 15,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "4 heading(s) have weak topical connection to the title.",
+        "The article excerpt is truncated before detailing all 12 points fully, though all 12 are outlined in the headings."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Ensure full body copy provides specific dimensions, installation tips, and hardware compatibility details for items 3 through 12 identical to items 1 and 2."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 1,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-23T15:00:06.179147+00:00",
+      "article_slug": "smart-tech-for-home-tips-for-a-calmer-space",
+      "article_title": "Smart Tech for Home Tips for a Calmer Space",
+      "primary_keyword": "tech for home",
+      "search_intent": "informational",
+      "consistency_score": 91,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 17,
+        "content_completeness": 13,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [
+        "The article excerpt cuts off abruptly in the middle of a sentence ('such as 4') without concluding the section."
+      ],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Internal cross-reference link anchor text ('Explore this related home guide...') is generic."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Complete the truncated sentence and provide explicit model/dimension examples for tactile smart tech.",
+        "Ensure all remaining sections promised in the headings are fully detailed with specific instructions."
+      ],
+      "final_decision": "REJECTED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "The article excerpt cuts off abruptly in the middle of a sentence ('such as 4') without concluding the section."
+    },
+    {
+      "timestamp": "2026-12-22T15:05:25.840893+00:00",
+      "article_slug": "unexpected-kitchen-color-trends-2027",
+      "article_title": "The Unexpected Kitchen Color Designers Predict for 2027",
+      "primary_keyword": "kitchen color trends 2027",
+      "search_intent": "informational",
+      "consistency_score": 100,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [],
+      "suggested_corrections": [],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-21T17:05:24.941583+00:00",
+      "article_slug": "modern-organic-pet-safe-plants-ideas",
+      "article_title": "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
+      "primary_keyword": "pet-safe plants",
+      "search_intent": "informational",
+      "consistency_score": 100,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [],
+      "suggested_corrections": [],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-20T13:39:51.835952+00:00",
+      "article_slug": "15-minute-productivity-space-solutions-for-small-workspaces",
+      "article_title": "15-Minute Productivity Space Solutions for Small Workspaces",
+      "primary_keyword": "productivity space",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Introduction gets cut off abruptly at the end ('in fifteen minutes or').",
+        "Article excerpt cuts off in the middle of a section ('When square f')."
+      ],
+      "suggested_corrections": [
+        "Ensure the final text for the introduction and ending sections are fully completed without truncating sentences.",
+        "Explicitly detail multiple distinct 15-minute actionable steps with clear step-by-step implementations in the remaining sections."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 1,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-20T13:34:22.017756+00:00",
+      "article_slug": "modern-productivity-space-solutions-for-small-and-busy-spaces",
+      "article_title": "Modern Productivity Space Solutions for Small and Busy Spaces",
+      "primary_keyword": "productivity space",
+      "search_intent": "informational",
+      "consistency_score": 96,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 22,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Introduction and excerpt are truncated mid-sentence in the provided input.",
+        "Repetitive use of the exact phrase 'productivity space' in multiple headings risks sounding slightly keyword-stuffed."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Vary heading phrasings naturally instead of appending 'productivity space' to nearly every H2 (e.g., change 'Materials, Dimensions, and Tools Needed for Productivity Space' to 'Materials, Dimensions, and Essential Setup Tools').",
+        "Ensure complete sentence closure at the end of the introduction and conclusion sections."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 96/100 (APPROVED) após 2 reescritas"
+    },
+    {
+      "timestamp": "2026-12-19T13:17:19.469758+00:00",
+      "article_slug": "how-to-care-for-container-gardens-over-winter",
+      "article_title": "How to Care for Container Gardens Over Winter: 5 Easy Steps",
+      "primary_keyword": "overwintering container plants",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (1138 words) is slightly below the editorial guideline (1200 words).",
+        "Article excerpt is truncated towards the end of Step 1."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Ensure complete text output for full verification of steps 1 through 5."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-18T13:55:15.228035+00:00",
+      "article_slug": "best-grow-lights-for-indoor-plants",
+      "article_title": "Best Grow Lights for Seedlings and Houseplants",
+      "primary_keyword": "best grow lights for indoor plants",
+      "search_intent": "commercial_investigation",
+      "consistency_score": 91,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 19,
+        "content_completeness": 13,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (950 words) is slightly below the editorial guideline (1200 words).",
+        "Detected 2 generic AI filler phrases.",
+        "Article excerpt cuts off midway through the section on maintaining established houseplants.",
+        "Lacks specific product recommendations or reviews which are typically expected for commercial investigation search intent."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Replace generic phrasing with direct, natural US editorial instructions.",
+        "Ensure concrete product categories or top fixture recommendations are included to fully satisfy commercial investigation intent.",
+        "Add explicit details on light distances (in inches/cm) and specific photoperiod hours for different plant types."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-17T15:41:03.057647+00:00",
+      "article_slug": "modern-organic-container-gardening-ideas",
+      "article_title": "Modern Organic Container Gardening Ideas to Try",
+      "primary_keyword": "container gardening",
+      "search_intent": "informational",
+      "consistency_score": 96,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 16,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 96/100 (APPROVED) após 2 reescritas"
+    },
+    {
+      "timestamp": "2026-12-17T14:54:36.289430+00:00",
+      "article_slug": "10-practical-container-gardening-ideas-that-save-space",
+      "article_title": "10 Practical Container Gardening Ideas That Save Space",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 18,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Article excerpt cuts off midway through point 1."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Ensure the full article text is provided to verify all 10 ideas completely."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Consistency score 98/100 (APPROVED) após 2 reescritas"
+    },
+    {
+      "timestamp": "2026-12-16T17:59:02.839087+00:00",
+      "article_slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+      "article_title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+      "primary_keyword": "stainless steel kitchen trends",
+      "search_intent": "informational",
+      "consistency_score": 95,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 9
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article excerpt cuts off at the end during a cross-reference link.",
+        "Introduction capitalisation is inconsistent in the provided raw intro input, though fixed in the excerpt."
+      ],
+      "suggested_corrections": [
+        "Ensure the final sentence and call-to-action/link are completed cleanly.",
+        "Include specific material grade references (e.g., 304-grade stainless steel) to enhance technical practical usefulness."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-16T02:58:41.070861+00:00",
+      "article_slug": "7-genius-outdoor-entertaining-hacks",
+      "article_title": "7 Genius Outdoor Entertaining Hacks Worth Saving",
+      "primary_keyword": "outdoor entertaining ideas",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 23,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Closing paragraph does not clearly reinforce the original objective from the title.",
+        "Excerpt ends mid-sentence in section 1."
+      ],
+      "suggested_corrections": [
+        "End with a concise summary reinforcing the main objective and next practical steps.",
+        "Ensure the full article text is completed and proper sentence closures are maintained."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
       "timestamp": "2026-12-15T03:35:49.232188+00:00",
       "article_slug": "5-patio-design-ideas-calmer-clutter-free-home",
       "article_title": "5 Patio Design Ideas for a Calmer, Clutter-Free Home",
@@ -2911,5 +3272,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-15T03:35:49.232188+00:00"
+  "last_pipeline_audit_at": "2026-12-28T17:47:55.945429+00:00"
 }

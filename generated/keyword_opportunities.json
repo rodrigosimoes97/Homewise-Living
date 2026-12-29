@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T03:35:06.695085+00:00",
+  "generated_at": "2026-12-28T17:44:14.383643+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,16 +8,16 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 26,
-    "open_opportunities": 20,
-    "already_satisfied_count": 6,
+    "total_opportunities": 32,
+    "open_opportunities": 21,
+    "already_satisfied_count": 11,
     "by_intent": {
-      "guide": 6,
-      "checklist": 4,
+      "guide": 7,
+      "checklist": 3,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 1,
-      "list": 2,
+      "comparison": 2,
+      "list": 7,
       "how_to": 2
     }
   },
@@ -267,12 +267,38 @@
       },
       "existing_published_articles": [
         {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
           "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "tag": "kitchen",
           "detected_intent": "tips",
           "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "unexpected-kitchen-color-trends-2027",
+          "title": "The Unexpected Kitchen Color Designers Predict for 2027",
+          "url": "/unexpected-kitchen-color-trends-2027",
+          "tag": "kitchen",
+          "detected_intent": "list",
+          "same_intent": false,
           "keyword_coverage": 0.5,
           "matched_terms": [
             "kitchen"
@@ -364,6 +390,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "15-smart-towel-storage-ideas-for-small-bathrooms",
           "title": "Stop Overcomplicating 15 Smart Towel Storage Ideas For Small Bathrooms",
           "url": "/15-smart-towel-storage-ideas-for-small-bathrooms",
@@ -383,6 +422,19 @@
           "tag": "kitchen",
           "detected_intent": "tips",
           "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "unexpected-kitchen-color-trends-2027",
+          "title": "The Unexpected Kitchen Color Designers Predict for 2027",
+          "url": "/unexpected-kitchen-color-trends-2027",
+          "tag": "kitchen",
+          "detected_intent": "list",
+          "same_intent": false,
           "keyword_coverage": 0.5,
           "matched_terms": [
             "kitchen"
@@ -458,12 +510,38 @@
       },
       "existing_published_articles": [
         {
+          "slug": "smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "title": "Smart Stainless Steel Kitchen Ideas for Modern Homes",
+          "url": "/smart-stainless-steel-kitchen-ideas-for-modern-homes",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "title": "Instead Of Replacing My Dark Wood Kitchen Cabinets, I Changed Everything Else",
           "url": "/instead-of-replacing-my-dark-wood-kitchen-cabinets-i-changed-everything-else",
           "tag": "kitchen",
           "detected_intent": "tips",
           "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "kitchen"
+          ],
+          "satisfies_intent": false
+        },
+        {
+          "slug": "unexpected-kitchen-color-trends-2027",
+          "title": "The Unexpected Kitchen Color Designers Predict for 2027",
+          "url": "/unexpected-kitchen-color-trends-2027",
+          "tag": "kitchen",
+          "detected_intent": "list",
+          "same_intent": false,
           "keyword_coverage": 0.5,
           "matched_terms": [
             "kitchen"
@@ -843,12 +921,27 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'patio design' — oportunidade inédita de guia pilar (guide)."
+      "existing_published_articles": [
+        {
+          "slug": "5-patio-design-ideas-calmer-clutter-free-home",
+          "title": "5 Patio Design Ideas for a Calmer, Clutter-Free Home",
+          "url": "/5-patio-design-ideas-calmer-clutter-free-home",
+          "tag": "decor",
+          "detected_intent": "mistakes",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "design",
+            "patio"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'patio design'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "patio-design"
     },
     {
@@ -885,6 +978,19 @@
         "is_evergreen": true
       },
       "existing_published_articles": [
+        {
+          "slug": "how-to-care-for-container-gardens-over-winter",
+          "title": "How to Care for Container Gardens Over Winter: 5 Easy Steps",
+          "url": "/how-to-care-for-container-gardens-over-winter",
+          "tag": "garden",
+          "detected_intent": "how_to",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "container"
+          ],
+          "satisfies_intent": false
+        },
         {
           "slug": "space-saving-beginner-gardening-ideas",
           "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
@@ -940,12 +1046,27 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'outdoor entertaining' — oportunidade inédita de guia pilar (guide)."
+      "existing_published_articles": [
+        {
+          "slug": "7-genius-outdoor-entertaining-hacks",
+          "title": "7 Genius Outdoor Entertaining Hacks Worth Saving",
+          "url": "/7-genius-outdoor-entertaining-hacks",
+          "tag": "decor",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "entertaining",
+            "outdoor"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'outdoor entertaining'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "outdoor-entertaining"
     },
     {
@@ -1090,6 +1211,33 @@
       },
       "existing_published_articles": [
         {
+          "slug": "15-minute-productivity-space-solutions-for-small-workspaces",
+          "title": "15-Minute Productivity Space Solutions for Small Workspaces",
+          "url": "/15-minute-productivity-space-solutions-for-small-workspaces",
+          "tag": "home-office",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "productivity",
+            "space"
+          ],
+          "satisfies_intent": true
+        },
+        {
+          "slug": "12-practical-tech-for-home-ideas-that-save-space",
+          "title": "12 Practical Tech for Home Ideas That Save Space",
+          "url": "/12-practical-tech-for-home-ideas-that-save-space",
+          "tag": "home-office",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "space"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "space-saving-beginner-gardening-ideas",
           "title": "5 Space-Saving Beginner Gardening Ideas for Small Spaces",
           "url": "/space-saving-beginner-gardening-ideas",
@@ -1103,12 +1251,11 @@
           "satisfies_intent": false
         }
       ],
-      "intent_already_satisfied": false,
+      "intent_already_satisfied": true,
       "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'.",
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+        "Existem artigos relacionados, mas nenhum com intenção 'how_to' dedicada para 'productivity space'."
       ],
-      "recommended_action": "CREATE",
+      "recommended_action": "SKIP",
       "catalog_slug": "productivity-space"
     },
     {
@@ -1144,12 +1291,26 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'tech for home' — oportunidade inédita de guia pilar (list)."
+      "existing_published_articles": [
+        {
+          "slug": "12-practical-tech-for-home-ideas-that-save-space",
+          "title": "12 Practical Tech for Home Ideas That Save Space",
+          "url": "/12-practical-tech-for-home-ideas-that-save-space",
+          "tag": "home-office",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "tech"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'list' dedicada para 'tech for home'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "tech-for-home"
     },
     {
@@ -1258,6 +1419,19 @@
           "satisfies_intent": true
         },
         {
+          "slug": "modern-organic-pet-safe-plants-ideas",
+          "title": "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
+          "url": "/modern-organic-pet-safe-plants-ideas",
+          "tag": "pets",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "pet"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "how-to-style-pet-friendly-furniture-on-any-budget",
           "title": "How to Style Pet-Friendly Furniture on Any Budget",
           "url": "/how-to-style-pet-friendly-furniture-on-any-budget",
@@ -1272,9 +1446,7 @@
         }
       ],
       "intent_already_satisfied": true,
-      "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet organization'."
-      ],
+      "potential_content_gaps": [],
       "recommended_action": "SKIP",
       "catalog_slug": "pet-organization"
     },
@@ -1311,12 +1483,26 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'pet-safe plants' — oportunidade inédita de guia pilar (tips)."
+      "existing_published_articles": [
+        {
+          "slug": "modern-organic-pet-safe-plants-ideas",
+          "title": "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
+          "url": "/modern-organic-pet-safe-plants-ideas",
+          "tag": "pets",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "pet",
+            "plants",
+            "safe"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [],
+      "recommended_action": "SKIP",
       "catalog_slug": "pet-safe-plants"
     },
     {
@@ -1354,6 +1540,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "modern-organic-pet-safe-plants-ideas",
+          "title": "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
+          "url": "/modern-organic-pet-safe-plants-ideas",
+          "tag": "pets",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "pet"
+          ],
+          "satisfies_intent": true
+        },
+        {
           "slug": "step-by-step-pet-organization-checklist",
           "title": "The Step-by-Step Pet Organization Checklist for Homes",
           "url": "/step-by-step-pet-organization-checklist",
@@ -1381,18 +1580,16 @@
         }
       ],
       "intent_already_satisfied": true,
-      "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'pet home tips'."
-      ],
+      "potential_content_gaps": [],
       "recommended_action": "SKIP",
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "a-once-blank-tribeca-loft-is-now-a-colorful-dinner-party-ready-family-",
-      "topic_name": "A Once-Blank Tribeca Loft Is Now a Colorful, Dinner Party–Ready Family Home",
+      "topic_slug": "3-unexpected-spots-designers-say-you-should-paint-first-in-2027",
+      "topic_name": "3 Unexpected Spots Designers Say You Should Paint First in 2027",
       "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "a once-blank tribeca loft is now a colorful, dinner party–ready family home",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "3 unexpected spots designers say you should paint first in 2027",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1401,17 +1598,17 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "a once-blank tribeca loft is now a colorful, dinner party–ready family home for small spaces",
-        "practical a once-blank tribeca loft is now a colorful, dinner party–ready family home on a budget",
-        "step by step a once-blank tribeca loft is now a colorful, dinner party–ready family home checklist",
-        "modern organic a once-blank tribeca loft is now a colorful, dinner party–ready family home"
+        "3 unexpected spots designers say you should paint first in 2027 for small spaces",
+        "practical 3 unexpected spots designers say you should paint first in 2027 on a budget",
+        "step by step 3 unexpected spots designers say you should paint first in 2027 checklist",
+        "modern organic 3 unexpected spots designers say you should paint first in 2027"
       ],
-      "search_intent": "checklist",
+      "search_intent": "list",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach a once-blank tribeca loft is now a colorful, dinner party–ready family home in a small home?",
-        "How much time or budget does a once-blank tribeca loft is now a colorful, dinner party–ready family home typically take?",
-        "Which materials or storage solutions work best for a once-blank tribeca loft is now a colorful, dinner party–ready family home?"
+        "What is the best way to approach 3 unexpected spots designers say you should paint first in 2027 in a small home?",
+        "How much time or budget does 3 unexpected spots designers say you should paint first in 2027 typically take?",
+        "Which materials or storage solutions work best for 3 unexpected spots designers say you should paint first in 2027?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1423,35 +1620,35 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'a once-blank tribeca loft is now a colorful, dinner party–ready family home' — oportunidade inédita de guia pilar (checklist)."
+        "Nenhum artigo publicado cobre '3 unexpected spots designers say you should paint first in 2027' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "don-t-invite-guests-over-until-you-ve-checked-these-hidden-home-hazard",
-      "topic_name": "Don’t Invite Guests Over Until You’ve Checked These Hidden Home Hazards",
-      "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "don’t invite guests over until you’ve checked these hidden home hazards",
+      "topic_slug": "once-only-outdoors-designers-are-bringing-pediment-trim-inside",
+      "topic_name": "Once Only Outdoors, Designers Are Bringing Pediment Trim Inside",
+      "tag": "garden",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "once only outdoors, designers are bringing pediment trim inside",
       "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
+        "beginner gardening tips",
+        "indoor plants care",
+        "patio decor ideas",
+        "container gardening",
+        "herb garden indoors"
       ],
       "long_tail_opportunities": [
-        "don’t invite guests over until you’ve checked these hidden home hazards for small spaces",
-        "practical don’t invite guests over until you’ve checked these hidden home hazards on a budget",
-        "step by step don’t invite guests over until you’ve checked these hidden home hazards checklist",
-        "modern organic don’t invite guests over until you’ve checked these hidden home hazards"
+        "once only outdoors, designers are bringing pediment trim inside for small spaces",
+        "practical once only outdoors, designers are bringing pediment trim inside on a budget",
+        "step by step once only outdoors, designers are bringing pediment trim inside checklist",
+        "modern organic once only outdoors, designers are bringing pediment trim inside"
       ],
-      "search_intent": "checklist",
+      "search_intent": "guide",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach don’t invite guests over until you’ve checked these hidden home hazards in a small home?",
-        "How much time or budget does don’t invite guests over until you’ve checked these hidden home hazards typically take?",
-        "Which materials or storage solutions work best for don’t invite guests over until you’ve checked these hidden home hazards?"
+        "What is the best way to approach once only outdoors, designers are bringing pediment trim inside in a small home?",
+        "How much time or budget does once only outdoors, designers are bringing pediment trim inside typically take?",
+        "Which materials or storage solutions work best for once only outdoors, designers are bringing pediment trim inside?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1463,7 +1660,248 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'don’t invite guests over until you’ve checked these hidden home hazards' — oportunidade inédita de guia pilar (checklist)."
+        "Nenhum artigo publicado cobre 'once only outdoors, designers are bringing pediment trim inside' — oportunidade inédita de guia pilar (guide)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "frank-lloyd-wright-s-home-life-in-11-vintage-photos",
+      "topic_name": "Frank Lloyd Wright’s Home Life in 11 Vintage Photos",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "frank lloyd wright’s home life in 11 vintage photos",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "frank lloyd wright’s home life in 11 vintage photos for small spaces",
+        "practical frank lloyd wright’s home life in 11 vintage photos on a budget",
+        "step by step frank lloyd wright’s home life in 11 vintage photos checklist",
+        "modern organic frank lloyd wright’s home life in 11 vintage photos"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach frank lloyd wright’s home life in 11 vintage photos in a small home?",
+        "How much time or budget does frank lloyd wright’s home life in 11 vintage photos typically take?",
+        "Which materials or storage solutions work best for frank lloyd wright’s home life in 11 vintage photos?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'frank lloyd wright’s home life in 11 vintage photos' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "9-best-pillows-for-a-cozy-bedscape-tested-by-ad-editors",
+      "topic_name": "9 Best Pillows for a Cozy Bedscape, Tested by AD Editors",
+      "tag": "decor",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "9 best pillows for a cozy bedscape, tested by ad editors",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "9 best pillows for a cozy bedscape, tested by ad editors for small spaces",
+        "practical 9 best pillows for a cozy bedscape, tested by ad editors on a budget",
+        "step by step 9 best pillows for a cozy bedscape, tested by ad editors checklist",
+        "modern organic 9 best pillows for a cozy bedscape, tested by ad editors"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach 9 best pillows for a cozy bedscape, tested by ad editors in a small home?",
+        "How much time or budget does 9 best pillows for a cozy bedscape, tested by ad editors typically take?",
+        "Which materials or storage solutions work best for 9 best pillows for a cozy bedscape, tested by ad editors?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '9 best pillows for a cozy bedscape, tested by ad editors' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "hotel-figueroa-review-2026-a-historic-stay-rich-in-spanish-colonial-de",
+      "topic_name": "Hotel Figueroa Review 2026: A Historic Stay Rich in Spanish Colonial Design",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "hotel figueroa review 2026: a historic stay rich in spanish colonial design",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "best hotel figueroa review 2026: a historic stay rich in spanish colonial design tools and materials",
+        "hotel figueroa review 2026: a historic stay rich in spanish colonial design for small spaces",
+        "practical hotel figueroa review 2026: a historic stay rich in spanish colonial design on a budget",
+        "step by step hotel figueroa review 2026: a historic stay rich in spanish colonial design checklist",
+        "modern organic hotel figueroa review 2026: a historic stay rich in spanish colonial design"
+      ],
+      "search_intent": "comparison",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach hotel figueroa review 2026: a historic stay rich in spanish colonial design in a small home?",
+        "How much time or budget does hotel figueroa review 2026: a historic stay rich in spanish colonial design typically take?",
+        "Which materials or storage solutions work best for hotel figueroa review 2026: a historic stay rich in spanish colonial design?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'hotel figueroa review 2026: a historic stay rich in spanish colonial design' — oportunidade inédita de guia pilar (comparison)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "ad-s-editor-picks-gifts-for-friends-and-family-who-love-design",
+      "topic_name": "AD’s Editor Picks: Gifts for Friends and Family Who Love Design",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "ad’s editor picks: gifts for friends and family who love design",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "ad’s editor picks: gifts for friends and family who love design for small spaces",
+        "practical ad’s editor picks: gifts for friends and family who love design on a budget",
+        "step by step ad’s editor picks: gifts for friends and family who love design checklist",
+        "modern organic ad’s editor picks: gifts for friends and family who love design"
+      ],
+      "search_intent": "checklist",
+      "macro_search_intent": "commercial_investigation",
+      "related_questions": [
+        "What is the best way to approach ad’s editor picks: gifts for friends and family who love design in a small home?",
+        "How much time or budget does ad’s editor picks: gifts for friends and family who love design typically take?",
+        "Which materials or storage solutions work best for ad’s editor picks: gifts for friends and family who love design?"
+      ],
+      "seasonal_relevance": {
+        "type": "seasonal_evergreen",
+        "seasons": [
+          "winter_holiday"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'ad’s editor picks: gifts for friends and family who love design' — oportunidade inédita de guia pilar (checklist)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "6-things-to-bring-into-the-home-before-2027",
+      "topic_name": "6 Things to Bring Into the Home Before 2027",
+      "tag": "home-organization",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "6 things to bring into the home before 2027",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "6 things to bring into the home before 2027 for small spaces",
+        "practical 6 things to bring into the home before 2027 on a budget",
+        "step by step 6 things to bring into the home before 2027 checklist",
+        "modern organic 6 things to bring into the home before 2027"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 6 things to bring into the home before 2027 in a small home?",
+        "How much time or budget does 6 things to bring into the home before 2027 typically take?",
+        "Which materials or storage solutions work best for 6 things to bring into the home before 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '6 things to bring into the home before 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "10-must-do-home-projects-for-january",
+      "topic_name": "10 “Must Do” Home Projects for January",
+      "tag": "home-organization",
+      "source": "rss:www.bobvila.com",
+      "primary_keyword": "10 “must do” home projects for january",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "10 “must do” home projects for january for small spaces",
+        "practical 10 “must do” home projects for january on a budget",
+        "step by step 10 “must do” home projects for january checklist",
+        "modern organic 10 “must do” home projects for january"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach 10 “must do” home projects for january in a small home?",
+        "How much time or budget does 10 “must do” home projects for january typically take?",
+        "Which materials or storage solutions work best for 10 “must do” home projects for january?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre '10 “must do” home projects for january' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     }
