@@ -36,7 +36,7 @@ from .title_content_audit import (
     validate_factual_and_safety,
 )
 from .topics import pick_topic, Topic, PRIORITY_TAGS
-from .duplicate_checker import DuplicateChecker
+from .duplicate_checker import DuplicateChecker, normalize_slug
 from .trend_research import (
     build_keyword_opportunities_database,
     classify_search_intent,
@@ -97,6 +97,8 @@ def generate_and_validate_article_slot(
     checker: Any,
     audit_report_path: Path | None = None,
     use_semantic_audit: bool = True,
+    existing_posts: list[dict[str, Any]] | None = None,
+    defer_index: bool = False,
 ) -> tuple[dict[str, Any] | None, dict[str, Any] | None, str]:
     """
     Executa geração guiada pelo Editorial Brief, auditoria título-conteúdo,
@@ -130,11 +132,29 @@ def generate_and_validate_article_slot(
         )
         last_audit = audit
 
-        dup_status, dup_score = checker.check_similarity(
-            candidate["title"], candidate["meta_description"], candidate["html"]
-        )
+        if isinstance(checker, DuplicateChecker):
+            dup_detail = checker.check_candidate(
+                title=candidate["title"],
+                meta_description=candidate["meta_description"],
+                html_content=candidate["html"],
+                slug=str(candidate.get("slug") or ""),
+                existing_posts=existing_posts,
+            )
+            dup_status = str(dup_detail["status"])
+            dup_score = float(dup_detail["score"])
+            dup_reason = str(dup_detail.get("reason") or "")
+        else:
+            dup_status, dup_score = checker.check_similarity(
+                candidate["title"], candidate["meta_description"], candidate["html"]
+            )
+            dup_reason = ""
+
         if dup_status == "BLOCK":
-            reason = f"Artigo descartado por similaridade excessiva com post anterior (sobreposição: {dup_score:.1f}%)"
+            score_pct = dup_score * 100 if dup_score <= 1.0 else dup_score
+            reason = (
+                f"Artigo descartado por duplicidade/similaridade excessiva "
+                f"({dup_reason or f'sobreposição: {score_pct:.1f}%'})"
+            )
             if audit_report_path is not None:
                 record_pipeline_audit_decision(
                     report_path=audit_report_path,
@@ -158,9 +178,10 @@ def generate_and_validate_article_slot(
         )
 
         if not needs_rewrite:
-            checker.add_to_index(
-                candidate["title"], candidate["slug"], candidate["meta_description"], candidate["html"]
-            )
+            if not defer_index:
+                checker.add_to_index(
+                    candidate["title"], candidate["slug"], candidate["meta_description"], candidate["html"]
+                )
             if audit_report_path is not None:
                 record_pipeline_audit_decision(
                     report_path=audit_report_path,
@@ -182,9 +203,12 @@ def generate_and_validate_article_slot(
                 reasons.extend(factual["critical_issues"])
             reasons.extend(audit.get("critical_failures") or [])
             if not reasons:
-                reasons.append(
-                    f"Consistency score {audit['consistency_score']}/100 ({audit['decision']}) após {rewrite_attempts} reescritas"
-                )
+                if dup_status == "REWRITE":
+                    reasons.append(dup_reason or f"Sobreposição moderada persistente ({dup_score * 100:.1f}%)")
+                else:
+                    reasons.append(
+                        f"Consistency score {audit['consistency_score']}/100 ({audit['decision']}) após {rewrite_attempts} reescritas"
+                    )
             rejection_reason = "; ".join(dict.fromkeys(reasons))
             if audit_report_path is not None:
                 record_pipeline_audit_decision(
@@ -229,6 +253,7 @@ def _local_fallback_topic(
     tag_counts: dict,
     daily_topics: set[str],
     topic_rotation: dict,
+    excluded_tags: set[str] | None = None,
 ) -> Topic:
     """Seleciona tópico localmente com base na rotação de tags e histórico."""
     return pick_topic(
@@ -237,6 +262,7 @@ def _local_fallback_topic(
         tag_counts=tag_counts,
         excluded_slugs=daily_topics,
         topic_rotation=topic_rotation,
+        excluded_tags=excluded_tags,
     )
 
 
@@ -425,6 +451,14 @@ def main() -> None:
     existing_posts = []
     if posts_json_path.exists():
         existing_posts = json.loads(posts_json_path.read_text(encoding="utf-8"))
+    checker.sync_with_posts(existing_posts)
+    exhausted_tags: set[str] = set()
+    existing_slugs_set = {
+        normalize_slug(str(p.get("slug") or p.get("url") or ""))
+        for p in existing_posts
+        if isinstance(p, dict)
+    }
+    existing_slugs_set.discard("")
 
     # Meta diária configurável (garante pelo menos 1 post por dia com resiliência de até 6 tentativas)
     target_posts = max(1, settings.posts_per_day)
@@ -476,16 +510,39 @@ def main() -> None:
 
         if not topic:
             excluded_for_pick = set(daily_topics)
+            tag_attempts: dict[str, int] = {}
             for _ in range(len(PRIORITY_TAGS) * 4):
-                candidate_fb = _local_fallback_topic(recent_topics, recent_tags, tag_counts, excluded_for_pick, topic_rotation)
+                if len(exhausted_tags) >= len(PRIORITY_TAGS):
+                    break
+                candidate_fb = _local_fallback_topic(
+                    recent_topics,
+                    recent_tags,
+                    tag_counts,
+                    excluded_for_pick,
+                    topic_rotation,
+                    excluded_tags=exhausted_tags,
+                )
                 fb_intent = classify_search_intent(candidate_fb.name, candidate_fb.tag)
-                covered, _ = is_intent_satisfied_by_existing(candidate_fb.name, fb_intent, existing_posts, tag=candidate_fb.tag)
-                if not covered:
+                covered, _ = is_intent_satisfied_by_existing(
+                    candidate_fb.name, fb_intent, existing_posts, tag=candidate_fb.tag
+                )
+                if not covered and candidate_fb.slug not in excluded_for_pick:
                     topic = candidate_fb
                     break
                 excluded_for_pick.add(candidate_fb.slug)
+                tag_attempts[candidate_fb.tag] = tag_attempts.get(candidate_fb.tag, 0) + 1
+                if tag_attempts[candidate_fb.tag] >= 4:
+                    exhausted_tags.add(candidate_fb.tag)
+                    LOG.info(
+                        "[%s] Todos os tópicos fixos de '%s' já estão cobertos; avançando para próxima categoria.",
+                        slot_label,
+                        candidate_fb.tag,
+                    )
             if not topic:
-                topic = _local_fallback_topic(recent_topics, recent_tags, tag_counts, daily_topics, topic_rotation)
+                reason = "Todos os tópicos disponíveis e tendências abertas já estão cobertos por artigos publicados."
+                LOG.warning("[%s] %s", slot_label, reason)
+                failed_slots.append({"attempt": str(attempt), "topic": "N/A", "reason": reason})
+                break
             LOG.info("[%s] Tópico selecionado para equilíbrio de board: %s (tag: %s)", slot_label, topic.name, topic.tag)
 
         offer = _pick_offer(settings.repo_root, topic.tag) if mode == "offer" else None
@@ -558,14 +615,17 @@ def main() -> None:
                     checker=checker,
                     audit_report_path=audit_report_path,
                     use_semantic_audit=True,
+                    existing_posts=existing_posts,
+                    defer_index=True,
                 )
                 if not post:
-                    if "similaridade excessiva" in rejection_reason.lower():
+                    if "duplicidade" in rejection_reason.lower() or "similaridade excessiva" in rejection_reason.lower():
                         _log_to_file(
                             settings.repo_root,
                             "duplicate_blocked.log",
                             f"BLOCKED: {editorial_brief.get('title', topic.name)} ({rejection_reason})",
                         )
+                        daily_topics.add(topic.slug)
                     LOG.warning("[%s] Artigo rejeitado na auditoria editorial: %s", slot_label, rejection_reason)
                     failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": rejection_reason})
 
@@ -604,8 +664,14 @@ def main() -> None:
                 links_html += "</ul>"
                 post["html"] += links_html
 
-            if post["slug"] in set(recent_slugs[-40:]) or post["slug"] in daily_slugs:
-                post["slug"] = f"{post['slug']}-{today.strftime('%m%d')}-{published_count + 1}"
+            cand_norm_slug = normalize_slug(str(post.get("slug") or ""))
+            if not cand_norm_slug or cand_norm_slug in existing_slugs_set or cand_norm_slug in daily_slugs:
+                dup_msg = f"Slug duplicado bloqueado antes da publicação: '{post.get('slug')}'"
+                _log_to_file(settings.repo_root, "duplicate_blocked.log", f"BLOCKED: {dup_msg}")
+                LOG.warning("[%s] %s", slot_label, dup_msg)
+                daily_topics.add(topic.slug)
+                failed_slots.append({"attempt": str(attempt), "topic": topic.name, "reason": dup_msg})
+                continue
 
             # ── Camada de Pinterest SEO: 3 Pins Estratégicos por Post ──────────
             # 1. Educacional (pin_educational)
@@ -702,6 +768,15 @@ def main() -> None:
                 run_date=today,
                 contact_email=settings.contact_email,
             )
+            checker.add_to_index(
+                post["title"],
+                post["slug"],
+                post["meta_description"],
+                post["html"],
+                keywords=[str(editorial_brief.get("primary_keyword") or "")],
+            )
+            existing_posts.insert(0, record)
+            existing_slugs_set.add(normalize_slug(str(post["slug"])))
 
             # URL canônica definitiva sem .html
             post_slug = str(record.get("slug") or record["url"]).replace(".html", "").strip().lstrip("/")

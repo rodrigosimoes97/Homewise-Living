@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .config import load_settings
+from .duplicate_checker import remove_slug_from_index_file
 from .site import write_site_state
 
 
@@ -35,6 +36,7 @@ def delete_post(slug: str, delete_hero: bool = False) -> None:
             hero_path.unlink()
 
     write_site_state(docs_dir, settings.base_url, settings.site_title, kept, contact_email=settings.contact_email)
+    remove_slug_from_index_file(settings.repo_root / "generated" / "content_index.json", slug)
 
 
 def main() -> None:

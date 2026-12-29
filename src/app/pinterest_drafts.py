@@ -3,8 +3,9 @@ from __future__ import annotations
 import csv
 import json
 import logging
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 LOG = logging.getLogger(__name__)
 
@@ -27,6 +28,36 @@ PINTEREST_BEST_HOURS_US = [
     "T18:00:00",
     "T20:30:00",
 ]
+
+# Espaçamento por tipo de Pin (evita publicar 3 Pins para a mesma URL no mesmo dia no RSS):
+# - pin_seo_search: Dia 0, 01:00 ET (06:00 UTC -> já disponível quando o cron roda às 07:10 UTC, pubDate imutável)
+# - pin_educational: Dia +3, 10:00 ET
+# - pin_problem_solution: Dia +7, 15:30 ET
+PIN_RSS_STAGGER_SCHEDULE: dict[str, tuple[int, str]] = {
+    "pin_seo_search": (0, "T01:00:00"),
+    "pin_educational": (3, "T10:00:00"),
+    "pin_problem_solution": (7, "T15:30:00"),
+}
+
+
+def _resolve_publish_date(run_date: date, link: str, slot_index: int | None, existing_count: int) -> str:
+    """Calcula Publish date espaçada por criativo (Dia 0 / +3 / +7) para evitar bloqueio por duplicidade."""
+    utm_content = ""
+    try:
+        qs = parse_qs(urlparse(link).query)
+        utm_content = (qs.get("utm_content") or [""])[0].strip().lower()
+    except Exception:
+        utm_content = ""
+
+    if utm_content in PIN_RSS_STAGGER_SCHEDULE:
+        offset_days, publish_time = PIN_RSS_STAGGER_SCHEDULE[utm_content]
+        return f"{(run_date + timedelta(days=offset_days)).isoformat()}{publish_time}"
+
+    if slot_index is not None:
+        idx = min(max(0, slot_index), len(PINTEREST_BEST_HOURS_US) - 1)
+    else:
+        idx = min(existing_count, len(PINTEREST_BEST_HOURS_US) - 1)
+    return f"{run_date.isoformat()}{PINTEREST_BEST_HOURS_US[idx]}"
 
 
 def write_draft_pack(
@@ -90,14 +121,13 @@ def write_draft_pack(
         except json.JSONDecodeError:
             payload = []
 
-    # Determina o horário do post baseado no slot (0 a 4)
-    if slot_index is not None:
-        idx = min(max(0, slot_index), len(PINTEREST_BEST_HOURS_US) - 1)
-    else:
-        idx = min(len(payload), len(PINTEREST_BEST_HOURS_US) - 1)
-
-    publish_time = PINTEREST_BEST_HOURS_US[idx]
-    publish_date = f"{run_date.isoformat()}{publish_time}"
+    # Determina data/horário espaçados por tipo de Pin (Dia 0 / +3 / +7)
+    publish_date = _resolve_publish_date(
+        run_date=run_date,
+        link=link,
+        slot_index=slot_index,
+        existing_count=len(payload),
+    )
 
     item = {
         "Title": pin_title,

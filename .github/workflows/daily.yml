@@ -55,6 +55,9 @@ jobs:
       - name: Validate internal links
         run: python -m src.app.validate_links
 
+      - name: Validate RSS feeds
+        run: python -m src.app.rss_feed --validate
+
       - name: Commit generated output
         run: |
           git config user.name "github-actions[bot]"

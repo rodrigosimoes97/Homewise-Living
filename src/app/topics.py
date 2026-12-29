@@ -53,11 +53,13 @@ def pick_topic(
     tag_counts: dict[str, int] | None = None,
     excluded_slugs: set[str] | None = None,
     topic_rotation: dict[str, int] | None = None,
+    excluded_tags: set[str] | None = None,
 ) -> Topic:
     recent_tags = recent_tags or []
     tag_counts = tag_counts or {}
     excluded_slugs = excluded_slugs or set()
     topic_rotation = topic_rotation or {}
+    excluded_tags = excluded_tags or set()
 
     by_tag: dict[str, list[Topic]] = {}
     for topic in TOPICS:
@@ -66,6 +68,11 @@ def pick_topic(
     eligible_tags = [tag for tag in PRIORITY_TAGS if tag in by_tag]
     remaining = sorted(tag for tag in by_tag if tag not in PRIORITY_TAGS)
     ordered_tags = eligible_tags + remaining
+
+    if excluded_tags:
+        non_exhausted = [tag for tag in ordered_tags if tag not in excluded_tags]
+        if non_exhausted:
+            ordered_tags = non_exhausted
 
     if len(recent_tags) >= 2 and recent_tags[-1] == recent_tags[-2]:
         ordered_tags = [tag for tag in ordered_tags if tag != recent_tags[-1]] or ordered_tags
