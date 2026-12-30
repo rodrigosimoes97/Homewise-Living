@@ -1,5 +1,5 @@
 {
-  "runs": 48,
+  "runs": 49,
   "offer_runs": 0,
   "recent_topics": [
     "this-is-the-one-question-designers-ask-before-buyi",
@@ -41,7 +41,8 @@
     "pet-safe-plants",
     "60-designers-say-this-unexpected-color-will-sweep-",
     "tech-for-home",
-    "once-only-outdoors-designers-are-bringing-pediment"
+    "once-only-outdoors-designers-are-bringing-pediment",
+    "meal-prep-tools"
   ],
   "recent_slugs": [
     "one-question-designers-ask-before-buying-new-furniture",
@@ -83,9 +84,10 @@
     "modern-organic-pet-safe-plants-ideas",
     "unexpected-kitchen-color-trends-2027",
     "12-practical-tech-for-home-ideas-that-save-space",
-    "indoor-pediment-trim-decor-ideas"
+    "indoor-pediment-trim-decor-ideas",
+    "7-practical-meal-prep-tools-ideas-that-save-space"
   ],
-  "last_run": "2026-12-29",
+  "last_run": "2026-12-30",
   "recent_tags": [
     "home-organization",
     "decor",
@@ -126,7 +128,8 @@
     "pets",
     "kitchen",
     "home-office",
-    "decor"
+    "decor",
+    "kitchen"
   ],
   "recent_titles": [
     "This Is The One Question Designers Ask Before Buying New Furniture",
@@ -168,12 +171,13 @@
     "Modern Organic Pet-Safe Plants Ideas You Can Try This Weekend",
     "The Unexpected Kitchen Color Designers Predict for 2027",
     "12 Practical Tech for Home Ideas That Save Space",
-    "5 Indoor Pediment Trim Ideas to Elevate Your Home"
+    "5 Indoor Pediment Trim Ideas to Elevate Your Home",
+    "7 Practical Meal Prep Tools Ideas That Save Space"
   ],
   "tag_counts": {
     "home-organization": 7,
     "decor": 17,
-    "kitchen": 5,
+    "kitchen": 6,
     "garden": 4,
     "home-office": 4,
     "pets": 3
@@ -181,7 +185,7 @@
   "topic_rotation": {
     "home-organization": 16,
     "decor": 7,
-    "kitchen": 3,
+    "kitchen": 4,
     "garden": 7,
     "home-office": 4,
     "pets": 3

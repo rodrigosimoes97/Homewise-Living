@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:44:14.383643+00:00",
+  "generated_at": "2026-12-30T15:04:49.755528+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -12,12 +12,12 @@
     "open_opportunities": 21,
     "already_satisfied_count": 11,
     "by_intent": {
-      "guide": 7,
-      "checklist": 3,
+      "guide": 6,
+      "checklist": 2,
       "mistakes": 1,
       "tips": 10,
-      "comparison": 2,
-      "list": 7,
+      "comparison": 1,
+      "list": 10,
       "how_to": 2
     }
   },
@@ -798,6 +798,19 @@
       },
       "existing_published_articles": [
         {
+          "slug": "indoor-pediment-trim-decor-ideas",
+          "title": "5 Indoor Pediment Trim Ideas to Elevate Your Home",
+          "url": "/indoor-pediment-trim-decor-ideas",
+          "tag": "decor",
+          "detected_intent": "tips",
+          "same_intent": true,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "decor"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
           "title": "A Renter Mixed Cottagecore, Antiques, And Dopamine Decor In A 1929 Apartment",
           "url": "/a-renter-mixed-cottagecore-antiques-and-dopamine-decor-in-a-1929-apartment",
@@ -826,7 +839,6 @@
       ],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Existem artigos relacionados, mas nenhum com intenção 'tips' dedicada para 'wall decor ideas'.",
         "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
       ],
       "recommended_action": "CREATE",
@@ -1585,11 +1597,121 @@
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "3-unexpected-spots-designers-say-you-should-paint-first-in-2027",
-      "topic_name": "3 Unexpected Spots Designers Say You Should Paint First in 2027",
-      "tag": "home-organization",
+      "topic_slug": "this-ralph-lauren-inspired-library-office-was-once-just-a-living-room",
+      "topic_name": "This “Ralph Lauren-Inspired Library Office” Was Once Just a Living Room",
+      "tag": "decor",
       "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "3 unexpected spots designers say you should paint first in 2027",
+      "primary_keyword": "this “ralph lauren-inspired library office” was once just a living room",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "this “ralph lauren-inspired library office” was once just a living room for small spaces",
+        "practical this “ralph lauren-inspired library office” was once just a living room on a budget",
+        "step by step this “ralph lauren-inspired library office” was once just a living room checklist",
+        "modern organic this “ralph lauren-inspired library office” was once just a living room"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach this “ralph lauren-inspired library office” was once just a living room in a small home?",
+        "How much time or budget does this “ralph lauren-inspired library office” was once just a living room typically take?",
+        "Which materials or storage solutions work best for this “ralph lauren-inspired library office” was once just a living room?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "5-items-designers-say-add-instant-polish-living-room",
+          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+          "url": "/5-items-designers-say-add-instant-polish-living-room",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": true,
+          "keyword_coverage": 0.2,
+          "matched_terms": [
+            "living",
+            "room"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "a-dark-cramped-living-room-became-a-sun-drenched-entertaining-space",
+      "topic_name": "A Dark, Cramped Living Room Became a Sun-Drenched Entertaining Space",
+      "tag": "decor",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "a dark, cramped living room became a sun-drenched entertaining space",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "a dark, cramped living room became a sun-drenched entertaining space for small spaces",
+        "practical a dark, cramped living room became a sun-drenched entertaining space on a budget",
+        "step by step a dark, cramped living room became a sun-drenched entertaining space checklist",
+        "modern organic a dark, cramped living room became a sun-drenched entertaining space"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach a dark, cramped living room became a sun-drenched entertaining space in a small home?",
+        "How much time or budget does a dark, cramped living room became a sun-drenched entertaining space typically take?",
+        "Which materials or storage solutions work best for a dark, cramped living room became a sun-drenched entertaining space?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "5-items-designers-say-add-instant-polish-living-room",
+          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+          "url": "/5-items-designers-say-add-instant-polish-living-room",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": true,
+          "keyword_coverage": 0.22,
+          "matched_terms": [
+            "living",
+            "room"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "11-best-ottomans-that-offer-style-and-stealthy-storage",
+      "topic_name": "11 Best Ottomans That Offer Style and Stealthy Storage",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "11 best ottomans that offer style and stealthy storage",
       "secondary_keywords": [
         "home organization ideas",
         "decluttering tips",
@@ -1598,17 +1720,17 @@
         "storage solutions for small spaces"
       ],
       "long_tail_opportunities": [
-        "3 unexpected spots designers say you should paint first in 2027 for small spaces",
-        "practical 3 unexpected spots designers say you should paint first in 2027 on a budget",
-        "step by step 3 unexpected spots designers say you should paint first in 2027 checklist",
-        "modern organic 3 unexpected spots designers say you should paint first in 2027"
+        "11 best ottomans that offer style and stealthy storage for small spaces",
+        "practical 11 best ottomans that offer style and stealthy storage on a budget",
+        "step by step 11 best ottomans that offer style and stealthy storage checklist",
+        "modern organic 11 best ottomans that offer style and stealthy storage"
       ],
       "search_intent": "list",
-      "macro_search_intent": "informational",
+      "macro_search_intent": "commercial_investigation",
       "related_questions": [
-        "What is the best way to approach 3 unexpected spots designers say you should paint first in 2027 in a small home?",
-        "How much time or budget does 3 unexpected spots designers say you should paint first in 2027 typically take?",
-        "Which materials or storage solutions work best for 3 unexpected spots designers say you should paint first in 2027?"
+        "What is the best way to approach 11 best ottomans that offer style and stealthy storage in a small home?",
+        "How much time or budget does 11 best ottomans that offer style and stealthy storage typically take?",
+        "Which materials or storage solutions work best for 11 best ottomans that offer style and stealthy storage?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1620,35 +1742,35 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '3 unexpected spots designers say you should paint first in 2027' — oportunidade inédita de guia pilar (list)."
+        "Nenhum artigo publicado cobre '11 best ottomans that offer style and stealthy storage' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "once-only-outdoors-designers-are-bringing-pediment-trim-inside",
-      "topic_name": "Once Only Outdoors, Designers Are Bringing Pediment Trim Inside",
-      "tag": "garden",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "once only outdoors, designers are bringing pediment trim inside",
+      "topic_slug": "8-caf-curtains-for-more-charming-bathrooms",
+      "topic_name": "8 Café Curtains for More Charming Bathrooms",
+      "tag": "decor",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "8 café curtains for more charming bathrooms",
       "secondary_keywords": [
-        "beginner gardening tips",
-        "indoor plants care",
-        "patio decor ideas",
-        "container gardening",
-        "herb garden indoors"
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
       ],
       "long_tail_opportunities": [
-        "once only outdoors, designers are bringing pediment trim inside for small spaces",
-        "practical once only outdoors, designers are bringing pediment trim inside on a budget",
-        "step by step once only outdoors, designers are bringing pediment trim inside checklist",
-        "modern organic once only outdoors, designers are bringing pediment trim inside"
+        "8 café curtains for more charming bathrooms for small spaces",
+        "practical 8 café curtains for more charming bathrooms on a budget",
+        "step by step 8 café curtains for more charming bathrooms checklist",
+        "modern organic 8 café curtains for more charming bathrooms"
       ],
-      "search_intent": "guide",
+      "search_intent": "list",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach once only outdoors, designers are bringing pediment trim inside in a small home?",
-        "How much time or budget does once only outdoors, designers are bringing pediment trim inside typically take?",
-        "Which materials or storage solutions work best for once only outdoors, designers are bringing pediment trim inside?"
+        "What is the best way to approach 8 café curtains for more charming bathrooms in a small home?",
+        "How much time or budget does 8 café curtains for more charming bathrooms typically take?",
+        "Which materials or storage solutions work best for 8 café curtains for more charming bathrooms?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1660,7 +1782,7 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'once only outdoors, designers are bringing pediment trim inside' — oportunidade inédita de guia pilar (guide)."
+        "Nenhum artigo publicado cobre '8 café curtains for more charming bathrooms' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     },
@@ -1741,87 +1863,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre '9 best pillows for a cozy bedscape, tested by ad editors' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "hotel-figueroa-review-2026-a-historic-stay-rich-in-spanish-colonial-de",
-      "topic_name": "Hotel Figueroa Review 2026: A Historic Stay Rich in Spanish Colonial Design",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "hotel figueroa review 2026: a historic stay rich in spanish colonial design",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "best hotel figueroa review 2026: a historic stay rich in spanish colonial design tools and materials",
-        "hotel figueroa review 2026: a historic stay rich in spanish colonial design for small spaces",
-        "practical hotel figueroa review 2026: a historic stay rich in spanish colonial design on a budget",
-        "step by step hotel figueroa review 2026: a historic stay rich in spanish colonial design checklist",
-        "modern organic hotel figueroa review 2026: a historic stay rich in spanish colonial design"
-      ],
-      "search_intent": "comparison",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach hotel figueroa review 2026: a historic stay rich in spanish colonial design in a small home?",
-        "How much time or budget does hotel figueroa review 2026: a historic stay rich in spanish colonial design typically take?",
-        "Which materials or storage solutions work best for hotel figueroa review 2026: a historic stay rich in spanish colonial design?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'hotel figueroa review 2026: a historic stay rich in spanish colonial design' — oportunidade inédita de guia pilar (comparison)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "ad-s-editor-picks-gifts-for-friends-and-family-who-love-design",
-      "topic_name": "AD’s Editor Picks: Gifts for Friends and Family Who Love Design",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "ad’s editor picks: gifts for friends and family who love design",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "ad’s editor picks: gifts for friends and family who love design for small spaces",
-        "practical ad’s editor picks: gifts for friends and family who love design on a budget",
-        "step by step ad’s editor picks: gifts for friends and family who love design checklist",
-        "modern organic ad’s editor picks: gifts for friends and family who love design"
-      ],
-      "search_intent": "checklist",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach ad’s editor picks: gifts for friends and family who love design in a small home?",
-        "How much time or budget does ad’s editor picks: gifts for friends and family who love design typically take?",
-        "Which materials or storage solutions work best for ad’s editor picks: gifts for friends and family who love design?"
-      ],
-      "seasonal_relevance": {
-        "type": "seasonal_evergreen",
-        "seasons": [
-          "winter_holiday"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'ad’s editor picks: gifts for friends and family who love design' — oportunidade inédita de guia pilar (checklist)."
       ],
       "recommended_action": "CREATE"
     },

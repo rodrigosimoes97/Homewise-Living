@@ -2709,6 +2709,60 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-30T15:29:45.343741+00:00",
+      "article_slug": "7-practical-meal-prep-tools-ideas-that-save-space",
+      "article_title": "7 Practical Meal Prep Tools Ideas That Save Space",
+      "primary_keyword": "meal prep tools",
+      "search_intent": "commercial_investigation",
+      "consistency_score": 93,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 30,
+        "search_intent_alignment": 25,
+        "topical_relevance": 16,
+        "content_completeness": 15,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "1 heading(s) have weak topical connection to the title.",
+        "Detected 2 generic AI filler phrases."
+      ],
+      "suggested_corrections": [
+        "Make section headings more descriptive and directly tied to the main topic.",
+        "Replace generic phrasing with direct, natural US editorial instructions."
+      ],
+      "final_decision": "APPROVED",
+      "published": true,
+      "rewrite_attempts": 0,
+      "rejection_reason": ""
+    },
+    {
+      "timestamp": "2026-12-30T15:12:04.677752+00:00",
+      "article_slug": "10-smart-container-gardening-hacks-for-small-spaces",
+      "article_title": "10 Smart Container Gardening Hacks for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The provided article excerpt cuts off during Hack #2, making full validation of all 10 detailed hacks impossible from the provided text alone."
+      ],
+      "suggested_corrections": [
+        "Ensure the full article text is provided to confirm all 10 hacks are fully fleshed out with complete step-by-step instructions."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Artigo descartado por duplicidade/similaridade excessiva (Conteúdo muito semelhante a 'space-saving-beginner-gardening-ideas' (similaridade semântica: 82.7%))"
+    },
+    {
       "timestamp": "2026-12-28T17:47:55.945429+00:00",
       "article_slug": "indoor-pediment-trim-decor-ideas",
       "article_title": "5 Indoor Pediment Trim Ideas to Elevate Your Home",
@@ -3272,5 +3326,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-28T17:47:55.945429+00:00"
+  "last_pipeline_audit_at": "2026-12-30T15:29:45.343741+00:00"
 }
