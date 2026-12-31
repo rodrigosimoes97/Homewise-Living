@@ -2709,6 +2709,169 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2026-12-31T16:19:58.841787+00:00",
+      "article_slug": "7-space-saving-container-gardening-ideas-for-small-spaces",
+      "article_title": "7 Space-Saving Container Gardening Ideas for Small Spaces",
+      "primary_keyword": "container gardening",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article text appears truncated at the end of the provided excerpt, cutting off idea #1 and subsequent sections."
+      ],
+      "suggested_corrections": [
+        "Ensure the full text for all 7 numbered ideas and the maintenance section is completely rendered without cutting off mid-sentence.",
+        "Verify that each of the 7 sections consistently includes specific container dimensions, weight/load considerations (especially important for balconies/railings), and watering limitations."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 0,
+      "rejection_reason": "Artigo descartado por duplicidade/similaridade excessiva (Título muito parecido com 'space-saving-beginner-gardening-ideas' (jaccard=0.71, seq=0.92))"
+    },
+    {
+      "timestamp": "2026-12-31T16:16:29.869992+00:00",
+      "article_slug": "modern-organic-container-gardening-ideas-for-small-spaces",
+      "article_title": "Modern Organic Container Gardening Ideas for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 99,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Introduction is cut off mid-sentence in the provided text input.",
+        "Article excerpt cuts off at the end of the vessel selection section."
+      ],
+      "suggested_corrections": [
+        "Ensure the introduction sentence completes cleanly without truncation.",
+        "Include specific budget/renter safety callouts regarding non-permanent mountings for fire escapes or windowsills."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 81.7%)"
+    },
+    {
+      "timestamp": "2026-12-31T16:09:37.054738+00:00",
+      "article_slug": "functional-container-gardening-layout-that-stays-tidy",
+      "article_title": "A Functional Container Gardening Layout That Stays Tidy",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The excerpt cuts off abruptly mid-sentence under the planning layout section, indicating incomplete body text in the input provided."
+      ],
+      "suggested_corrections": [
+        "Ensure the final article text is completed fully without trailing sentence fragments.",
+        "Verify that specific container dimensions and drainage basin recommendations are integrated into the subsequent container selection section."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 73.4%)"
+    },
+    {
+      "timestamp": "2026-12-31T16:02:17.948227+00:00",
+      "article_slug": "container-gardening-for-small-spaces",
+      "article_title": "Container Gardening for Small Spaces: A Practical Step-by-Step Guide",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Introduction and excerpt end abruptly mid-sentence due to truncation.",
+        "Mention of fire escapes as growing locations poses potential local safety code or fire egress violations depending on jurisdiction."
+      ],
+      "suggested_corrections": [
+        "Ensure full text generation is completed without mid-word truncation.",
+        "Remove reference to fire escapes to ensure full compliance with municipal building codes and fire safety egress regulations.",
+        "Ensure all 6 steps outlined in the headings maintain concrete numbers, pot volumes (in gallons/liters), and specific soil ratios."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 77.0%)"
+    },
+    {
+      "timestamp": "2026-12-31T15:43:29.969364+00:00",
+      "article_slug": "container-gardening-guide-for-small-spaces",
+      "article_title": "The Step-by-Step Container Gardening Guide for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article excerpt cuts off at Step 1, preventing a full audit of the complete step-by-step execution."
+      ],
+      "suggested_corrections": [
+        "Ensure all steps listed in the outline (Steps 1 through 5) are fully detailed with actionable instructions and dimensions in the full text."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 74.1%)"
+    },
+    {
+      "timestamp": "2026-12-31T15:25:04.388155+00:00",
+      "article_slug": "container-gardening-hacks-for-small-spaces",
+      "article_title": "9 Genius Container Gardening Hacks for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article text is truncated mid-sentence under Hack 2."
+      ],
+      "suggested_corrections": [
+        "Ensure the full article body is provided through Hack 9 and the conclusion without truncation."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 78.7%)"
+    },
+    {
       "timestamp": "2026-12-30T15:29:45.343741+00:00",
       "article_slug": "7-practical-meal-prep-tools-ideas-that-save-space",
       "article_title": "7 Practical Meal Prep Tools Ideas That Save Space",
@@ -3326,5 +3489,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2026-12-30T15:29:45.343741+00:00"
+  "last_pipeline_audit_at": "2026-12-31T16:19:58.841787+00:00"
 }

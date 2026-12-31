@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T15:04:49.755528+00:00",
+  "generated_at": "2026-12-31T15:17:07.064487+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,17 +8,17 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 32,
-    "open_opportunities": 21,
-    "already_satisfied_count": 11,
+    "total_opportunities": 31,
+    "open_opportunities": 19,
+    "already_satisfied_count": 12,
     "by_intent": {
       "guide": 6,
       "checklist": 2,
       "mistakes": 1,
-      "tips": 10,
+      "tips": 11,
       "comparison": 1,
-      "list": 10,
-      "how_to": 2
+      "list": 7,
+      "how_to": 3
     }
   },
   "opportunities": [
@@ -347,12 +347,28 @@
         ],
         "is_evergreen": true
       },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'meal prep tools' — oportunidade inédita de guia pilar (comparison)."
+      "existing_published_articles": [
+        {
+          "slug": "7-practical-meal-prep-tools-ideas-that-save-space",
+          "title": "7 Practical Meal Prep Tools Ideas That Save Space",
+          "url": "/7-practical-meal-prep-tools-ideas-that-save-space",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 1.0,
+          "matched_terms": [
+            "meal",
+            "prep",
+            "tools"
+          ],
+          "satisfies_intent": true
+        }
       ],
-      "recommended_action": "CREATE",
+      "intent_already_satisfied": true,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'comparison' dedicada para 'meal prep tools'."
+      ],
+      "recommended_action": "SKIP",
       "catalog_slug": "meal-prep-tools"
     },
     {
@@ -1237,6 +1253,19 @@
           "satisfies_intent": true
         },
         {
+          "slug": "7-practical-meal-prep-tools-ideas-that-save-space",
+          "title": "7 Practical Meal Prep Tools Ideas That Save Space",
+          "url": "/7-practical-meal-prep-tools-ideas-that-save-space",
+          "tag": "kitchen",
+          "detected_intent": "tips",
+          "same_intent": false,
+          "keyword_coverage": 0.5,
+          "matched_terms": [
+            "space"
+          ],
+          "satisfies_intent": false
+        },
+        {
           "slug": "12-practical-tech-for-home-ideas-that-save-space",
           "title": "12 Practical Tech for Home Ideas That Save Space",
           "url": "/12-practical-tech-for-home-ideas-that-save-space",
@@ -1597,140 +1626,30 @@
       "catalog_slug": "pet-home-tips"
     },
     {
-      "topic_slug": "this-ralph-lauren-inspired-library-office-was-once-just-a-living-room",
-      "topic_name": "This “Ralph Lauren-Inspired Library Office” Was Once Just a Living Room",
-      "tag": "decor",
+      "topic_slug": "this-tiny-kitchen-was-once-an-afterthought-now-it-s-the-main-attractio",
+      "topic_name": "This Tiny Kitchen Was Once an “Afterthought” — Now It’s the Main Attraction",
+      "tag": "kitchen",
       "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "this “ralph lauren-inspired library office” was once just a living room",
+      "primary_keyword": "this tiny kitchen was once an “afterthought” — now it’s the main attraction",
       "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
+        "kitchen organization",
+        "kitchen essentials",
+        "small kitchen storage",
+        "kitchen gadgets",
+        "meal prep tools"
       ],
       "long_tail_opportunities": [
-        "this “ralph lauren-inspired library office” was once just a living room for small spaces",
-        "practical this “ralph lauren-inspired library office” was once just a living room on a budget",
-        "step by step this “ralph lauren-inspired library office” was once just a living room checklist",
-        "modern organic this “ralph lauren-inspired library office” was once just a living room"
+        "this tiny kitchen was once an “afterthought” — now it’s the main attraction for small spaces",
+        "practical this tiny kitchen was once an “afterthought” — now it’s the main attraction on a budget",
+        "step by step this tiny kitchen was once an “afterthought” — now it’s the main attraction checklist",
+        "modern organic this tiny kitchen was once an “afterthought” — now it’s the main attraction"
       ],
-      "search_intent": "list",
+      "search_intent": "tips",
       "macro_search_intent": "informational",
       "related_questions": [
-        "What is the best way to approach this “ralph lauren-inspired library office” was once just a living room in a small home?",
-        "How much time or budget does this “ralph lauren-inspired library office” was once just a living room typically take?",
-        "Which materials or storage solutions work best for this “ralph lauren-inspired library office” was once just a living room?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [
-        {
-          "slug": "5-items-designers-say-add-instant-polish-living-room",
-          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
-          "url": "/5-items-designers-say-add-instant-polish-living-room",
-          "tag": "decor",
-          "detected_intent": "list",
-          "same_intent": true,
-          "keyword_coverage": 0.2,
-          "matched_terms": [
-            "living",
-            "room"
-          ],
-          "satisfies_intent": false
-        }
-      ],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "a-dark-cramped-living-room-became-a-sun-drenched-entertaining-space",
-      "topic_name": "A Dark, Cramped Living Room Became a Sun-Drenched Entertaining Space",
-      "tag": "decor",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "a dark, cramped living room became a sun-drenched entertaining space",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "a dark, cramped living room became a sun-drenched entertaining space for small spaces",
-        "practical a dark, cramped living room became a sun-drenched entertaining space on a budget",
-        "step by step a dark, cramped living room became a sun-drenched entertaining space checklist",
-        "modern organic a dark, cramped living room became a sun-drenched entertaining space"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach a dark, cramped living room became a sun-drenched entertaining space in a small home?",
-        "How much time or budget does a dark, cramped living room became a sun-drenched entertaining space typically take?",
-        "Which materials or storage solutions work best for a dark, cramped living room became a sun-drenched entertaining space?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [
-        {
-          "slug": "5-items-designers-say-add-instant-polish-living-room",
-          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
-          "url": "/5-items-designers-say-add-instant-polish-living-room",
-          "tag": "decor",
-          "detected_intent": "list",
-          "same_intent": true,
-          "keyword_coverage": 0.22,
-          "matched_terms": [
-            "living",
-            "room"
-          ],
-          "satisfies_intent": false
-        }
-      ],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "11-best-ottomans-that-offer-style-and-stealthy-storage",
-      "topic_name": "11 Best Ottomans That Offer Style and Stealthy Storage",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "11 best ottomans that offer style and stealthy storage",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "11 best ottomans that offer style and stealthy storage for small spaces",
-        "practical 11 best ottomans that offer style and stealthy storage on a budget",
-        "step by step 11 best ottomans that offer style and stealthy storage checklist",
-        "modern organic 11 best ottomans that offer style and stealthy storage"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach 11 best ottomans that offer style and stealthy storage in a small home?",
-        "How much time or budget does 11 best ottomans that offer style and stealthy storage typically take?",
-        "Which materials or storage solutions work best for 11 best ottomans that offer style and stealthy storage?"
+        "What is the best way to approach this tiny kitchen was once an “afterthought” — now it’s the main attraction in a small home?",
+        "How much time or budget does this tiny kitchen was once an “afterthought” — now it’s the main attraction typically take?",
+        "Which materials or storage solutions work best for this tiny kitchen was once an “afterthought” — now it’s the main attraction?"
       ],
       "seasonal_relevance": {
         "type": "evergreen",
@@ -1742,7 +1661,127 @@
       "existing_published_articles": [],
       "intent_already_satisfied": false,
       "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '11 best ottomans that offer style and stealthy storage' — oportunidade inédita de guia pilar (list)."
+        "Nenhum artigo publicado cobre 'this tiny kitchen was once an “afterthought” — now it’s the main attraction' — oportunidade inédita de guia pilar (tips)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "a-design-director-s-brooklyn-apartment-feels-collected-not-decorated",
+      "topic_name": "A Design Director’s Brooklyn Apartment Feels Collected, Not Decorated",
+      "tag": "decor",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "a design director’s brooklyn apartment feels collected, not decorated",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "a design director’s brooklyn apartment feels collected, not decorated for small spaces",
+        "practical a design director’s brooklyn apartment feels collected, not decorated on a budget",
+        "step by step a design director’s brooklyn apartment feels collected, not decorated checklist",
+        "modern organic a design director’s brooklyn apartment feels collected, not decorated"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach a design director’s brooklyn apartment feels collected, not decorated in a small home?",
+        "How much time or budget does a design director’s brooklyn apartment feels collected, not decorated typically take?",
+        "Which materials or storage solutions work best for a design director’s brooklyn apartment feels collected, not decorated?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'a design director’s brooklyn apartment feels collected, not decorated' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "designers-say-this-once-popular-style-is-out-in-2027",
+      "topic_name": "Designers Say This Once-Popular Style Is “Out” in 2027",
+      "tag": "home-organization",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "designers say this once-popular style is “out” in 2027",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "designers say this once-popular style is “out” in 2027 for small spaces",
+        "practical designers say this once-popular style is “out” in 2027 on a budget",
+        "step by step designers say this once-popular style is “out” in 2027 checklist",
+        "modern organic designers say this once-popular style is “out” in 2027"
+      ],
+      "search_intent": "list",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach designers say this once-popular style is “out” in 2027 in a small home?",
+        "How much time or budget does designers say this once-popular style is “out” in 2027 typically take?",
+        "Which materials or storage solutions work best for designers say this once-popular style is “out” in 2027?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'designers say this once-popular style is “out” in 2027' — oportunidade inédita de guia pilar (list)."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
+      "topic_slug": "how-to-refresh-your-home-with-soft-goods-according-to-ad100-designers",
+      "topic_name": "How to Refresh Your Home With Soft Goods, According to AD100 Designers",
+      "tag": "home-organization",
+      "source": "rss:www.architecturaldigest.com",
+      "primary_keyword": "how to refresh your home with soft goods, according to ad100 designers",
+      "secondary_keywords": [
+        "home organization ideas",
+        "decluttering tips",
+        "closet organization",
+        "pantry organization hacks",
+        "storage solutions for small spaces"
+      ],
+      "long_tail_opportunities": [
+        "how to refresh your home with soft goods, according to ad100 designers for small spaces",
+        "practical how to refresh your home with soft goods, according to ad100 designers on a budget",
+        "step by step how to refresh your home with soft goods, according to ad100 designers checklist",
+        "modern organic how to refresh your home with soft goods, according to ad100 designers"
+      ],
+      "search_intent": "how_to",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach how to refresh your home with soft goods, according to ad100 designers in a small home?",
+        "How much time or budget does how to refresh your home with soft goods, according to ad100 designers typically take?",
+        "Which materials or storage solutions work best for how to refresh your home with soft goods, according to ad100 designers?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Nenhum artigo publicado cobre 'how to refresh your home with soft goods, according to ad100 designers' — oportunidade inédita de guia pilar (how_to)."
       ],
       "recommended_action": "CREATE"
     },
@@ -1827,46 +1866,6 @@
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "9-best-pillows-for-a-cozy-bedscape-tested-by-ad-editors",
-      "topic_name": "9 Best Pillows for a Cozy Bedscape, Tested by AD Editors",
-      "tag": "decor",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "9 best pillows for a cozy bedscape, tested by ad editors",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "9 best pillows for a cozy bedscape, tested by ad editors for small spaces",
-        "practical 9 best pillows for a cozy bedscape, tested by ad editors on a budget",
-        "step by step 9 best pillows for a cozy bedscape, tested by ad editors checklist",
-        "modern organic 9 best pillows for a cozy bedscape, tested by ad editors"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "commercial_investigation",
-      "related_questions": [
-        "What is the best way to approach 9 best pillows for a cozy bedscape, tested by ad editors in a small home?",
-        "How much time or budget does 9 best pillows for a cozy bedscape, tested by ad editors typically take?",
-        "Which materials or storage solutions work best for 9 best pillows for a cozy bedscape, tested by ad editors?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '9 best pillows for a cozy bedscape, tested by ad editors' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
       "topic_slug": "6-things-to-bring-into-the-home-before-2027",
       "topic_name": "6 Things to Bring Into the Home Before 2027",
       "tag": "home-organization",
@@ -1903,46 +1902,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre '6 things to bring into the home before 2027' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "10-must-do-home-projects-for-january",
-      "topic_name": "10 “Must Do” Home Projects for January",
-      "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "10 “must do” home projects for january",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "10 “must do” home projects for january for small spaces",
-        "practical 10 “must do” home projects for january on a budget",
-        "step by step 10 “must do” home projects for january checklist",
-        "modern organic 10 “must do” home projects for january"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 10 “must do” home projects for january in a small home?",
-        "How much time or budget does 10 “must do” home projects for january typically take?",
-        "Which materials or storage solutions work best for 10 “must do” home projects for january?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '10 “must do” home projects for january' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     }
