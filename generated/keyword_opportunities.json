@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:17:07.064487+00:00",
+  "generated_at": "2027-01-01T15:48:59.637870+00:00",
   "sources_used": [
     "editorial_catalog",
     "google_trends",
@@ -8,16 +8,16 @@
   ],
   "note": "No fabricated search volume, keyword difficulty, or ranking metrics are included.",
   "summary": {
-    "total_opportunities": 31,
-    "open_opportunities": 19,
+    "total_opportunities": 27,
+    "open_opportunities": 15,
     "already_satisfied_count": 12,
     "by_intent": {
-      "guide": 6,
+      "guide": 7,
       "checklist": 2,
       "mistakes": 1,
       "tips": 11,
       "comparison": 1,
-      "list": 7,
+      "list": 2,
       "how_to": 3
     }
   },
@@ -1626,6 +1626,62 @@
       "catalog_slug": "pet-home-tips"
     },
     {
+      "topic_slug": "this-living-room-makeover-is-a-master-class-in-cozy-colors",
+      "topic_name": "This Living Room Makeover Is a Master Class in Cozy Colors",
+      "tag": "decor",
+      "source": "rss:www.apartmenttherapy.com",
+      "primary_keyword": "this living room makeover is a master class in cozy colors",
+      "secondary_keywords": [
+        "home decor ideas",
+        "interior styling tips",
+        "living room ideas",
+        "bedroom makeover",
+        "aesthetic room decor"
+      ],
+      "long_tail_opportunities": [
+        "this living room makeover is a master class in cozy colors for small spaces",
+        "practical this living room makeover is a master class in cozy colors on a budget",
+        "step by step this living room makeover is a master class in cozy colors checklist",
+        "modern organic this living room makeover is a master class in cozy colors"
+      ],
+      "search_intent": "guide",
+      "macro_search_intent": "informational",
+      "related_questions": [
+        "What is the best way to approach this living room makeover is a master class in cozy colors in a small home?",
+        "How much time or budget does this living room makeover is a master class in cozy colors typically take?",
+        "Which materials or storage solutions work best for this living room makeover is a master class in cozy colors?"
+      ],
+      "seasonal_relevance": {
+        "type": "evergreen",
+        "seasons": [
+          "all-year"
+        ],
+        "is_evergreen": true
+      },
+      "existing_published_articles": [
+        {
+          "slug": "5-items-designers-say-add-instant-polish-living-room",
+          "title": "5 Items Designers Say Add Instant Polish to Any Living Room",
+          "url": "/5-items-designers-say-add-instant-polish-living-room",
+          "tag": "decor",
+          "detected_intent": "list",
+          "same_intent": false,
+          "keyword_coverage": 0.29,
+          "matched_terms": [
+            "living",
+            "room"
+          ],
+          "satisfies_intent": false
+        }
+      ],
+      "intent_already_satisfied": false,
+      "potential_content_gaps": [
+        "Existem artigos relacionados, mas nenhum com intenção 'guide' dedicada para 'this living room makeover is a master class in cozy colors'.",
+        "Artigos existentes tocam no tema apenas parcialmente; falta um guia focado com passo a passo e FAQ dedicado."
+      ],
+      "recommended_action": "CREATE"
+    },
+    {
       "topic_slug": "this-tiny-kitchen-was-once-an-afterthought-now-it-s-the-main-attractio",
       "topic_name": "This Tiny Kitchen Was Once an “Afterthought” — Now It’s the Main Attraction",
       "tag": "kitchen",
@@ -1666,86 +1722,6 @@
       "recommended_action": "CREATE"
     },
     {
-      "topic_slug": "a-design-director-s-brooklyn-apartment-feels-collected-not-decorated",
-      "topic_name": "A Design Director’s Brooklyn Apartment Feels Collected, Not Decorated",
-      "tag": "decor",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "a design director’s brooklyn apartment feels collected, not decorated",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "a design director’s brooklyn apartment feels collected, not decorated for small spaces",
-        "practical a design director’s brooklyn apartment feels collected, not decorated on a budget",
-        "step by step a design director’s brooklyn apartment feels collected, not decorated checklist",
-        "modern organic a design director’s brooklyn apartment feels collected, not decorated"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach a design director’s brooklyn apartment feels collected, not decorated in a small home?",
-        "How much time or budget does a design director’s brooklyn apartment feels collected, not decorated typically take?",
-        "Which materials or storage solutions work best for a design director’s brooklyn apartment feels collected, not decorated?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'a design director’s brooklyn apartment feels collected, not decorated' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "designers-say-this-once-popular-style-is-out-in-2027",
-      "topic_name": "Designers Say This Once-Popular Style Is “Out” in 2027",
-      "tag": "home-organization",
-      "source": "rss:www.apartmenttherapy.com",
-      "primary_keyword": "designers say this once-popular style is “out” in 2027",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "designers say this once-popular style is “out” in 2027 for small spaces",
-        "practical designers say this once-popular style is “out” in 2027 on a budget",
-        "step by step designers say this once-popular style is “out” in 2027 checklist",
-        "modern organic designers say this once-popular style is “out” in 2027"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach designers say this once-popular style is “out” in 2027 in a small home?",
-        "How much time or budget does designers say this once-popular style is “out” in 2027 typically take?",
-        "Which materials or storage solutions work best for designers say this once-popular style is “out” in 2027?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'designers say this once-popular style is “out” in 2027' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
       "topic_slug": "how-to-refresh-your-home-with-soft-goods-according-to-ad100-designers",
       "topic_name": "How to Refresh Your Home With Soft Goods, According to AD100 Designers",
       "tag": "home-organization",
@@ -1782,126 +1758,6 @@
       "intent_already_satisfied": false,
       "potential_content_gaps": [
         "Nenhum artigo publicado cobre 'how to refresh your home with soft goods, according to ad100 designers' — oportunidade inédita de guia pilar (how_to)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "8-caf-curtains-for-more-charming-bathrooms",
-      "topic_name": "8 Café Curtains for More Charming Bathrooms",
-      "tag": "decor",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "8 café curtains for more charming bathrooms",
-      "secondary_keywords": [
-        "home decor ideas",
-        "interior styling tips",
-        "living room ideas",
-        "bedroom makeover",
-        "aesthetic room decor"
-      ],
-      "long_tail_opportunities": [
-        "8 café curtains for more charming bathrooms for small spaces",
-        "practical 8 café curtains for more charming bathrooms on a budget",
-        "step by step 8 café curtains for more charming bathrooms checklist",
-        "modern organic 8 café curtains for more charming bathrooms"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 8 café curtains for more charming bathrooms in a small home?",
-        "How much time or budget does 8 café curtains for more charming bathrooms typically take?",
-        "Which materials or storage solutions work best for 8 café curtains for more charming bathrooms?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '8 café curtains for more charming bathrooms' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "frank-lloyd-wright-s-home-life-in-11-vintage-photos",
-      "topic_name": "Frank Lloyd Wright’s Home Life in 11 Vintage Photos",
-      "tag": "home-organization",
-      "source": "rss:www.architecturaldigest.com",
-      "primary_keyword": "frank lloyd wright’s home life in 11 vintage photos",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "frank lloyd wright’s home life in 11 vintage photos for small spaces",
-        "practical frank lloyd wright’s home life in 11 vintage photos on a budget",
-        "step by step frank lloyd wright’s home life in 11 vintage photos checklist",
-        "modern organic frank lloyd wright’s home life in 11 vintage photos"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach frank lloyd wright’s home life in 11 vintage photos in a small home?",
-        "How much time or budget does frank lloyd wright’s home life in 11 vintage photos typically take?",
-        "Which materials or storage solutions work best for frank lloyd wright’s home life in 11 vintage photos?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre 'frank lloyd wright’s home life in 11 vintage photos' — oportunidade inédita de guia pilar (list)."
-      ],
-      "recommended_action": "CREATE"
-    },
-    {
-      "topic_slug": "6-things-to-bring-into-the-home-before-2027",
-      "topic_name": "6 Things to Bring Into the Home Before 2027",
-      "tag": "home-organization",
-      "source": "rss:www.bobvila.com",
-      "primary_keyword": "6 things to bring into the home before 2027",
-      "secondary_keywords": [
-        "home organization ideas",
-        "decluttering tips",
-        "closet organization",
-        "pantry organization hacks",
-        "storage solutions for small spaces"
-      ],
-      "long_tail_opportunities": [
-        "6 things to bring into the home before 2027 for small spaces",
-        "practical 6 things to bring into the home before 2027 on a budget",
-        "step by step 6 things to bring into the home before 2027 checklist",
-        "modern organic 6 things to bring into the home before 2027"
-      ],
-      "search_intent": "list",
-      "macro_search_intent": "informational",
-      "related_questions": [
-        "What is the best way to approach 6 things to bring into the home before 2027 in a small home?",
-        "How much time or budget does 6 things to bring into the home before 2027 typically take?",
-        "Which materials or storage solutions work best for 6 things to bring into the home before 2027?"
-      ],
-      "seasonal_relevance": {
-        "type": "evergreen",
-        "seasons": [
-          "all-year"
-        ],
-        "is_evergreen": true
-      },
-      "existing_published_articles": [],
-      "intent_already_satisfied": false,
-      "potential_content_gaps": [
-        "Nenhum artigo publicado cobre '6 things to bring into the home before 2027' — oportunidade inédita de guia pilar (list)."
       ],
       "recommended_action": "CREATE"
     }
