@@ -2709,6 +2709,144 @@
   ],
   "pipeline_recent_audits": [
     {
+      "timestamp": "2027-01-02T15:00:11.516167+00:00",
+      "article_slug": "smart-container-gardening-tips-for-small-spaces",
+      "article_title": "Smart Container Gardening Tips for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 98,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 14,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Mentioning apartment fire escapes as potential plant placement locations carries safety and municipal code compliance risks (often illegal to block egress).",
+        "Excerpt cuts off mid-sentence under 'Drainage Engineering & Water Management'."
+      ],
+      "suggested_corrections": [
+        "Remove fire escapes from the suggested growing locations to adhere strictly to fire safety regulations.",
+        "Ensure the remaining sections (materials, plant species list, budget adaptations, ongoing maintenance) provide concrete plant-to-pot size recommendations."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 77.6%)"
+    },
+    {
+      "timestamp": "2027-01-02T14:47:20.406692+00:00",
+      "article_slug": "how-to-organize-container-gardening-on-any-budget",
+      "article_title": "How to Organize Container Gardening on Any Budget",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 99,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Excerpt cuts off mid-word ('Weig') at the end of the text."
+      ],
+      "suggested_corrections": [
+        "Ensure complete text output to avoid abrupt truncated sentences at the end of sections."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 79.0%)"
+    },
+    {
+      "timestamp": "2027-01-02T14:39:35.971327+00:00",
+      "article_slug": "5-genius-container-gardening-hacks-for-small-spaces",
+      "article_title": "5 Genius Container Gardening Hacks for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 99,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 15,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "The article excerpt cuts off mid-sentence under Hack 1."
+      ],
+      "suggested_corrections": [
+        "Ensure the full article text is included so that all 5 hacks are fully presented without truncation."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 79.5%)"
+    },
+    {
+      "timestamp": "2027-01-02T14:33:40.061757+00:00",
+      "article_slug": "smart-container-gardening-tips-small-spaces",
+      "article_title": "Smart Container Gardening Tips for a Calmer, Clutter-Free Home",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 97,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 29,
+        "search_intent_alignment": 25,
+        "topical_relevance": 20,
+        "content_completeness": 13,
+        "practical_usefulness": 10
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Article length (1107 words) is slightly below the editorial guideline (1200 words).",
+        "Ensure all detailed dimensions and specific material recommendations are fully fleshed out in the remaining section body."
+      ],
+      "suggested_corrections": [
+        "Consider enriching practical examples if any subtopic feels brief.",
+        "Include exact container dimensions and weight limits for vertical plant ladders to increase practical utility."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 73.3%)"
+    },
+    {
+      "timestamp": "2027-01-02T14:31:18.343748+00:00",
+      "article_slug": "modern-organic-container-gardening-ideas-for-small-spaces",
+      "article_title": "Modern Organic Container Gardening Ideas for Small Spaces",
+      "primary_keyword": "container gardening for small spaces",
+      "search_intent": "informational",
+      "consistency_score": 92,
+      "scoring_dimensions": {
+        "title_promise_fulfillment": 28,
+        "search_intent_alignment": 24,
+        "topical_relevance": 19,
+        "content_completeness": 14,
+        "practical_usefulness": 7
+      },
+      "critical_failures": [],
+      "warnings": [
+        "Detected 2 generic AI filler phrases.",
+        "Typo present in the introduction: 'mealy blooms' instead of 'showy' or 'vibrant' blooms.",
+        "Internal cross-reference text cuts off abruptly at the end of the excerpt."
+      ],
+      "suggested_corrections": [
+        "Replace generic phrasing with direct, natural US editorial instructions.",
+        "Fix typographical error in the introduction ('mealy blooms').",
+        "Complete the interrupted sentence at the end of the article excerpt."
+      ],
+      "final_decision": "APPROVED",
+      "published": false,
+      "rewrite_attempts": 2,
+      "rejection_reason": "Conteúdo próximo de 'space-saving-beginner-gardening-ideas' (similaridade semântica: 74.1%)"
+    },
+    {
       "timestamp": "2027-01-01T16:33:16.570902+00:00",
       "article_slug": "modern-organic-container-gardening-ideas",
       "article_title": "Modern Organic Container Gardening Ideas You Can Try",
@@ -3593,5 +3731,5 @@
       "rejection_reason": ""
     }
   ],
-  "last_pipeline_audit_at": "2027-01-01T16:33:16.570902+00:00"
+  "last_pipeline_audit_at": "2027-01-02T15:00:11.516167+00:00"
 }
